@@ -185,6 +185,7 @@ Node.js 26 is installed on this PC. From this folder:
 | `npm run build` | Build the site into `dist/` and make the search index |
 | `npm run preview` | Serve the last build at http://localhost:4321/ |
 | `npm run check-links` | After a build, check every internal link and anchor |
+| `npm run check-prose` | Flag filler and staged phrasing in blog posts |
 | `node scripts/make-icons.mjs` | Remake `og.png`, `apple-touch-icon.png` and `icon-512.png` in `public/` after a logo or plugin colour change |
 
 Where things are:
@@ -219,7 +220,8 @@ How sending works, since the site itself can't send email:
 
 One post per plugin, in `src/content/blog/`, each built around the problem search that plugin answers. Dante's answers and the writing rules are in `notes/blog-interview.md`, which is kept on this PC only (gitignored, never committed or published).
 
-- Shape (like Tom Looman's posts): a short opener, the problem in Dante's own words, how the engine behaves (with the engine function or file and a link to Epic's docs), how the plugin solves it, a usage snippet, a closing with the Fab and docs links.
+- Shape: a short opener, a Background section in Dante's own words, how the engine behaves (with the engine function or file and a link to Epic's docs), how the plugin handles it, and a Usage section. The page template adds the Fab and docs links, so posts have no closing section.
+- Wording: plain statements of fact. No quips, question or clickbait headings, staged contrasts, intensifiers or sign-offs. Run `npm run check-prose` on every post and re-read each line it flags.
 - Every engine claim was checked in the engine source for UE 5.4 to 5.8 (`D:\UE_5.x`); every number comes from the plugin's own docs, listing or benchmark.
 - Code from inside a plugin only where Dante approved that exact snippet. No post names the game, names competitors, or gives away how to rebuild a plugin; the full list of rules is in the notes file.
 - Dates are 2026-12-03 with minutes 12:49 to 12:59, which only set the list order (Replicated ISMs first, then the plugin order). Change the dates if posts are released one by one instead.

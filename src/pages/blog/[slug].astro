@@ -43,7 +43,8 @@ void remarkPluginFrontmatter;
           <nav class="ptoc" aria-label="On this page" data-pagefind-ignore><h2>On this page</h2><ol>{contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
         )}
         <Content />
-        <div style="margin-top:32px" data-pagefind-ignore><Newsletter title="Liked this post?" text="Get the next one, plus new plugins, by email." /></div>
+        {p && <p class="getit"><a class="link" href={`/products/${p.slug}/`}>{p.name}</a> is available on <a class="link" href={p.fab} target="_blank" rel="noopener" data-goatcounter-click={`fab-${p.slug}-post`}>Fab ↗</a>. Its <a class="link" href={`/docs/${p.slug}/`}>documentation</a> is on this site.</p>}
+        <div style="margin-top:32px" data-pagefind-ignore><Newsletter title="New posts by email" text="One email when a post or a plugin is published." /></div>
         {others.length > 0 && (
           <div data-pagefind-ignore>
             <div class="sec" style="margin-top:36px"><h2 style="font-size:24px">More posts</h2></div>

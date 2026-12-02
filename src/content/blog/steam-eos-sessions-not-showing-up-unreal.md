@@ -1,42 +1,44 @@
 ---
 title: "Why your Steam or EOS sessions don't show up in Unreal Engine"
-description: "The silent ways Unreal's online sessions fail: the fall back to Null, Steam AppID rules that changed in 5.6, a lobby search key that changed in 5.7, and more."
+description: "Causes of missing Steam and EOS sessions in Unreal: the fallback to the Null subsystem, Steam AppID rules by engine version, the lobby search key, and more."
 date: 2026-12-03T12:54:00Z
 tags: ["Multiplayer", "Online"]
 plugin: online-session-doctor
 ---
 
-"My sessions don't show up" almost never comes with an error. The engine falls back to another subsystem, drops lobbies, or ignores a setting, and tells you in a warning line you'll only find if you already know what to look for. This post walks through the most common ones, with where each one lives in the engine source.
+A session that does not show up in a search usually produces no error on screen. The engine falls back to another subsystem, removes lobbies from the results or ignores a setting, and reports it in a log line. This post lists common causes, with the place in the engine source for each one, and describes how the Online Session Doctor plugin reports them.
 
-## The two that got us
+## Background
 
-The first one was the Steam AppID. We forgot to set it, and sessions just didn't work properly. Nothing on screen said "you forgot the AppID".
+Two mistakes cost us the most time. We forgot to set the Steam AppID, and sessions did not load correctly. We also forgot to start the session and host it correctly.
 
-The second was forgetting to start the session and host it correctly. Creating a session isn't the same as hosting a game: the [session interface](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-session-interface-in-unreal-engine) expects you to create, start, end and destroy sessions in order, and the host still has to be listening for connections, for example by opening the map with `?listen`. Get that wrong and clients can find a session they then can't join.
+Creating a session does not host a game. The [session interface](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-session-interface-in-unreal-engine) has separate steps to create, start, end and destroy a session, and the host also has to accept connections, for example by opening the map with `?listen`.
 
-Before Online Session Doctor, finding either of those meant reading logs, searching forum posts and trying the Advanced Sessions plugin. That's a lot of time for a missing number in an ini file.
+We found each of these by reading logs, searching forum posts and trying the Advanced Sessions plugin.
 
-## Steam doesn't run in Play In Editor
+## Steam is disabled in Play In Editor
 
-This one catches nearly everyone once, and Epic's [Steam setup guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-steam-interface-in-unreal-engine) is worth reading alongside it. In `OnlineSubsystemSteam.cpp`, editor builds only enable Steam when the process is a dedicated server or was started with `-game`. Press Play in the editor and Steam is off, by design.
+In `OnlineSubsystemSteam.cpp`, an editor build enables Steam only when the process is a dedicated server or was started with `-game`. In Play In Editor, Steam is off and the game uses a different subsystem.
 
-So test Steam sessions in **Standalone Game**, with `-game`, or in a packaged Development build, with the Steam client running. Anything you see in PIE is a different subsystem.
+Test Steam sessions in **Standalone Game**, with `-game`, or in a packaged Development build, with the Steam client running. Epic's [Steam setup guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-steam-interface-in-unreal-engine) covers the rest of the configuration.
 
-## The silent fall back to Null
+## Fallback to the Null subsystem
 
-When the online subsystem you asked for fails to load, `OnlineSubsystemModule.cpp` loads the Null subsystem instead. The warning that would tell you about it is commented out in the engine source. Null supports sessions, so your game carries on, creates sessions and searches for them, and only finds things on the local network.
+When the default online subsystem fails to load, `OnlineSubsystemModule.cpp` loads the Null subsystem. The log warning for this fallback is commented out in the engine source. The Null subsystem supports sessions, so creating and finding sessions keeps working, but it finds sessions on the local network only.
 
-Steam fails to load more easily than you'd think. `BaseEngine.ini` ships `[OnlineSubsystemSteam]` with `bEnabled=false`, so setting `DefaultPlatformService=Steam` isn't enough on its own. A missing plugin or a failed Steam start ends up in the same place: Null, quietly.
+Steam can fail to load for several reasons. `BaseEngine.ini` has `bEnabled=false` under `[OnlineSubsystemSteam]`, so `DefaultPlatformService=Steam` alone does not enable it. A disabled plugin or a failed Steam start has the same result.
 
-## The Steam AppID trap
+## Steam AppID handling by engine version
 
-`BaseEngine.ini` also sets `SteamDevAppId=0`. What happens next depends on your engine version, which makes this one confusing to search for:
+`BaseEngine.ini` sets `SteamDevAppId=0`. What happens with a zero AppID depends on the engine version:
 
-- **UE 5.4 and 5.5** write `SteamDevAppId` into `steam_appid.txt` before starting Steam. When it's 0 they log "Steam App Id provided (0) is invalid", then "Could not set up the steam environment! Falling back to another OSS.", and you're on Null.
-- **UE 5.6 and newer** don't write the file any more. They start Steam anyway, and Steam reads `steam_appid.txt` next to the executable itself. No file, no AppID, and Steam fails to start.
-- **Shipping builds** ignore `SteamDevAppId` in every version, because the whole block is compiled out. They get the AppID from Steam when launched through it, or from a `steam_appid.txt` you ship.
+| Engine | Behaviour with `SteamDevAppId=0` |
+|---|---|
+| 5.4 and 5.5 | The engine writes `SteamDevAppId` to `steam_appid.txt` before starting Steam. With 0 it logs "Steam App Id provided (0) is invalid" and "Could not set up the steam environment! Falling back to another OSS." |
+| 5.6 to 5.8 | The engine does not write the file. Steam starts and reads `steam_appid.txt` next to the executable. Without that file, Steam fails to start. |
+| Shipping, all versions | `SteamDevAppId` is not read. The AppID comes from Steam when the game is launched through it, or from a `steam_appid.txt` you ship. |
 
-Online Session Doctor's config check encodes exactly those rules:
+Online Session Doctor's config check applies these rules:
 
 ```cpp
 // SteamDevAppId is read by every build except Shipping (BaseEngine.ini sets it to 0). UE 5.4 and 5.5 write it into
@@ -50,15 +52,15 @@ if (AppId <= 0 && (bOldWriter || !C.S.bSteamAppIdFileFound))
 }
 ```
 
-Then there's AppID 480, Spacewar, the shared test app everyone uses. It works, but every developer testing with it is in the same lobby list. `FOnlineSessionSearch` defaults `MaxSearchResults` to 1, so a stranger's lobby can take your only result slot, and your own session "doesn't show up" even though it's right there.
+AppID 480 (Spacewar) is the shared test app. Every developer who tests with it shares one lobby list. `FOnlineSessionSearch` sets `MaxSearchResults` to 1 by default, so another developer's lobby can be the only result returned, and your own session is missing from the list.
 
-## Lobbies from another build are dropped
+## Lobbies from other builds are removed
 
-Every session carries a build id. When Steam returns lobbies, the engine compares each one with its own and removes the ones that don't match, with a warning: "Removed incompatible build". That's the right behaviour, since two different builds probably can't play together. It just means a host and a client on different builds see nothing, and the reason is one warning line among hundreds.
+Each session has a build id. When Steam returns lobbies, the engine compares each lobby's build id with its own and removes the ones that differ. It logs the warning "Removed incompatible build" for each. A host and a client on different builds do not see each other's sessions.
 
-## The lobby search key changed between versions
+## Lobby search key by engine version
 
-A search only returns lobbies, the sessions players host, if the query asks for them. Without that, Steam searches dedicated servers instead, and a hosted lobby never comes back. The key it checks changed:
+A search returns lobbies (sessions hosted by players) only when the query asks for them. Without the key, Steam searches dedicated servers. The key that `FindSessions` in `OnlineSessionInterfaceSteam.cpp` checks changed between versions:
 
 | Engine | Steam searches lobbies when the query sets |
 |---|---|
@@ -66,39 +68,39 @@ A search only returns lobbies, the sessions players host, if the query asks for 
 | 5.5 and 5.6 | `SEARCH_PRESENCE` or `SEARCH_LOBBIES` |
 | 5.7 and 5.8 | `SEARCH_LOBBIES` |
 
-That's from `FindSessions` in `OnlineSessionInterfaceSteam.cpp` in each version. A project that started on 5.4 with `SEARCH_PRESENCE` keeps working on 5.5 and 5.6, then quietly starts searching servers after the upgrade to 5.7.
+A project that sets only `SEARCH_PRESENCE` finds lobbies on 5.4 to 5.6 and searches dedicated servers after an upgrade to 5.7.
 
-## The net driver entry the engine never uses
+## Net driver definitions
 
-To connect players over Steam you swap the game net driver for the Steam one. `BaseEngine.ini` already defines a `GameNetDriver` entry using `IpNetDriver`, and the engine looks definitions up with `FindByPredicate`, so the first entry with that name wins. A Steam entry added with `+NetDriverDefinitions=` lands after Epic's and is never used. Put this above your own entries:
+Connecting players over Steam requires the Steam net driver as the game net driver. `BaseEngine.ini` already defines a `GameNetDriver` entry that uses `IpNetDriver`. The engine looks up a definition with `FindByPredicate`, which returns the first entry with that name. A Steam entry added with `+NetDriverDefinitions=` comes after the engine's entry and is not used. Add this line above your entries:
 
 ```ini
 !NetDriverDefinitions=ClearArray
 ```
 
-## Session names and EOS
+## Session names
 
-Two smaller ones. Creating a session with a name that already exists fails with "Cannot create session 'GameSession': session already exists", and joining one you're already in fails the same way. If the previous match never destroyed its session, the next one can't start.
+Creating a session with a name that already exists fails with "Cannot create session 'GameSession': session already exists". Joining a session while one with the same name exists fails in the same way. If the previous match did not destroy its session, the next create or join fails.
 
-On [EOS](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine), the encryption key setting used to be called `EncryptionKey`. `BaseGame.ini` has `+IniKeyDenylist=EncryptionKey`, which strips that key from packaged builds, so EOS works in the editor and fails in the packaged game. The engine's own comment in `EOSSettings.h` explains the rename to `ClientEncryptionKey`.
+## EOS encryption key name
 
-## What Online Session Doctor does
+On [EOS](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine), the encryption key setting was named `EncryptionKey` in older versions. `BaseGame.ini` contains `+IniKeyDenylist=EncryptionKey`, which removes that key from packaged builds. EOS then works in the editor and fails in the packaged game. The setting is now named `ClientEncryptionKey`, and a comment in `EOSSettings.h` gives this reason for the rename.
 
-It turns all of that into plain explanations, in three parts:
+## What Online Session Doctor checks
 
-- **Config Check** reads your ini files and command line without playing: 30 checks for Steam and EOS, each saying why it breaks sessions, what to change and which file to edit.
-- **Live Monitor** records every create, start, end, destroy, find and join while the game runs, with the reason when one fails. On a Steam search it reports how many raw lobbies came back, how many were dropped for another build id, and says so when all of them were.
-- **Host vs Client** compares a snapshot from each machine (build id, AppID, EOS artifact, net driver, session settings against the client's search) and lists the differences, worst first.
+- **Config Check** reads the ini files and the command line without starting the game. It has 30 checks for Steam and EOS. Each finding states why it breaks sessions, what to change and which file to edit.
+- **Live Monitor** records each create, start, end, destroy, find and join while the game runs, with the reason for each failure. For a Steam search it reports how many lobbies Steam returned and how many the engine removed for a different build id.
+- **Host vs Client** compares a snapshot from each machine: build id, AppID, EOS artifact, net driver, and the host's session settings against the client's search. It lists the differences in order of severity.
 
-![A Steam search that returned 31 lobbies, none of them usable, with the reason for each](../../assets/plugins/online-session-doctor/04_steam.webp)
+![A Steam search that returned 31 lobbies and no usable results, with the reason for each group](../../assets/plugins/online-session-doctor/04_steam.webp)
 
-It only reads. It never changes your ini files, never reads your EOS client secret or keys, and its runtime module isn't built into Shipping.
+The plugin reads and does not write. It does not change ini files and does not read the EOS client secret or encryption keys. Its runtime module is excluded from Shipping builds.
 
-## Using it
+## Usage
 
-Open **Tools > Online Session Doctor** and the config check runs straight away. Then click **Launch Standalone**, because Steam doesn't run in PIE, and create, find and join a session; `osd.Overlay 1` shows each step on screen.
+Open **Tools > Online Session Doctor**. The config check runs when the panel opens. Click **Launch Standalone** to start the game outside PIE, then create, find and join a session. `osd.Overlay 1` shows each step on screen.
 
-The find-complete delegate only gets a success flag; the results stay in your search object, where the plugin can't see them. So for the full search explanation, pass that object to it once from your handler:
+The find-complete delegate passes a success flag only. The results are in your search object, which the plugin cannot see. To have the search explained, pass the search object to the plugin from your handler:
 
 ```cpp
 #if !UE_BUILD_SHIPPING
@@ -114,10 +116,4 @@ void UMyGameInstance::OnFindSessionsComplete(bool bSuccess)
 }
 ```
 
-That adds a search that stopped at `MaxSearchResults`, results from another build id, full sessions, and a query without the lobby key. The [quick start](/docs/online-session-doctor/quick-start/) and the [config check reference](/docs/online-session-doctor/config-check/) list every check.
-
-## Closing
-
-None of these are bugs in the engine. They're defaults, version differences and fallbacks that make sense one at a time, and together they make "my session doesn't show up" one of the most frustrating problems in Unreal multiplayer. Most of them are a one-line fix once you know which line.
-
-[Online Session Doctor](/products/online-session-doctor/) is on [Fab](https://www.fab.com/listings/28cf418f-2d1d-4274-9fa9-a6aa9f43b5ce). And if you've hit a session trap that isn't on this list, email me at uedondev@gmail.com. I'd like to hear about it.
+With this call, the monitor also reports a search that stopped at `MaxSearchResults`, results from another build id, full sessions, and a query without the lobby key. The [quick start](/docs/online-session-doctor/quick-start/) and the [config check reference](/docs/online-session-doctor/config-check/) list every check.

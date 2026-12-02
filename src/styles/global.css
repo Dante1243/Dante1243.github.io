@@ -185,6 +185,7 @@ details>p,details>div{color:var(--mute);margin:8px 0 0}
 .art blockquote p{margin:0;color:var(--mute)}
 .art table{display:block;overflow-x:auto;margin:20px 0}
 .art hr{border:0;border-top:1px solid var(--edge);margin:36px 0}
+.art .getit{margin-top:32px;padding-top:20px;border-top:1px solid var(--edge)}
 pre{position:relative;overflow-x:auto;tab-size:4;background:var(--code);border:1px solid var(--edge);border-radius:10px;padding:16px;font:14px/1.6 ui-monospace,Consolas,monospace;margin:18px 0}
 pre code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap:normal}
 :root[data-theme=light] .astro-code,:root[data-theme=light] .astro-code span{color:var(--shiki-light)!important;background-color:var(--shiki-light-bg)!important}

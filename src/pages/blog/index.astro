@@ -9,8 +9,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, 
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/']];
 ---
-<Base title="Blog" description="Practical posts on multiplayer, debugging and editor tools in Unreal Engine, each built around a real problem." crumbs={crumbs} noindex={!posts.length}>
-  <PageHead crumbs={crumbs} title="Blog" lead="Practical posts on multiplayer, debugging and editor tools in Unreal Engine, each built around a real problem.">
+<Base title="Blog" description="Posts on multiplayer, debugging and editor tools in Unreal Engine." crumbs={crumbs} noindex={!posts.length}>
+  <PageHead crumbs={crumbs} title="Blog" lead="Posts on multiplayer, debugging and editor tools in Unreal Engine.">
     {posts.length > 0 && <a class="btn" href="/rss.xml">RSS feed</a>}
   </PageHead>
   <section class="band">
@@ -24,7 +24,7 @@ const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/']];
         ) : (
           <div class="box">
             <h3>First posts coming soon</h3>
-            <p>Practical posts on multiplayer, debugging and editor workflows in Unreal Engine, each built around a real problem and checked against the engine source.</p>
+            <p>Posts on multiplayer, debugging and editor workflows in Unreal Engine.</p>
             <p>Until then, the <a class="link" href="/docs/">docs</a> cover every plugin in detail, and <a class="link" href="/changelog/">What's new</a> lists every release.</p>
           </div>
         )}
