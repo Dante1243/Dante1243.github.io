@@ -10,7 +10,7 @@ A professional site for Don Dev, the Fab seller name. It shows the Unreal Engine
 - Build: Astro. Products and docs are generated from the plugin repos; posts are Markdown files.
 - Fab seller page: https://www.fab.com/sellers/dondev
 
-**Status (2026-12-02):** the site is built in this folder and checked locally (see "Working on the site"). It is not on GitHub yet: no git repo, nothing pushed.
+**Status (2026-12-02):** live at https://dante1243.github.io/. This folder is the git repo (private, `Dante1243/Dante1243.github.io`); every push to `main` rebuilds and redeploys in about 3 minutes. It replaced the old profile page, whose `index.md` is still in the git history.
 
 There are already 11 plugins on Fab (see "Plugins at launch"), each with listing text, a user guide, gallery images and its own accent colour in its repo under `D:\Marketplace`. The site reuses that material instead of retyping it.
 
@@ -209,7 +209,7 @@ How sending works, since the site itself can't send email:
 2. ~~Content sync script, run for all 11 plugins.~~ Done.
 3. ~~Products, product pages, Docs, Compatibility and What's new for all 11.~~ Done.
 4. Home page, About and newsletter box: done. Blog: built, waiting for the first post.
-5. Next: create the GitHub repo and go live on https://dante1243.github.io/, then analytics and Search Console. Then point each Fab listing's docs link and each `.uplugin` `DocsURL` at the site (the Google Docs stay up with a "moved to" note at the top, because installed copies still link to them).
+5. Live on https://dante1243.github.io/ since 2026-12-02. Next: analytics and Search Console, then point each Fab listing's docs link and each `.uplugin` `DocsURL` at the site (the Google Docs stay up with a "moved to" note at the top, because installed copies still link to them).
 6. Resources, once there are two or three things to put in it.
 
 ## First post
@@ -248,7 +248,7 @@ Later posts: one per plugin, each built around the problem search that plugin an
 
 ## Needed from Dante
 
-- Say yes to creating the `Dante1243.github.io` repo and pushing, then set Settings → Pages → Source to "GitHub Actions" in that repo
+- Add the site to Google Search Console and Bing Webmaster Tools and submit `https://dante1243.github.io/sitemap-index.xml`
 - Later: a Buttondown account (newsletter), a GoatCounter account (analytics), YouTube links once there are demo videos
 - After go-live: point each Fab listing's docs link and each `.uplugin` `DocsURL` at the site
 - The first blog post (Replicated ISMs in UE5) still needs writing, with its engine claims checked against the engine source
