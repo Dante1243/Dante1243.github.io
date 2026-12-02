@@ -211,20 +211,19 @@ How sending works, since the site itself can't send email:
 1. ~~Site skeleton: layout, theme switch, top bar, footer, search, 404, Privacy and Support pages.~~ Done.
 2. ~~Content sync script, run for all 11 plugins.~~ Done.
 3. ~~Products, product pages, Docs, Compatibility and What's new for all 11.~~ Done.
-4. Home page, About and newsletter box: done. Blog: built, waiting for the first post.
+4. Home page, About and newsletter box: done. Blog: one post per plugin, 11 in all, written 2026-12-03 (not pushed yet; see "Blog posts").
 5. Live on https://dante1243.github.io/ since 2026-12-02. Next: analytics and Search Console, then point each Fab listing's docs link and each `.uplugin` `DocsURL` at the site (the Google Docs stay up with a "moved to" note at the top, because installed copies still link to them).
 6. Resources, once there are two or three things to put in it.
 
-## First post
+## Blog posts
 
-Replicated Instanced Static Mesh (ISM) in Unreal Engine 5.
+One post per plugin, in `src/content/blog/`, each built around the problem search that plugin answers. Dante's answers and the writing rules are in `notes/blog-interview.md`, which is kept on this PC only (gitignored, never committed or published).
 
-- Use that wording in the title, URL and headings. Mention RISM, HISM and multiplayer naturally.
-- Explain the problem first, then the DIY approach and where it gets painful, then the plugin.
-- Check every engine claim against the engine source.
-- Only publish benchmark numbers that were actually measured.
-
-Later posts: one per plugin, each built around the problem search that plugin answers (for example "read Unreal crash reports without a crash server", "why don't my Steam sessions show up").
+- Shape (like Tom Looman's posts): a short opener, the problem in Dante's own words, how the engine behaves (with the engine function or file and a link to Epic's docs), how the plugin solves it, a usage snippet, a closing with the Fab and docs links.
+- Every engine claim was checked in the engine source for UE 5.4 to 5.8 (`D:\UE_5.x`); every number comes from the plugin's own docs, listing or benchmark.
+- Code from inside a plugin only where Dante approved that exact snippet. No post names the game, names competitors, or gives away how to rebuild a plugin; the full list of rules is in the notes file.
+- Dates are 2026-12-03 with minutes 12:49 to 12:59, which only set the list order (Replicated ISMs first, then the plugin order). Change the dates if posts are released one by one instead.
+- New posts: add `src/content/blog/<slug>.md` with `title`, `description` (under 160 characters), `date`, `tags` (reuse: Multiplayer, Replication, C++, Debugging, Editor, Performance, World Partition, Blueprints, Source Control, Online) and `plugin`.
 
 ## Rules
 
@@ -256,4 +255,4 @@ Later posts: one per plugin, each built around the problem search that plugin an
 - Add the site to Google Search Console and Bing Webmaster Tools and submit `https://dante1243.github.io/sitemap-index.xml`
 - Later: a Buttondown account (newsletter), a GoatCounter account (analytics), YouTube links once there are demo videos
 - After go-live: point each Fab listing's docs link and each `.uplugin` `DocsURL` at the site
-- The first blog post (Replicated ISMs in UE5) still needs writing, with its engine claims checked against the engine source
+- Read the 11 blog posts and say what to change before they're pushed live

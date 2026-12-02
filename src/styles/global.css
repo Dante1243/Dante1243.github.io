@@ -6,6 +6,7 @@ html{scroll-padding-top:84px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;height:auto;display:block}
+h1,h2,h3{overflow-wrap:break-word}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
 code{font:.9em ui-monospace,Consolas,monospace;background:var(--code);border:1px solid var(--edge);border-radius:5px;padding:0 4px;overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -75,7 +76,8 @@ a.tag:hover{color:var(--ink)}
 .phg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .crumbs{display:flex;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:16px}
 .crumbs a:hover{color:var(--acc)}
-.sec{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}
+.sec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:20px}
+.sec h2{min-width:0}
 .sec h2{font-size:clamp(24px,2.8vw,32px)}
 .sec>a{color:var(--acc);font-weight:600;white-space:nowrap}
 .sec>span{color:var(--mute);font-size:14px}
@@ -177,7 +179,13 @@ details>p,details>div{color:var(--mute);margin:8px 0 0}
 .art p,.art li{font-size:17px}
 .art .dt{color:var(--mute);font-size:14px;margin:0 0 22px}
 .art .shot{margin:8px 0 18px}
-pre{position:relative;overflow-x:auto;background:var(--code);border:1px solid var(--edge);border-radius:10px;padding:16px;font:14px/1.6 ui-monospace,Consolas,monospace;margin:18px 0}
+.art h2,.art h3{scroll-margin-top:90px}
+.art img{border:1px solid var(--edge);border-radius:12px;margin:20px 0}
+.art blockquote{margin:20px 0;padding:12px 18px;border-left:3px solid var(--pc,var(--acc));background:var(--panel);border-radius:0 10px 10px 0}
+.art blockquote p{margin:0;color:var(--mute)}
+.art table{display:block;overflow-x:auto;margin:20px 0}
+.art hr{border:0;border-top:1px solid var(--edge);margin:36px 0}
+pre{position:relative;overflow-x:auto;tab-size:4;background:var(--code);border:1px solid var(--edge);border-radius:10px;padding:16px;font:14px/1.6 ui-monospace,Consolas,monospace;margin:18px 0}
 pre code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap:normal}
 :root[data-theme=light] .astro-code,:root[data-theme=light] .astro-code span{color:var(--shiki-light)!important;background-color:var(--shiki-light-bg)!important}
 .copy{position:absolute;top:8px;right:8px;font:500 12px Inter,sans-serif;padding:4px 8px;border-radius:6px;border:1px solid var(--edge);background:var(--panel);color:var(--mute);cursor:pointer}
@@ -195,6 +203,12 @@ pre code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap:norm
 .toc h2{margin:0 0 8px;font:600 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .toc a{display:block;padding:4px 0;color:var(--mute)}
 .toc a:hover{color:var(--acc)}
+.ptoc{border:1px solid var(--edge);border-radius:12px;background:var(--panel);padding:16px 20px;margin:20px 0 28px;font-size:15px}
+.ptoc h2{margin:0 0 8px!important;font:600 13px Inter,sans-serif!important;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.ptoc ol{margin:0;padding-left:20px}
+.ptoc li{padding:2px 0}
+.ptoc a{color:var(--ink)}
+.ptoc a:hover{color:var(--acc)}
 .doc{max-width:76ch}
 .doc .eyebrow{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:10px}
 .doc .eyebrow img{width:24px;height:24px;border-radius:6px}

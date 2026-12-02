@@ -2,15 +2,15 @@
 import Base from '../../../layouts/Base.astro';
 import PageHead from '../../../components/PageHead.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { fmtDate } from '../../../lib/plugins';
+import { fmtDate, tagSlug } from '../../../lib/plugins';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
   const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
-  return tags.map((tag) => ({ params: { tag: tag.toLowerCase() }, props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) } }));
+  return tags.map((tag) => ({ params: { tag: tagSlug(tag) }, props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) } }));
 }
 const { tag, posts } = Astro.props as { tag: string; posts: CollectionEntry<'blog'>[] };
-const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/'], [tag, `/blog/tags/${tag.toLowerCase()}/`]];
+const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/'], [tag, `/blog/tags/${tagSlug(tag)}/`]];
 ---
 <Base title={`${tag} posts`} description={`Don Dev posts about ${tag} in Unreal Engine.`} crumbs={crumbs}>
   <PageHead crumbs={crumbs} title={`Posts tagged ${tag}`} />

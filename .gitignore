@@ -7,3 +7,5 @@ dist/
 mockup/data.js
 mockup/img/
 .claude/settings.local.json
+# private writing notes (interview answers), kept on this PC only
+notes/

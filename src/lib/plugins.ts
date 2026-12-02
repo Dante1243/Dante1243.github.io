@@ -56,3 +56,6 @@ export function mailto(p?: Plugin, kind = 'Bug') {
     : '';
   return `mailto:${SITE.support}?subject=${encodeURIComponent(subject)}${body ? '&body=' + encodeURIComponent(body) : ''}`;
 }
+
+/** URL slug for a blog tag: "Source Control" -> "source-control", "C++" -> "cpp". */
+export const tagSlug = (t: string) => t.toLowerCase().replace(/\+/g, 'p').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
