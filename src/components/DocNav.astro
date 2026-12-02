@@ -1,0 +1,19 @@
+---
+import { type Plugin, LIVE } from '../lib/plugins';
+interface Props { p: Plugin; current?: string }
+const { p, current = '' } = Astro.props;
+---
+<nav class="dnav" aria-label={`${p.name} docs`}>
+  <select aria-label="Choose a plugin's docs" data-go>
+    {LIVE.map((q) => <option value={`/docs/${q.slug}/`} selected={q === p}>{q.name}</option>)}
+  </select>
+  <details open>
+    <summary class="btn" style="width:100%;justify-content:space-between">Sections <span aria-hidden="true">▾</span></summary>
+    <div class="links">
+      <a href={`/docs/${p.slug}/`} aria-current={current ? undefined : 'page'}>Overview</a>
+      {p.docs.map((d) => <a href={`/docs/${p.slug}/${d.id}/`} aria-current={current === d.id ? 'page' : undefined}>{d.title}</a>)}
+    </div>
+  </details>
+  <!-- On phones the section list starts closed so the page content comes first; it reopens if the window gets wide again. -->
+  <script is:inline>(function(d){var m=matchMedia('(max-width:760px)');d.open=!m.matches;m.addEventListener('change',function(){d.open=!m.matches})})(document.currentScript.previousElementSibling)</script>
+</nav>

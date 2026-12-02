@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { type Plugin, img, range, KIND } from '../lib/plugins';
+interface Props { p: Plugin; eager?: boolean }
+const { p, eager = false } = Astro.props;
+---
+<a class="card" href={`/products/${p.slug}/`} style={`--pc:${p.color}`} data-cats={p.cats.join('|')}>
+  <Image class="thumb" src={img(p, 'thumb.webp')} alt="" widths={[480, 800, 1200]} sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 400px" loading={eager ? 'eager' : 'lazy'} />
+  <div class="in">
+    <h3>{p.name}</h3>
+    <p>{p.pitch}</p>
+    <div class="meta"><span>{range(p)} · {KIND[p.kind]}</span><span class="go">View →</span></div>
+  </div>
+</a>

@@ -1,0 +1,14 @@
+---
+// A screenshot that opens full size in the viewer.
+import { Image, getImage } from 'astro:assets';
+import { type Plugin, img } from '../lib/plugins';
+interface Props { p: Plugin; i: number; eager?: boolean; sizes?: string }
+const { p, i, eager = false, sizes = '(max-width: 960px) 92vw, 640px' } = Astro.props;
+const g = p.gallery[i];
+const src = img(p, g.file);
+const full = await getImage({ src, width: 1600, format: 'webp' });
+const alt = g.title ? `${g.title}. ${g.sub}` : `${p.name} screenshot ${i + 1}`;
+---
+<button type="button" class="shot" data-full={full.src} data-title={g.title || p.name} data-sub={g.sub} aria-label={`Open screenshot: ${g.title || p.name}`}>
+  <Image src={src} alt={alt} widths={[480, 800, 1280]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+</button>

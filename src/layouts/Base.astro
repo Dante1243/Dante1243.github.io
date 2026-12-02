@@ -1,0 +1,140 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { SITE } from '../site.config.mjs';
+import resources from '../data/resources.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  crumbs?: [string, string?][];
+  jsonld?: object[];
+  /** Search index group for this page (Plugins, Docs, Posts). Leave out to keep the page out of search. */
+  search?: string;
+  searchSub?: string;
+}
+const { title, description = SITE.description, image, type = 'website', noindex = false, crumbs = [], jsonld = [], search, searchSub } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image ? new URL((await getImage({ src: image, width: 1200, format: 'jpg' })).src, Astro.site).href : new URL('/og.png', Astro.site).href;
+const path = Astro.url.pathname;
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const nav = [
+  ['Products', '/products/'],
+  ['Docs', '/docs/'],
+  ...(posts.length ? [['Blog', '/blog/']] : []),
+  ...(resources.length ? [['Resources', '/resources/']] : []),
+  ['About', '/about/'],
+];
+const breadcrumb = crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([name, href], i) => ({
+        '@type': 'ListItem', position: i + 1, name, item: new URL(href || path, Astro.site).href,
+      })),
+    }
+  : null;
+const ld = [...jsonld, ...(breadcrumb ? [breadcrumb] : [])];
+const ann = SITE.announcement;
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+  <meta name="theme-color" content="#0e1012">
+  <script is:inline>
+    try{if(localStorage.getItem('dd-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f6f7f9'}}catch(e){}
+  </script>
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:type" content={type}>
+  <meta property="og:title" content={title || SITE.name}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  {posts.length > 0 && <link rel="alternate" type="application/rss+xml" title="Don Dev blog" href="/rss.xml">}
+  <link rel="alternate" type="application/rss+xml" title="Don Dev plugin updates" href="/changelog/rss.xml">
+  {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
+  {SITE.goatcounter && <script is:inline async data-goatcounter={`https://${SITE.goatcounter}.goatcounter.com/count`} src="//gc.zgo.at/count.js"></script>}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {ann && (
+    <div class="ann" id="ann" data-id={ann.id} hidden>
+      <div class="wrap">{ann.text} <a href={ann.link}>{ann.linkText} →</a></div>
+      <button type="button" id="annX" aria-label="Dismiss announcement">×</button>
+    </div>
+  )}
+  <header class="top">
+    <div class="bar">
+      <a class="logo" href="/" aria-label="Don Dev home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--acc)"/><path d="M8 8h5.5a6 6 0 0 1 0 12H8z" fill="none" stroke="var(--acc-ink)" stroke-width="2.6"/><circle cx="20.5" cy="8" r="2" fill="var(--acc-ink)"/></svg>Don Dev</a>
+      <nav id="nav" aria-label="Main">
+        {nav.map(([t, h]) => <a href={h} aria-current={path.startsWith(h!) ? 'page' : undefined}>{t}</a>)}
+      </nav>
+      <div class="tools">
+        <button class="search" type="button" id="sxBtn" aria-label="Search"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+        <button class="ib" type="button" id="themeBtn" aria-label="Switch theme" title="Switch between dark and light">
+          <svg class="ic-dark" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="ic-light" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 11.2A6.2 6.2 0 0 1 6.8 3.5a6.2 6.2 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="ib" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" data-pagefind-body={search ? '' : undefined}>
+    {search && <span hidden data-pagefind-meta={`type:${search}`}></span>}
+    {searchSub && <span hidden data-pagefind-meta={`sub:${searchSub}`}></span>}
+    <slot />
+  </main>
+
+  <footer class="band foot-band">
+    <div class="wrap">
+      <div class="foot">
+        <div><a class="logo" href="/">Don Dev</a><p>{SITE.tagline}.</p><p>Support: <a class="mail" href={`mailto:${SITE.support}`}>{SITE.support}</a></p></div>
+        <div><h2>Products</h2><a href="/products/">All plugins</a><a href="/compatibility/">Compatibility</a><a href="/changelog/">What's new</a><a href={SITE.seller} target="_blank" rel="noopener">Fab seller page ↗</a></div>
+        <div><h2>Learn</h2><a href="/docs/">Docs</a>{posts.length > 0 && <a href="/blog/">Blog</a>}{resources.length > 0 && <a href="/resources/">Resources</a>}<a href="/changelog/rss.xml">Updates RSS feed</a></div>
+        <div><h2>Help</h2><a href="/support/">Support</a><a href="/support/#email">Report a bug</a><a href="/about/">About</a><a href="/privacy/">Privacy</a></div>
+      </div>
+      <div class="fnote"><span>© {new Date().getFullYear()} Don Dev. Unreal Engine is a trademark of Epic Games. Don Dev is not affiliated with Epic Games.</span></div>
+    </div>
+  </footer>
+
+  <button class="ib totop" type="button" id="toTop" aria-label="Back to top"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+
+  <div class="sx" id="sx" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="sxbox">
+      <div class="sxin"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.6"/></svg><input id="sxq" type="search" placeholder="Search plugins and docs" autocomplete="off" aria-label="Search plugins and docs" aria-controls="sxr"><kbd>Esc</kbd></div>
+      <div class="sxr" id="sxr" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button class="lbp" type="button" aria-label="Previous screenshot">‹</button>
+    <figure><img id="lbi" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><figcaption id="lbc"></figcaption></figure>
+    <button class="lbn" type="button" aria-label="Next screenshot">›</button>
+    <button class="lbx" type="button" aria-label="Close">×</button>
+  </div>
+
+  <script>import '../scripts/site.ts';</script>
+</body>
+</html>

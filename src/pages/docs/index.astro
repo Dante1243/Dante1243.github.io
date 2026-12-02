@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { Image } from 'astro:assets';
+import { LIVE, img, range } from '../../lib/plugins';
+const crumbs: [string, string?][] = [['Home', '/'], ['Docs', '/docs/']];
+---
+<Base title="Documentation" description="User guides for every Don Dev Unreal Engine plugin: install steps, a quick start, the full reference and troubleshooting." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Documentation" lead="Install steps, a quick start, the full reference and fixes for common problems, for every plugin. The Fab listings link here." />
+  <section class="band">
+    <div class="wrap dl">
+      {LIVE.map((p) => (
+        <div class="box" style={`--pc:${p.color}`}>
+          <div class="hd">
+            <Image src={img(p, 'icon.png')} alt="" width={88} height={88} />
+            <div><h2><a href={`/docs/${p.slug}/`}>{p.name}</a></h2><p>v{p.version} · {range(p)}</p></div>
+          </div>
+          <ul class="res">
+            {p.docs.filter((d) => /^(installation|quick-start|troubleshooting)/.test(d.id)).map((d) => <li><a href={`/docs/${p.slug}/${d.id}/`}>{d.title}<span>→</span></a></li>)}
+            <li><a href={`/docs/${p.slug}/`}>All {p.docs.length} sections<span>→</span></a></li>
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

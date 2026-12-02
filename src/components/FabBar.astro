@@ -1,0 +1,12 @@
+---
+import { type Plugin, img } from '../lib/plugins';
+import { Image } from 'astro:assets';
+interface Props { p: Plugin }
+const { p } = Astro.props;
+---
+<div class="fabbar" id="fabbar" aria-hidden="true">
+  <Image src={img(p, 'icon.png')} alt="" width={72} height={72} />
+  <b>{p.name}</b>
+  <a class="btn" href={`/docs/${p.slug}/`} tabindex="-1">Docs</a>
+  <a class="btn pri" href={p.fab} target="_blank" rel="noopener" tabindex="-1" data-goatcounter-click={`fab-${p.slug}-bar`}>Get it on Fab ↗</a>
+</div>

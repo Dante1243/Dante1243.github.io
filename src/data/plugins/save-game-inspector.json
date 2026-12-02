@@ -1,0 +1,419 @@
+{
+ "order": 6,
+ "slug": "save-game-inspector",
+ "status": "live",
+ "cats": [
+  "Debugging"
+ ],
+ "rel": [
+  "crash-inspector",
+  "blueprint-status-scanner"
+ ],
+ "problem": "A player's save file won't load",
+ "name": "Save Game Inspector & Repair",
+ "version": "1.0.1",
+ "fab": "https://www.fab.com/listings/8df2fc3e-66dc-4919-8931-9cc05095de37",
+ "color": "#2BD96B",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Open any .sav file in the editor: see every property, edit and compare saves, and find out why a player's save won't load, then repair it.",
+ "storeTitle": "Save Game Inspector & Repair - View, Edit, Compare and Fix .sav Files in the Editor",
+ "short": "Open any USaveGame .sav file in the editor and see every property, edit values, compare two saves, and find out why a player's save won't load. Damaged and outdated saves are explained line by line and repaired without losing what can still be read, with a backup written before every save.",
+ "shortHtml": "Open any USaveGame .sav file in the editor and see every property, edit values, compare two saves, and find out why a player&#39;s save won&#39;t load. Damaged and outdated saves are explained line by line and repaired without losing what can still be read, with a backup written before every save.",
+ "intro": [
+  "A player sends you a save that won&#39;t load, or your new build quietly resets everyone&#39;s progress. Open the file and see exactly what is in it, what is wrong, and fix it.",
+  "<b>Save Game Inspector &amp; Repair</b> adds two editor tabs under <b>Tools &gt; Save Games</b>:"
+ ],
+ "features": [
+  {
+   "h": "Inspect",
+   "p": "Every property of the save in a tree: numbers, strings, names, texts, enums, structs, arrays, sets, maps, object and soft references. Types, the bytes behind each value and their offset in the file. Search by name or value. Properties the engine left out because they equal their default are listed with the value the game will load."
+  },
+  {
+   "h": "Edit",
+   "p": "Change any value in place, add or remove array, set and map elements, add missing properties. Changes are marked, with undo and redo. Export to JSON and import JSON back."
+  },
+  {
+   "h": "Diagnose",
+   "p": "A bounds-checked reader that never trusts the file: wrong size fields, truncated files, garbage in arrays, bad strings, unknown classes, and saves from a newer engine are each reported with the property and byte offset, and reading continues past the damage to recover the rest."
+  },
+  {
+   "h": "Class check",
+   "p": "Compares the save with your current save class: removed and renamed properties (including Blueprint renames, matched by property GUID), changed types, unknown enum values and missing assets, with what the engine will do on load and which values players would lose."
+  },
+  {
+   "h": "Repair",
+   "p": "One-click &quot;Fix Everything Safe&quot;, or single actions: drop damaged values, convert types, rename or remove properties, retarget the save to a renamed class, rebuild a damaged header."
+  },
+  {
+   "h": "Test Load in Engine",
+   "p": "Runs the edited save through UGameplayStatics::LoadGameFromMemory, the way your game loads it, and shows anything the engine reported."
+  },
+  {
+   "h": "Compare",
+   "p": "A diff tab that shows every difference between two saves, down to single struct fields and array elements."
+  },
+  {
+   "h": "Live saves",
+   "p": "Snapshot a save object that exists in memory during Play In Editor, edit it, and apply the values back to the running game."
+  },
+  {
+   "h": "Compressed and wrapped saves",
+   "p": "Zlib, gzip and Unreal compressed archives are decoded automatically, and a small header-only interface (ISaveGameInspectorCodec) lets you plug in your game&#39;s own encryption or format."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "Never overwrites a save without first keeping the previous file as <code>&lt;Slot&gt;.&lt;date&gt;.sav.bak</code> next to it.",
+    "Damaged bytes are never handed to the engine&#39;s loader: the plugin&#39;s own reader validates the file first, so a corrupt save can&#39;t crash the editor.",
+    "Saves written by a newer engine version are not test-loaded in an older editor.",
+    "Nothing is written until you click Save; every change can be undone.",
+    "Lists the project&#39;s saves, and with one checkbox the saves of a packaged Windows build of the project."
+   ]
+  }
+ ],
+ "setup": "<b>No setup.</b> Enable the plugin, open Tools &gt; Save Games &gt; Save Game Inspector, and click a save (or drop any .sav file on the tab). Editor-only: nothing is added to your packaged game.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>SaveGameInspector</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "49 C++ classes and structs (Slate UI and the save reader/writer; no UObject classes)"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A (editor-only, not included in packaged games)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Reads saves written by UGameplayStatics (SaveGameToSlot / SaveGameToMemory / AsyncSaveGameToSlot)"
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; Save Games &gt; Save Game Inspector (and Save Game Diff). You can also drop a .sav file on the tab, or run <code>SaveGameInspector.Open &lt;path or slot name&gt;</code> in the console."
+  ],
+  [
+   "Which save files can it read?",
+   "Any save made with UGameplayStatics (SaveGameToSlot, SaveGameToMemory, AsyncSaveGameToSlot) in Unreal Engine 5.4 or newer, from C++ or Blueprint save game classes. Saves from UE 5.3 and earlier are detected and reported as not supported."
+  ],
+  [
+   "Does it need my save game class?",
+   "No. The file is read on its own, so you can open saves whose class was deleted or renamed. When the class exists, the inspector also checks the save against it and shows what will and won&#39;t load."
+  ],
+  [
+   "My game compresses or encrypts its saves.",
+   "zlib, gzip and Unreal compressed archives (FArchiveSaveCompressedProxy) are decoded automatically, and written back in the same format. For your own format, implement the header-only ISaveGameInspectorCodec interface (decode, and optionally encode) in an editor module and register it; the plugin then opens and saves those files too."
+  ],
+  [
+   "Can it really fix a player&#39;s broken save?",
+   "It recovers everything that can still be read: values after a wrong size field, the properties before a cut-off end, entries around garbage in an array. Values that are truly gone are listed, and the save loads with their defaults. Test Load in Engine confirms the game can load the result before you send it back."
+  ],
+  [
+   "Can a corrupt save crash my editor?",
+   "The plugin reads files with its own bounds-checked reader and only hands bytes to the engine (Test Load, Apply to Live Object) once every value could be read and the save was written by this engine version or older."
+  ],
+  [
+   "Is my original file safe?",
+   "Yes. Saving always keeps the previous file as <code>&lt;Slot&gt;.&lt;yyyymmdd-HHMMSS&gt;.sav.bak</code> next to it, and nothing is written until you click Save."
+  ],
+  [
+   "Can I edit a save while the game is running in Play In Editor?",
+   "Yes: Live Saves lists the save objects in memory, opens a snapshot, and Apply to Live Object copies your edits into the running game&#39;s object."
+  ],
+  [
+   "Can I open saves from a packaged build?",
+   "Yes, any .sav file can be opened from disk or dropped on the tab. On Windows, the &quot;Packaged game saves&quot; checkbox lists the saves of a packaged build of the current project (%LOCALAPPDATA%\\&lt;Project&gt;\\Saved\\SaveGames)."
+  ],
+  [
+   "Is anything added to my project or packaged game?",
+   "No. It&#39;s one editor module with no content; it is not included in packaged games."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source, as with every Fab code plugin."
+  ],
+  [
+   "How do I get help or report a bug?",
+   "Email uedondev@gmail.com with the engine version and, if you can, the .sav file (or the text from Copy Report)."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "See everything inside a save file",
+   "sub": "Every property, struct, array, map and set, with its type and its bytes in the file"
+  },
+  {
+   "file": "02_repair.webp",
+   "title": "Find out why a save won't load",
+   "sub": "Wrong sizes, cut-off files and damaged values, each explained, and repaired in one click"
+  },
+  {
+   "file": "03_testload.webp",
+   "title": "Check that the game can load it",
+   "sub": "Test Load runs the save through LoadGameFromMemory, the way your game does"
+  },
+  {
+   "file": "04_classcheck.webp",
+   "title": "Catch saves your new build breaks",
+   "sub": "Renamed and removed properties, changed types, and the values players would lose"
+  },
+  {
+   "file": "05_compare.webp",
+   "title": "Compare two saves side by side",
+   "sub": "21 changed, 3 added: every difference, down to single struct fields"
+  },
+  {
+   "file": "06_edit.webp",
+   "title": "Edit any value in place",
+   "sub": "Changes are marked, with full undo. Nothing is written until you save"
+  },
+  {
+   "file": "07_backup.webp",
+   "title": "The original is always kept",
+   "sub": "Saving writes a timestamped backup of the previous file first"
+  }
+ ],
+ "guideIntro": "<p>Save Game Inspector &amp; Repair opens <code>.sav</code> files in the Unreal Editor. It shows every property of the\r\nsaved <code>USaveGame</code> object in a tree, lets you edit values and save them back, compares two saves, and\r\ndiagnoses and repairs damaged or outdated saves. It reads the file with its own bounds-checked reader, so a corrupt\r\nsave can't crash the editor, and it always keeps the previous file as a backup when it writes one. It lives under\r\n<b>Tools &gt; Save Games</b> and needs no setup and no content.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\r\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Save Game Inspector &amp; Repair</b> and click <b>Install to Engine</b> for your engine version.</li>\r\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Save Game Inspector</b> and tick <b>Enabled</b>.</li>\r\n  <li>Restart the editor when asked.</li>\r\n</ol>\r\n<p>The plugin is editor-only: one editor module, no content, no other plugins required. Nothing is added to your\r\nproject's content and it is never included in packaged games.</p>",
+   "headings": [],
+   "summary": "The plugin is editor-only: one editor module, no content, no other plugins required. Nothing is added to your project's content and it is never included in packaged games."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\r\n  <li>Choose <b>Tools &gt; Save Games &gt; Save Game Inspector</b>. The tab lists the saves in your project's\r\n      <code>Saved/SaveGames</code> folder (the ones Play In Editor writes).</li>\r\n  <li>Click a save in the list, or click <b>Open...</b>, or drop any <code>.sav</code> file on the tab.</li>\r\n  <li>Browse the tree. Expand structs, arrays, maps and sets with the arrows, or click <b>Expand</b>.</li>\r\n  <li>To change a value, select its row and click the value (or double-click the row), type, and press Enter.</li>\r\n  <li>Click <b>Save</b> (Ctrl+S). The previous file is kept next to it as <code>&lt;Slot&gt;.&lt;date&gt;.sav.bak</code>.</li>\r\n</ol>\r\n<p class=\"note\"><b>Tip:</b> the status in the top right of the tab (<b>OK</b>, or a count of errors and warnings) tells\r\nyou at a glance whether the game will load the save as it is. The <b>Problems</b> panel lists every issue.</p>",
+   "headings": [],
+   "summary": "Tip: the status in the top right of the tab (OK, or a count of errors and warnings) tells you at a glance whether the game will load the save as it is. The Problems panel lists every issue."
+  },
+  {
+   "id": "the-inspector-window",
+   "title": "The inspector window",
+   "html": "<h3 id=\"save-list-left\">Save list (left)</h3>\r\n<p>Lists the <code>.sav</code> files in <code>Saved/SaveGames</code> with their size and age. The open save is\r\nhighlighted. The refresh button lists the folder again; the folder button opens it in the file browser.\r\nTick <b>Packaged game saves</b> to list the saves of a packaged Windows build of this project instead\r\n(<code>%LOCALAPPDATA%\\&lt;Project&gt;\\Saved\\SaveGames</code>). If your project sets a custom save system\r\n(<code>[PlatformFeatures] SaveGameSystemModule</code> in Engine.ini), a note says so: its saves may be stored elsewhere\r\nor in another format.</p>\r\n\r\n<h3 id=\"header-line\">Header line</h3>\r\n<p>Under the file name: the save game class, the engine version that wrote it, the size, how many properties are in the\r\nfile and how many are at their class default, and the full path.</p>\r\n\r\n<h3 id=\"property-tree\">Property tree</h3>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Column</th><th>Shows</th></tr>\r\n  <tr><td>Property</td><td>The property name, or the index/key for container elements. A warning or error icon marks rows with problems. A <code>*</code> marks values you changed.</td></tr>\r\n  <tr><td>Value</td><td>The value. Structs and containers show a summary; expand them to see each field or element.</td></tr>\r\n  <tr><td>Type</td><td>The type as stored in the file (Int, Float, Array of ..., Map of ... to ..., the struct or enum name).</td></tr>\r\n  <tr><td>Notes</td><td>How the property relates to your current class: <i>Not in &lt;Class&gt;</i>, <i>Converted to ... on load</i>, <i>Class has ...</i>, <i>Not in the file (class default)</i>.</td></tr>\r\n  <tr><td>Offset</td><td>Where the value is in the file (hex) and its size in bytes.</td></tr>\r\n</table></div>\r\n<p><b>Search</b> (Ctrl+F) filters by property name or value. <b>Class defaults</b> also lists properties that are not\r\nin the file: the engine only writes values that differ from their default, so these load with the default shown\r\n(greyed). Struct fields the engine left out are listed under their struct the same way.</p>\r\n\r\n<h3 id=\"problems-and-details-bottom\">Problems and Details (bottom)</h3>\r\n<p><b>Problems</b> lists every issue found, with its severity (error, warning, note), the property and the byte\r\noffset. Click one to select the property in the tree. <b>Details</b> shows the header (format, class, engine and\r\ncustom versions) when nothing is selected, or the selected property's type, tag and the raw bytes behind it.</p>",
+   "headings": [
+    {
+     "id": "save-list-left",
+     "text": "Save list (left)"
+    },
+    {
+     "id": "header-line",
+     "text": "Header line"
+    },
+    {
+     "id": "property-tree",
+     "text": "Property tree"
+    },
+    {
+     "id": "problems-and-details-bottom",
+     "text": "Problems and Details (bottom)"
+    }
+   ],
+   "summary": "Lists the .sav files in Saved/SaveGames with their size and age. The open save is highlighted. The refresh button lists the folder again; the folder button opens it in the file browser. Tick Packaged game saves to list the saves of a packaged Windows build of this project instead (%LOCALAPPDATA%\\<Project>\\Saved\\SaveGames). If your project sets a custom save system ([PlatformFeatures] SaveGameSystemModule in Engine.ini), a note says so: its saves may be stored elsewhere or in another format."
+  },
+  {
+   "id": "editing-a-save",
+   "title": "Editing a save",
+   "html": "<ul>\r\n  <li><b>Values:</b> select a row and click its value, or double-click the row for an edit dialog. Booleans have a\r\n      checkbox; for enums, the edit dialog lists the enum's values. Dates use <code>2026-11-23 12:30:00</code>, time spans\r\n      <code>days.hours:minutes:seconds</code>.</li>\r\n  <li><b>Right-click menu</b> on a row: <b>Edit Value...</b>, <b>Copy Value</b>, <b>Copy Path</b>,\r\n      <b>Rename Property...</b>, <b>Convert Type...</b>, <b>Add Element</b>, <b>Duplicate Element</b>,\r\n      <b>Remove Element</b>, <b>Remove Property (Use Class Default)</b>.</li>\r\n  <li><b>Properties not in the file</b> (greyed rows, with Class defaults ticked): right-click &gt; <b>Add to Save</b>\r\n      writes the property into the save with its default value so you can edit it. This works for top-level\r\n      properties and for struct fields.</li>\r\n  <li><b>Undo / Redo</b> (Ctrl+Z / Ctrl+Y) cover every change, including repairs and JSON imports.</li>\r\n</ul>\r\n<p>After every change the save is checked against its class again, so the Problems panel stays current.</p>",
+   "headings": [],
+   "summary": "After every change the save is checked against its class again, so the Problems panel stays current."
+  },
+  {
+   "id": "saving-and-backups",
+   "title": "Saving and backups",
+   "html": "<ul>\r\n  <li><b>Save</b> (Ctrl+S) writes the open file. If the file exists, it is first kept as\r\n      <code>&lt;Slot&gt;.&lt;yyyymmdd-HHMMSS&gt;.sav.bak</code> in the same folder. A notification names the backup.</li>\r\n  <li><b>Save As...</b> writes to another file (with a backup if that file exists).</li>\r\n  <li><b>Reload</b> (F5) reads the file again from disk; unsaved edits are lost.</li>\r\n  <li>Nothing is written until you save. Closing the tab or the editor with unsaved edits asks first.</li>\r\n  <li>Saves are written in the same layout the engine uses, and in the same container (compression or codec) the\r\n      file was read from.</li>\r\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "diagnosing-a-broken-save",
+   "title": "Diagnosing a broken save",
+   "html": "<p>Open the save. The reader never trusts the file: every size, count and string length is checked against the bytes\r\nthat are really there. When something is wrong it reports it and keeps reading, so you see everything that can still\r\nbe recovered. Typical problems:</p>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Problem</th><th>What it means</th></tr>\r\n  <tr><td>Not a save file / bad header</td><td>The file does not start with a valid save header (wrong magic, impossible version numbers, bad strings).</td></tr>\r\n  <tr><td>Wrong size field</td><td>A property says its value is N bytes but the value is not. The engine rejects the property (and with checks on an editor can crash on it). The inspector reads the real value; saving writes the right size.</td></tr>\r\n  <tr><td>File cut off</td><td>The save ends in the middle of a property. Everything before it is recovered; the rest loads with defaults.</td></tr>\r\n  <tr><td>Damaged value</td><td>Bytes that can't be a valid value (garbage in an array, a bad string length). Shown as damaged; Repair can drop them.</td></tr>\r\n  <tr><td>Class not found</td><td>The save's class no longer exists. <code>LoadGameFromSlot</code> returns null for such saves without any message. The data is intact: use Repair &gt; Change Class.</td></tr>\r\n  <tr><td>Saved by a newer engine</td><td>The save uses versions this editor doesn't know. It is shown, but not test-loaded through the engine.</td></tr>\r\n  <tr><td>Extra bytes after the end</td><td>Bytes after the save object (often a game's own footer or checksum). The engine ignores them; they are kept when saving.</td></tr>\r\n</table></div>\r\n<p>Use <b>Copy Report</b> to copy the header and every problem as text, for a bug report.</p>",
+   "headings": [],
+   "summary": "Open the save. The reader never trusts the file: every size, count and string length is checked against the bytes that are really there. When something is wrong it reports it and keeps reading, so you see everything that can still be recovered. Typical problems:"
+  },
+  {
+   "id": "repair",
+   "title": "Repair",
+   "html": "<p>The <b>Repair</b> menu changes the open save; nothing is written until you click Save, and Undo reverts it. Each\r\naction shows what it changed.</p>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Action</th><th>What it does</th></tr>\r\n  <tr><td>Fix Everything Safe</td><td>Drops values that are damaged beyond recovery and fixes file-level damage (wrong sizes, a cut-off end), and converts properties whose type changed in the class when the conversion keeps the value. Review the result, then Save.</td></tr>\r\n  <tr><td>Drop Damaged Values</td><td>Only the first part of the above: removes damaged values so the rest of the save loads. Those properties load with their defaults.</td></tr>\r\n  <tr><td>Remove Properties Not in the Class</td><td>Deletes properties the class no longer has (the engine skips them anyway). Rename them instead if they were renamed.</td></tr>\r\n  <tr><td>Change Class...</td><td>Points the save at another save game class, for example after the class was renamed or moved.</td></tr>\r\n  <tr><td>Rebuild Header for This Engine</td><td>Replaces the engine and object versions in the header with this editor's. For damaged headers or headers that claim a version that doesn't exist.</td></tr>\r\n  <tr><td>Decode (Compressed or Codec)</td><td>Tries zlib, gzip, Unreal compressed archives and your registered codecs on a file that was not recognised automatically.</td></tr>\r\n  <tr><td>Remove the Game's Container</td><td>From now on, saves the plain save without the compression, codec or bytes the game put around it.</td></tr>\r\n</table></div>\r\n<p>Per-property fixes are in the right-click menu: <b>Rename Property...</b> (the dialog lists the class properties\r\nthat are missing from the save) and <b>Convert Type...</b>.</p>",
+   "headings": [],
+   "summary": "The Repair menu changes the open save; nothing is written until you click Save, and Undo reverts it. Each action shows what it changed."
+  },
+  {
+   "id": "class-check-saves-from-an-older-build",
+   "title": "Class check: saves from an older build",
+   "html": "<p>When the save's class exists in your project, every property is compared with it:</p>\r\n<ul>\r\n  <li><b>Not in &lt;Class&gt;</b>: the property was removed or renamed. The engine skips it, so the value is lost on load.\r\n      If it was renamed, use Rename Property to keep it. Blueprint renames are matched automatically by property GUID,\r\n      and core redirects are followed.</li>\r\n  <li><b>Converted to ... on load</b>: the type changed and the engine converts it (for example Int to Float).</li>\r\n  <li><b>Class has ...</b>: the type changed and the engine can't convert it, so the value is dropped. Use Convert Type.</li>\r\n  <li>Enum values that no longer exist, static array indices past the new size, and references to assets that were\r\n      deleted or moved are reported too.</li>\r\n</ul>\r\n<p>If the class is not loaded yet (a Blueprint class, say), the inspector loads it to check. Saves whose class is\r\nmissing are still shown in full.</p>",
+   "headings": [],
+   "summary": "When the save's class exists in your project, every property is compared with it:"
+  },
+  {
+   "id": "test-load-in-engine",
+   "title": "Test Load in Engine",
+   "html": "<p><b>Test Load in Engine</b> writes the save (with your edits) to memory and loads it with\r\n<code>UGameplayStatics::LoadGameFromMemory</code>, exactly as your game will. The result appears as a notification and\r\nin Details, with anything the engine logged. It is offered only when every value could be read, and not for saves\r\nwritten by a newer engine than the editor's.</p>",
+   "headings": [],
+   "summary": "Test Load in Engine writes the save (with your edits) to memory and loads it with UGameplayStatics::LoadGameFromMemory, exactly as your game will. The result appears as a notification and in Details, with anything the engine logged. It is offered only when every value could be read, and not for saves written by a newer engine than the editor's."
+  },
+  {
+   "id": "live-saves-play-in-editor",
+   "title": "Live saves (Play In Editor)",
+   "html": "<ol>\r\n  <li>Start Play In Editor and let your game create or load its save object.</li>\r\n  <li>Click <b>Live Saves...</b> and pick one of the save objects in memory. A snapshot of it opens in the inspector.</li>\r\n  <li>Edit it, then click <b>Apply to Live Object</b>: the edited save is loaded through the engine and its values are\r\n      copied into the running game's object.</li>\r\n</ol>\r\n<p>Your game may write its save again (on exit, autosave, and so on) and replace what you applied; that is your game's\r\nown logic.</p>",
+   "headings": [],
+   "summary": "Your game may write its save again (on exit, autosave, and so on) and replace what you applied; that is your game's own logic."
+  },
+  {
+   "id": "comparing-two-saves",
+   "title": "Comparing two saves",
+   "html": "<p>Click <b>Compare...</b> to compare the open save (with your edits) with another file, or open\r\n<b>Tools &gt; Save Games &gt; Save Game Diff</b> and pick A and B with <b>Browse...</b>. The diff tab shows every\r\nproperty side by side; changed, added and removed values are coloured, with a count at the top. <b>Only\r\ndifferences</b> hides equal values; <b>Swap A and B</b> swaps the sides.</p>",
+   "headings": [],
+   "summary": "Click Compare... to compare the open save (with your edits) with another file, or open Tools > Save Games > Save Game Diff and pick A and B with Browse.... The diff tab shows every property side by side; changed, added and removed values are coloured, with a count at the top. Only differences hides equal values; Swap A and B swaps the sides."
+  },
+  {
+   "id": "json-export-and-import",
+   "title": "JSON export and import",
+   "html": "<ul>\r\n  <li><b>Export JSON...</b> writes the header, every property and every problem to a JSON file.</li>\r\n  <li><b>Import JSON...</b> applies values from a JSON file in the same format to the open save. Values that already\r\n      match are left alone; arrays take the JSON's length. It is one undo step.</li>\r\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "compressed-encrypted-and-custom-save-formats",
+   "title": "Compressed, encrypted and custom save formats",
+   "html": "<p>The inspector recognises and decodes these automatically, and saves back in the same format:</p>\r\n<ul>\r\n  <li>zlib and gzip streams;</li>\r\n  <li>Unreal compressed archives (<code>FArchiveSaveCompressedProxy</code>, any compressor the engine has, Oodle included);</li>\r\n  <li>a save inside the game's own header or footer: the bytes around it are kept, and a size field right before the\r\n      save is updated when the size changes.</li>\r\n</ul>\r\n<p>For anything else (encryption, your own format), implement <code>ISaveGameInspectorCodec</code> in an editor module\r\nof your project and register it. The interface is header-only: add <code>\"SaveGameInspector\"</code> to the module's\r\ndependencies, or copy <code>SaveGameInspectorCodec.h</code>.</p>\r\n<pre>#include \"SaveGameInspectorCodec.h\"\r\n\r\nclass FMyCodec : public ISaveGameInspectorCodec\r\n{\r\npublic:\r\n    virtual FText GetDisplayName() const override { return INVTEXT(\"MyGame encrypted save\"); }\r\n    virtual bool CanDecode(TConstArrayView&lt;uint8&gt; FileBytes) const override\r\n    {\r\n        return FileBytes.Num() &gt; 4 &amp;&amp; FMemory::Memcmp(FileBytes.GetData(), \"MYGS\", 4) == 0;\r\n    }\r\n    virtual bool Decode(TConstArrayView&lt;uint8&gt; FileBytes, TArray&lt;uint8&gt;&amp; OutSaveBytes, FString&amp; OutError) const override\r\n    {\r\n        // Turn the file into the bytes UGameplayStatics::SaveGameToMemory produced (they start with \"GVAS\").\r\n    }\r\n    virtual bool Encode(TConstArrayView&lt;uint8&gt; SaveBytes, TArray&lt;uint8&gt;&amp; OutFileBytes, FString&amp; OutError) const override\r\n    {\r\n        // Optional: the reverse, used when saving. Without it the inspector can only Save As a plain save.\r\n    }\r\n};\r\n\r\n// In StartupModule / ShutdownModule:\r\nIModularFeatures::Get().RegisterModularFeature(ISaveGameInspectorCodec::GetModularFeatureName(), &amp;MyCodec);\r\nIModularFeatures::Get().UnregisterModularFeature(ISaveGameInspectorCodec::GetModularFeatureName(), &amp;MyCodec);</pre>\r\n<p>The header line then says which codec decoded the file.</p>",
+   "headings": [],
+   "summary": "The inspector recognises and decodes these automatically, and saves back in the same format:"
+  },
+  {
+   "id": "console-commands",
+   "title": "Console commands",
+   "html": "<div class=\"scroll\"><table>\r\n  <tr><th>Command</th><th>What it does</th></tr>\r\n  <tr><td><code>SaveGameInspector.Open [&lt;path or slot name&gt;]</code></td><td>Opens the inspector, and the file if given. A slot name is looked up in Saved/SaveGames.</td></tr>\r\n  <tr><td><code>SaveGameInspector.Compare &lt;a.sav&gt; &lt;b.sav&gt;</code></td><td>Opens the diff tab with two files.</td></tr>\r\n  <tr><td><code>SaveGameInspector.Dump &lt;path or slot name&gt; [&lt;out.json&gt;]</code></td><td>Logs the header and every problem to the Output Log, and writes the JSON export if a file is given. Doesn't need the inspector tab.</td></tr>\r\n</table></div>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "reference",
+   "title": "Reference",
+   "html": "<h3 id=\"toolbar\">Toolbar</h3>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Button</th><th>What it does</th></tr>\r\n  <tr><td>Open...</td><td>Open a .sav file (Ctrl+O). You can also drop files on the tab.</td></tr>\r\n  <tr><td>Reload</td><td>Read the file again from disk (F5).</td></tr>\r\n  <tr><td>Save / Save As...</td><td>Write the save, keeping a backup of the previous file (Ctrl+S).</td></tr>\r\n  <tr><td>Undo / Redo</td><td>Ctrl+Z / Ctrl+Y.</td></tr>\r\n  <tr><td>Repair</td><td>The repair actions (section 7).</td></tr>\r\n  <tr><td>Test Load in Engine</td><td>Load the save through the engine (section 9).</td></tr>\r\n  <tr><td>Compare...</td><td>Compare with another file (section 11).</td></tr>\r\n  <tr><td>Live Saves... / Apply to Live Object</td><td>Play In Editor save objects (section 10).</td></tr>\r\n  <tr><td>Export JSON... / Import JSON...</td><td>Section 12.</td></tr>\r\n  <tr><td>Copy Report</td><td>Copy the header and every problem as text.</td></tr>\r\n</table></div>\r\n<h3 id=\"keyboard-shortcuts-inspector-tab\">Keyboard shortcuts (inspector tab)</h3>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Keys</th><th>Action</th></tr>\r\n  <tr><td>Ctrl+O</td><td>Open</td></tr>\r\n  <tr><td>Ctrl+S</td><td>Save</td></tr>\r\n  <tr><td>F5</td><td>Reload</td></tr>\r\n  <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / Redo</td></tr>\r\n  <tr><td>Ctrl+F</td><td>Search</td></tr>\r\n</table></div>",
+   "headings": [
+    {
+     "id": "toolbar",
+     "text": "Toolbar"
+    },
+    {
+     "id": "keyboard-shortcuts-inspector-tab",
+     "text": "Keyboard shortcuts (inspector tab)"
+    }
+   ],
+   "summary": ""
+  },
+  {
+   "id": "what-it-can-and-cannot-read",
+   "title": "What it can and cannot read",
+   "html": "<ul>\r\n  <li><b>Reads:</b> saves written by <code>UGameplayStatics</code> (SaveGameToSlot, SaveGameToMemory,\r\n      AsyncSaveGameToSlot) with Unreal Engine 5.4 or newer, from C++ and Blueprint save game classes; every property\r\n      type a save can hold, including nested structs and containers, texts, enums, object and soft references, and\r\n      engine structs with their own binary layout (vectors, transforms, colours, GUIDs, dates and more).</li>\r\n  <li><b>Not opened:</b> saves written by Unreal Engine 5.3 or earlier. They use an older property format; the inspector\r\n      detects them and says so.</li>\r\n  <li><b>Kept but not shown:</b> a few engine structs that serialize themselves in a private format (for example an\r\n      <code>FInstancedStruct</code> value). The inspector shows a note and keeps their bytes unchanged when saving.</li>\r\n  <li><b>Object references</b> are stored as paths in a save; instanced subobjects are not saved by the engine at all.\r\n      The inspector shows the path and warns when it points to an object that won't exist when the save is loaded.</li>\r\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"the-save-list-is-empty\">The save list is empty.</h3>\r\n<p>It shows <code>Saved/SaveGames</code> of the open project, which only has files after your game saved in Play In\r\nEditor. Saves from elsewhere: click Open... or drop the file on the tab. Saves from a packaged Windows build: tick\r\nPackaged game saves.</p>\r\n<h3 id=\"this-save-was-written-by-an-engine-older-than-5-4\">\"This save was written by an engine older than 5.4\".</h3>\r\n<p>The file uses the property format from before 5.4, which this version does not read. The header is still shown.</p>\r\n<h3 id=\"test-load-in-engine-is-greyed-out\">Test Load in Engine is greyed out.</h3>\r\n<p>It is only offered when every value in the save could be read. Repair the damaged values first (Repair &gt; Fix\r\nEverything Safe), then try again. Saves written by a newer engine than your editor are never test-loaded.</p>\r\n<h3 id=\"my-edit-doesn-t-show-up-in-the-game\">My edit doesn't show up in the game.</h3>\r\n<p>Check that the game reads the file you edited (the path is in the header line), and that it doesn't write its save\r\nagain before loading it, for example from another copy of the data. Games that keep a checksum of their save file will\r\nreject an edited file unless their codec recomputes it (section 13).</p>\r\n<h3 id=\"the-file-opens-as-not-a-save-file\">The file opens as \"not a save file\".</h3>\r\n<p>Your game probably compresses, encrypts or wraps its saves in a format the inspector doesn't know. Try Repair &gt;\r\nDecode, or add a codec (section 13).</p>\r\n<h3 id=\"where-did-my-original-file-go\">Where did my original file go?</h3>\r\n<p>Next to the save, as <code>&lt;Slot&gt;.&lt;yyyymmdd-HHMMSS&gt;.sav.bak</code>. Rename it back to <code>&lt;Slot&gt;.sav</code> to restore it.</p>",
+   "headings": [
+    {
+     "id": "the-save-list-is-empty",
+     "text": "The save list is empty."
+    },
+    {
+     "id": "this-save-was-written-by-an-engine-older-than-5-4",
+     "text": "\"This save was written by an engine older than 5.4\"."
+    },
+    {
+     "id": "test-load-in-engine-is-greyed-out",
+     "text": "Test Load in Engine is greyed out."
+    },
+    {
+     "id": "my-edit-doesn-t-show-up-in-the-game",
+     "text": "My edit doesn't show up in the game."
+    },
+    {
+     "id": "the-file-opens-as-not-a-save-file",
+     "text": "The file opens as \"not a save file\"."
+    },
+    {
+     "id": "where-did-my-original-file-go",
+     "text": "Where did my original file go?"
+    }
+   ],
+   "summary": "It shows Saved/SaveGames of the open project, which only has files after your game saved in Play In Editor. Saves from elsewhere: click Open... or drop the file on the tab. Saves from a packaged Windows build: tick Packaged game saves."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\r\n<p>Please include your engine version, what you did and what happened. If you can, attach the .sav file, or paste the\r\ntext from <b>Copy Report</b>.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-1\">1.0.1</h3>\r\n<ul>\r\n  <li>Test Load now shows the engine's own warnings. Before, it always said the engine reported nothing, even when the engine dropped a value while loading.</li>\r\n  <li>Convert Type is no longer offered on single array or set elements. Converting one element left the container's type unchanged, and the game then misread every value after it.</li>\r\n  <li>Undo after Remove the Game's Container now brings the container back. Before, the next Save wrote a plain file the game might not read.</li>\r\n  <li>Save after Repair &gt; Decode now asks where to write. Before, it replaced the game's encoded file with the plain copy.</li>\r\n  <li>Saves stored with a size in front and extra data after them (a checksum or footer) now get the size updated when you edit them. Before, the game read the wrong number of bytes after an edit.</li>\r\n  <li>JSON import rejects a \"$raw\" value that isn't an even number of hex digits, with a warning. Before, an odd-length value wrote garbage bytes and invalid characters silently became zero.</li>\r\n  <li>Plain saves no longer show \"Decoding failed\" when your project registers a custom codec that can't recognise its own format by a magic number.</li>\r\n  <li>TOptional properties are no longer flagged as a type mismatch, and Add to Save can now create them.</li>\r\n  <li>Saves with several damaged spots: everything readable after the second damaged spot is now recovered. Before, the reader could stop there as if the file had ended.</li>\r\n  <li>Closing the inspector tab or an edit dialog now frees its memory. Before, the open save and its undo history stayed in memory until the editor closed.</li>\r\n  <li>Typing a negative number with a leading zero, such as -050, is accepted.</li>\r\n  <li>After Remove the Game's Container, Details shows the right bytes for the selected property.</li>\r\n</ul>\r\n<h3 id=\"1-0-0\">1.0.0</h3>\r\n<ul>\r\n  <li>First release: save inspector and editor, diff, corruption diagnosis and repair, class check, engine test load,\r\n      Play In Editor live saves, JSON export and import, compressed and custom save formats, automatic backups.</li>\r\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\r\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-1",
+     "text": "1.0.1"
+    },
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.1",
+   "html": "<ul>\r\n  <li>Test Load now shows the engine's own warnings. Before, it always said the engine reported nothing, even when the engine dropped a value while loading.</li>\r\n  <li>Convert Type is no longer offered on single array or set elements. Converting one element left the container's type unchanged, and the game then misread every value after it.</li>\r\n  <li>Undo after Remove the Game's Container now brings the container back. Before, the next Save wrote a plain file the game might not read.</li>\r\n  <li>Save after Repair &gt; Decode now asks where to write. Before, it replaced the game's encoded file with the plain copy.</li>\r\n  <li>Saves stored with a size in front and extra data after them (a checksum or footer) now get the size updated when you edit them. Before, the game read the wrong number of bytes after an edit.</li>\r\n  <li>JSON import rejects a \"$raw\" value that isn't an even number of hex digits, with a warning. Before, an odd-length value wrote garbage bytes and invalid characters silently became zero.</li>\r\n  <li>Plain saves no longer show \"Decoding failed\" when your project registers a custom codec that can't recognise its own format by a magic number.</li>\r\n  <li>TOptional properties are no longer flagged as a type mismatch, and Add to Save can now create them.</li>\r\n  <li>Saves with several damaged spots: everything readable after the second damaged spot is now recovered. Before, the reader could stop there as if the file had ended.</li>\r\n  <li>Closing the inspector tab or an edit dialog now frees its memory. Before, the open save and its undo history stayed in memory until the editor closed.</li>\r\n  <li>Typing a negative number with a leading zero, such as -050, is accepted.</li>\r\n  <li>After Remove the Game's Container, Details shows the right bytes for the selected property.</li>\r\n</ul>",
+   "date": "2026-11-26"
+  },
+  {
+   "v": "1.0.0",
+   "html": "<ul>\r\n  <li>First release: save inspector and editor, diff, corruption diagnosis and repair, class check, engine test load,\r\n      Play In Editor live saves, JSON export and import, compressed and custom save formats, automatic backups.</li>\r\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\r\n</ul>",
+   "date": "2026-11-23"
+  }
+ ],
+ "source": "SaveGameInspector"
+}

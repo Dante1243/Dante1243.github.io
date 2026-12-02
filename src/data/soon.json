@@ -1,0 +1,18 @@
+[
+ {
+  "name": "Build Error Doctor",
+  "desc": "Explains C++ compile and link errors in plain English and fixes the common ones, such as adding the missing module to your Build.cs."
+ },
+ {
+  "name": "Editor Startup Doctor",
+  "desc": "Find out exactly what makes your editor slow to open: a ranked breakdown by plugin, module, asset loading, shaders and the DDC, with the fix for each culprit."
+ },
+ {
+  "name": "Replay File Inspector",
+  "desc": "Open any .replay file and see its header, versions, length, checkpoints and events, check whether it will play, and repair truncated replays to a copy."
+ },
+ {
+  "name": "World Partition Inspector",
+  "desc": "Click any actor to see its World Partition cell, data layers, HLOD and exactly why it is loaded. Live cell map, streaming sources and a streaming budget."
+ }
+]

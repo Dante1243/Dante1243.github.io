@@ -1,0 +1,14 @@
+{
+  "name": "Don Dev",
+  "short_name": "Don Dev",
+  "description": "Plugins and tutorials for Unreal Engine",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0e1012",
+  "theme_color": "#0e1012",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

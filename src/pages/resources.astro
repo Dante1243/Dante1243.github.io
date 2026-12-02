@@ -1,0 +1,22 @@
+---
+// Free extras that aren't on Fab. Add items to src/data/resources.json:
+// { "type": "Example projects", "title": "...", "text": "...", "format": "GitHub", "url": "https://..." }
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import resources from '../data/resources.json';
+type R = { type: string; title: string; text: string; format: string; url: string };
+const list = resources as R[];
+const crumbs: [string, string?][] = [['Home', '/'], ['Resources', '/resources/']];
+---
+<Base title="Free resources" description="Free extras for Unreal Engine developers that aren't on Fab: example projects, cheat sheets, small tools and benchmark data." crumbs={crumbs} noindex={!list.length}>
+  <PageHead crumbs={crumbs} title="Free resources" lead="Extras that aren't on Fab: example projects, cheat sheets, small tools and benchmark data. Free to use in your projects." />
+  <section class="band">
+    <div class="wrap">
+      {list.length ? (
+        <div class="rgrid">
+          {list.map((r) => <div class="box" style="display:flex;flex-direction:column;gap:10px"><span class="tag" style="align-self:flex-start">{r.type}</span><h3>{r.title}</h3><p>{r.text}</p><div class="meta"><span>{r.format}</span><a class="go" href={r.url}>Get it →</a></div></div>)}
+        </div>
+      ) : <p class="lead" style="margin:0">Nothing here yet. Example projects and cheat sheets are on the way.</p>}
+    </div>
+  </section>
+</Base>

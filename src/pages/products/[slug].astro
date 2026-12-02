@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Shot from '../../components/Shot.astro';
+import FabBar from '../../components/FabBar.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { getCollection } from 'astro:content';
+import { type Plugin, LIVE, bySlug, img, range, platforms, KIND, quickStart, troubleshooting, mailto, clip, fmtDate } from '../../lib/plugins';
+import { SITE } from '../../site.config.mjs';
+
+export function getStaticPaths() {
+  return LIVE.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Plugin };
+const rel = p.rel.map(bySlug).filter((x): x is Plugin => !!x);
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.plugin === p.slug)).sort((a, b) => +b.data.date - +a.data.date);
+const req: [string, string][] = [
+  ['Version', p.version], ['Engine versions', p.engines.join(', ')], ['Platforms', platforms(p)], ['Type', KIND[p.kind]],
+  ...p.tech.filter(([k]) => !/^Supported (engine versions|development platforms)/.test(k)),
+];
+const qs = quickStart(p), ts = troubleshooting(p);
+const crumbs: [string, string?][] = [['Home', '/'], ['Products', '/products/'], [p.name, `/products/${p.slug}/`]];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, description: p.pitch,
+  applicationCategory: 'DeveloperApplication', applicationSubCategory: 'Unreal Engine plugin',
+  operatingSystem: platforms(p), softwareVersion: p.version, url: new URL(`/products/${p.slug}/`, SITE.url).href,
+  sameAs: [p.fab], author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+<Base title={`${p.name} for Unreal Engine`} description={clip(p.pitch)} image={img(p, 'thumb.webp')} crumbs={crumbs} jsonld={[ld]} search="Plugins">
+  <div style={`--pc:${p.color}`}>
+    <section class="band ph">
+      <div class="wrap">
+        <Crumbs items={crumbs} />
+        <div class="prodtop">
+          <div>
+            <div class="tags">{p.cats.map((c) => <span class="tag dot">{c}</span>)}<span class="tag">{KIND[p.kind]}</span><span class="tag">{range(p)}</span><span class="tag">v{p.version}</span></div>
+            <h1>{p.name}</h1>
+            <p class="lead" set:html={p.shortHtml} />
+            <div class="btns" id="heroBtns" style="margin-top:22px">
+              <a class="btn pri" href={p.fab} target="_blank" rel="noopener" data-goatcounter-click={`fab-${p.slug}`}>Get it on Fab ↗</a>
+              <a class="btn" href={`/docs/${p.slug}/`}>Read the docs</a>
+            </div>
+            <p class="fine">Sold on Fab with Personal and Professional licences. Buying, licences and refunds are handled by Fab.</p>
+          </div>
+          {p.gallery.length > 0 && <div data-gallery><Shot p={p} i={0} eager /></div>}
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="sec"><h2>What it does</h2></div>
+        <div class="intro">{p.intro.map((x) => <p set:html={x} />)}</div>
+        <div class="feat">{p.features.map((f) => <div>{f.h && <h3 set:html={f.h} />}<p set:html={f.p} /></div>)}</div>
+        {(p.groups.length > 0 || p.setup) && (
+          <div class="grp">
+            {p.groups.map((g) => <div class="box"><h3 set:html={g.h} /><ul class="checks">{g.items.map((i) => <li set:html={i} />)}</ul></div>)}
+            {p.setup && <div class="box callout"><h3>Getting started</h3><p set:html={p.setup} /><p><a class="link" href={`/docs/${p.slug}/${qs.id}/`}>{qs.title} →</a></p></div>}
+          </div>
+        )}
+      </div>
+    </section>
+
+    {p.gallery.length > 0 && (
+      <section class="band tight">
+        <div class="wrap">
+          <div class="sec"><h2>Screenshots</h2><span>{p.gallery.length} images · click to enlarge</span></div>
+          <div class="gal" data-gallery>
+            {p.gallery.map((g, i) => <figure><Shot p={p} i={i} sizes="(max-width: 600px) 82vw, 440px" /><figcaption>{g.title && <><b>{g.title}</b><span>{g.sub}</span></>}</figcaption></figure>)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="band tight">
+      <div class="wrap two">
+        <div>
+          <div class="sec"><h2>FAQ</h2>{ts && <a href={`/docs/${p.slug}/${ts.id}/`}>Troubleshooting →</a>}</div>
+          {p.faq.map(([q, a]) => <details><summary set:html={q} /><p set:html={a} /></details>)}
+        </div>
+        <aside class="side">
+          <div class="box"><h3>Requirements</h3><table class="kv">{req.map(([k, v]) => <tr><th scope="row" set:html={k} /><td set:html={v} /></tr>)}</table></div>
+          <div class="box">
+            <h3>Changelog</h3>
+            <ul class="log">{p.log.slice(0, 3).map((l) => <li><b>{l.v}</b>{l.date && <time datetime={l.date}>{fmtDate(l.date)}</time>}<div set:html={l.html} /></li>)}</ul>
+            {p.log.length > 3 && <p><a class="link" href={`/docs/${p.slug}/changelog/`}>Full changelog →</a></p>}
+          </div>
+          <div class="box"><h3>Need help?</h3><p>Check the troubleshooting page first. Still stuck? Email with your plugin and engine version.</p><a class="btn" href={mailto(p)}>Email support</a></div>
+        </aside>
+      </div>
+    </section>
+
+    {posts.length > 0 && (
+      <section class="band tight"><div class="wrap"><div class="sec"><h2>Posts about {p.name}</h2><a href="/blog/">All posts →</a></div>
+        <div class="posts">{posts.map((b) => <a class="post" href={`/blog/${b.id}/`}><time datetime={b.data.date.toISOString()}>{fmtDate(b.data.date)}</time><div><h3>{b.data.title}</h3><p>{b.data.description}</p></div><div class="tags">{b.data.tags.map((t) => <span class="tag">{t}</span>)}</div></a>)}</div>
+      </div></section>
+    )}
+
+    {rel.length > 0 && (
+      <section class="band tight" data-pagefind-ignore><div class="wrap"><div class="sec"><h2>Works well with</h2></div><div class="prods">{rel.map((r) => <ProductCard p={r} />)}</div>
+        <div style="margin-top:28px;max-width:560px"><Newsletter /></div>
+      </div></section>
+    )}
+  </div>
+  <div data-pagefind-ignore><FabBar p={p} /></div>
+</Base>

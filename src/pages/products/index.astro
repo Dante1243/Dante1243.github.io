@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { LIVE, PENDING, SOON, CATS } from '../../lib/plugins';
+import { SITE } from '../../site.config.mjs';
+const crumbs: [string, string?][] = [['Home', '/'], ['Products', '/products/']];
+const count = (c: string) => (c === 'All' ? LIVE.length : LIVE.filter((p) => p.cats.includes(c)).length);
+---
+<Base title="Unreal Engine plugins" description={`${LIVE.length} Unreal Engine plugins for multiplayer, debugging and editor workflows, each with full docs and a changelog. Sold on Fab.`} crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Plugins" lead="Every plugin is sold on Fab, with full docs, a changelog and support here.">
+    <a class="btn" href={SITE.seller} target="_blank" rel="noopener">Fab seller page ↗</a>
+  </PageHead>
+  <section class="band">
+    <div class="wrap">
+      <div class="chips" role="group" aria-label="Filter plugins by category">
+        {['All', ...CATS].map((c) => <button type="button" class="chip" data-filter={c} aria-pressed={c === 'All' ? 'true' : 'false'}>{c}<small>{count(c)}</small></button>)}
+      </div>
+      <div class="prods">{LIVE.map((p, i) => <ProductCard p={p} eager={i < 3} />)}</div>
+    </div>
+  </section>
+  <section class="band tight" id="coming-soon">
+    <div class="wrap">
+      <div class="sec"><h2>Coming soon</h2></div>
+      <div class="soon">
+        {PENDING.map((p) => <div class="box" style={`--pc:${p.color}`}><span class="tag wait" style="align-self:flex-start">Waiting for Fab approval</span><h3>{p.name}</h3><p>{p.pitch}</p></div>)}
+        {SOON.map((s) => <div class="box"><span class="tag" style="align-self:flex-start">In development</span><h3>{s.name}</h3><p>{s.desc}</p></div>)}
+      </div>
+      <div style="margin-top:20px;max-width:560px"><Newsletter title="Hear when they launch" text="One email when each of these is on Fab." /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,359 @@
+{
+ "order": 0,
+ "slug": "replicated-ism",
+ "status": "live",
+ "cats": [
+  "Multiplayer"
+ ],
+ "rel": [
+  "replication-debugger",
+  "precise-net-clock"
+ ],
+ "problem": "Instanced meshes I add on the server never reach clients",
+ "name": "Replicated ISMs",
+ "version": "1.1.1",
+ "fab": "https://www.fab.com/listings/3a075c4b-dace-4aa4-bc77-78b2cd9a7b31",
+ "color": "#2E9BFF",
+ "kind": "runtime",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Drop-in ISM and HISM components that replicate adds, removes, moves and custom data to every client, late joiners included.",
+ "storeTitle": "Replicated ISMs - Multiplayer ISM & HISM Components for Foliage, PCG and Building Systems",
+ "short": "Replicated versions of the Instanced Static Mesh and Hierarchical ISM components: add, remove, move and recolour instances on the server and every client follows, including players who join late. 15 Blueprint nodes per component, delta-only network updates, works with Foliage and PCG.",
+ "shortHtml": "Replicated versions of the Instanced Static Mesh and Hierarchical ISM components: add, remove, move and recolour instances on the server and every client follows, including players who join late. 15 Blueprint nodes per component, delta-only network updates, works with Foliage and PCG.",
+ "intro": [
+  "Stock Instanced Static Mesh components don&#39;t replicate: change them on the server and clients never see it. Replicated ISMs fixes that with two drop-in components.",
+  "<b>Replicated ISMs</b> adds <b>Replicated Instanced Static Mesh</b> and <b>Replicated Hierarchical Instanced Static Mesh</b> components. They are subclasses of the engine&#39;s ISM and HISM, so they work anywhere those do: in your own Blueprints, in a Foliage Type&#39;s Component Class, or in a PCG Static Mesh Spawner.",
+  "<b>Blueprint and C++</b> 15 Blueprint nodes per component (31 in total), all server-only, so a client can never desync the instances by accident. Full C++ source is included."
+ ],
+ "features": [
+  {
+   "h": "Every change replicates",
+   "p": "Add and remove single instances or batches, move instances (they keep their index and custom data), and set per-instance custom data. Call the node on the server; every client follows."
+  },
+  {
+   "h": "Delta-only networking",
+   "p": "Built on Fast Array (net delta) serialization: only the changes are sent, never the whole instance array. Instances placed in the level are never resent."
+  },
+  {
+   "h": "Late joiners included",
+   "p": "A client that connects later receives the current state of every instance."
+  },
+  {
+   "h": "Queued spawn and despawn",
+   "p": "Remove an instance now and respawn it after a delay (a tree growing back after 60 seconds, a rock that respawns), or queue removals, straight from the component."
+  },
+  {
+   "h": "Per-instance custom data",
+   "p": "Replicated custom data floats for colour, damage, state or any shader parameter, plus replicated resizing of the custom data buffer with optional preservation of existing values."
+  },
+  {
+   "h": "Fast lookup",
+   "p": "Find an instance index from its world transform through an internal map."
+  },
+  {
+   "h": "Works with the engine",
+   "p": "Net relevancy, net dormancy and World Partition streaming are supported."
+  },
+  {
+   "h": "Foliage and PCG helper",
+   "p": "A Replicate Actor Helper actor switches replication on for actors you can&#39;t edit, such as Foliage actors and PCG partition actors, with an optional delay so PCG can finish generating first."
+  }
+ ],
+ "groups": [],
+ "setup": "<b>Setup:</b> add a Replicated ISM or HISM component to a replicating actor (or pick it as the Component Class in your Foliage Type or PCG spawner) and call its nodes on the server.",
+ "tech": [
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "4"
+  ],
+  [
+   "Network replicated",
+   "Yes"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ]
+ ],
+ "faq": [
+  [
+   "How do I set it up?",
+   "Add a Replicated Instanced Static Mesh (or Replicated Hierarchical Instanced Static Mesh) component to an actor that has Replicates ticked, then call the &quot;...Replicated&quot; nodes on the server. Every client follows automatically."
+  ],
+  [
+   "Can I use it with Foliage or PCG?",
+   "Yes. Set the Component Class of your Foliage Type, or of the PCG Static Mesh Spawner node, to one of the replicated components. Those actors don&#39;t replicate by default: place a Replicate Actor Helper in the level and add them to its Actors To Replicate list (with a delay if PCG needs time to generate)."
+  ],
+  [
+   "Why don&#39;t my changes show on clients?",
+   "The owning actor isn&#39;t replicating, or the node was called on a client. All nodes are server-only (Authority Only); calling them on a client logs an error in the Output Log under LogReplicatedISMC / LogReplicatedHISMC."
+  ],
+  [
+   "Do level-placed instances use bandwidth?",
+   "No. Instances placed in the level exist on every machine already; only runtime changes (adds, removes, moves, custom data) are replicated."
+  ],
+  [
+   "Do players who join late see the right instances?",
+   "Yes. They receive the current state when they connect, including removed, moved and recoloured instances."
+  ],
+  [
+   "Is there a limit on the number of instances?",
+   "Not on instances. A late joiner receives each list of runtime changes in one update, and the engine accepts at most 2048 changes per update by default. For more, add this to Config/DefaultEngine.ini (server and client): <code>[ConsoleVariables]</code>, <code>net.MaxNumberOfAllowedTArrayChangesPerUpdate=8192</code>, <code>net.MaxNumberOfAllowedTArrayDeletionsPerUpdate=8192</code>, <code>net.MaxConstructedPartialBunchSizeBytes=262144</code>. The plugin logs a warning when a list crosses the limit."
+  ],
+  [
+   "How precise are replicated transforms?",
+   "Location is quantized to 0.1 cm and rotation to 0.1 degree; scale is quantized to whole numbers. The server uses the same quantized transform, so server and clients always match. Two instances can&#39;t share the same quantized transform, because instances are looked up by transform."
+  ],
+  [
+   "Can I move instances?",
+   "Yes: Update Instance Transform Replicated and Update Instances Transforms Replicated. A moved instance keeps its index and its custom data, on the server and on every client."
+  ],
+  [
+   "How do I respawn an instance after a delay?",
+   "Remove it, then call Queue Add Instance Replicated with the same transform and a delay in seconds (or use Queue Remove Instance Replicated to remove it later). The timer runs on the server."
+  ],
+  [
+   "Does it work with net dormancy and relevancy?",
+   "Yes. The component wakes a dormant owner when it changes, and relevancy works as for any replicated actor."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source. All functionality is also exposed to Blueprints."
+  ],
+  [
+   "How do I get help?",
+   "Email uedondev@gmail.com with your engine version, what you did, what happened and any LogReplicatedISMC lines from the Output Log."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "Instanced meshes, in sync on every client",
+   "sub": "1,536 instances added at runtime, then removed, recoloured and moved. Server and client match"
+  },
+  {
+   "file": "02_nodes.webp",
+   "title": "A Blueprint node for every change",
+   "sub": "Add, remove, queue, move and set custom data. Call on the server, every client follows"
+  },
+  {
+   "file": "03_stock_vs_replicated.webp",
+   "title": "Stock ISMs stay on the server",
+   "sub": "The same changes on a stock HISM and on a Replicated HISM. Only one reaches the client"
+  },
+  {
+   "file": "04_late_join.webp",
+   "title": "Late joiners get the current state",
+   "sub": "A client that connects after every change sees exactly what the server sees"
+  },
+  {
+   "file": "05_every_change.webp",
+   "title": "Every change replicates",
+   "sub": "Add, remove, per-instance custom data and transform updates, from Blueprint or C++"
+  }
+ ],
+ "guideIntro": "<p>Replicated ISMs adds two components, <b>Replicated Instanced Static Mesh</b> and <b>Replicated Hierarchical Instanced\nStatic Mesh</b>. They are subclasses of the engine's Instanced Static Mesh (ISM) and Hierarchical Instanced Static Mesh\n(HISM) components that replicate every change: add, remove, move and per-instance custom data. You call the nodes on\nthe server and every client follows, including clients that join later. Each component has 15 Blueprint nodes, and\nthe full C++ source is included.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Replicated ISMs</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Replicated ISMs</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin has a runtime module (<code>ReplicatedISM</code>), which is included in packaged games on Windows, macOS\nand Linux, and an editor module (<code>ReplicatedISMEditor</code>) that only adds the component icons. It adds no\ncontent to your project.</p>",
+   "headings": [],
+   "summary": "The plugin has a runtime module (ReplicatedISM), which is included in packaged games on Windows, macOS and Linux, and an editor module (ReplicatedISMEditor) that only adds the component icons. It adds no content to your project."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Create an Actor Blueprint and tick <b>Replicates</b> in its <b>Class Defaults</b>.</li>\n  <li>In the <b>Components</b> panel, click <b>Add</b> and choose <b>Replicated Instanced Static Mesh</b> (or <b>Replicated Hierarchical Instanced Static Mesh</b>). Set its <b>Static Mesh</b>.</li>\n  <li>In the Event Graph, on the server (for example after <b>Event BeginPlay</b> &gt; <b>Switch Has Authority</b> &gt; Authority), call <b>Add Instance Replicated</b> with a transform.</li>\n  <li>Place the actor in a level and press Play with <b>Net Mode: Play As Listen Server</b> and <b>Number of Players: 2</b>. The instance appears in both windows.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> every node is server-only (Authority Only). Calling one on a client does nothing and logs an\nerror under <code>LogReplicatedISMC</code> (or <code>LogReplicatedHISMC</code>) in the Output Log.</p>",
+   "headings": [],
+   "summary": "Tip: every node is server-only (Authority Only). Calling one on a client does nothing and logs an error under LogReplicatedISMC (or LogReplicatedHISMC) in the Output Log."
+  },
+  {
+   "id": "setup-and-replication-requirements",
+   "title": "Setup and replication requirements",
+   "html": "<p>For the component to replicate, the <b>owning actor</b> (the actor the component is on) must replicate.</p>\n<ul>\n  <li><b>Your own Blueprints:</b> tick <b>Replicates</b> in the Class Defaults.</li>\n  <li><b>Engine actors you can't edit</b>, such as Foliage actors and PCG actors: use the <b>Replicate Actor Helper</b> (section 8), or change the engine source (section 13).</li>\n</ul>\n<p>The components support <b>net relevancy</b>, <b>net dormancy</b> (a change wakes a dormant owner) and <b>World\nPartition</b> streaming. Instances placed in the editor already exist on every machine, so they are never sent over\nthe network; only changes made at runtime are replicated, as deltas.</p>",
+   "headings": [],
+   "summary": "For the component to replicate, the owning actor (the actor the component is on) must replicate."
+  },
+  {
+   "id": "changing-instances-adding-removing-moving",
+   "title": "Changing instances (adding, removing, moving)",
+   "html": "<h3 id=\"adding-and-removing\">Adding and removing</h3>\n<p><b>Add Instance Replicated</b> and <b>Add Instances Replicated</b> add one or many instances and return their\nindices. <b>Remove Instance Replicated</b> and <b>Remove Instances Replicated</b> remove by index. Removing an instance\nthat was added at runtime simply cancels the add, so it costs no bandwidth afterwards.</p>\n<h3 id=\"queued-delayed-adding-and-removing\">Queued (delayed) adding and removing</h3>\n<p><b>Queue Add Instance(s) Replicated</b> and <b>Queue Remove Instance(s) Replicated</b> do the same after a delay in\nseconds. The timer runs on the server. Typical use in survival and sandbox games: when a tree is chopped, call\n<b>Remove Instance Replicated</b>, then <b>Queue Add Instance Replicated</b> with the same transform and a delay of 60\nto grow it back after a minute. Queued removals remember the instance by its transform, so they still remove the right\ninstance if indices shift in the meantime.</p>\n<h3 id=\"moving\">Moving</h3>\n<p><b>Update Instance Transform Replicated</b> and <b>Update Instances Transforms Replicated</b> move instances. A moved\ninstance keeps its index and its custom data on the server and on every client. <b>Teleport</b> only affects the\nserver's physics; clients always teleport. Moving an instance back to where it started removes the change entirely.</p>\n<h3 id=\"finding-an-instance\">Finding an instance</h3>\n<p><b>Get Instance Index By Transform</b> returns the index of the instance at a world transform (or -1), using an\ninternal map instead of a search through all instances.</p>",
+   "headings": [
+    {
+     "id": "adding-and-removing",
+     "text": "Adding and removing"
+    },
+    {
+     "id": "queued-delayed-adding-and-removing",
+     "text": "Queued (delayed) adding and removing"
+    },
+    {
+     "id": "moving",
+     "text": "Moving"
+    },
+    {
+     "id": "finding-an-instance",
+     "text": "Finding an instance"
+    }
+   ],
+   "summary": "Add Instance Replicated and Add Instances Replicated add one or many instances and return their indices. Remove Instance Replicated and Remove Instances Replicated remove by index. Removing an instance that was added at runtime simply cancels the add, so it costs no bandwidth afterwards."
+  },
+  {
+   "id": "per-instance-custom-data",
+   "title": "Per-instance custom data",
+   "html": "<p>Custom data floats let a material read per-instance values (colour, damage, growth, any shader parameter) through\nthe <b>PerInstanceCustomData</b> material node.</p>\n<ol>\n  <li>On the server, call <b>Set Num Custom Data Floats Replicated</b> with how many floats each instance needs. Tick <b>Preserve Custom Data</b> to keep existing values when you change the count; otherwise all values reset to 0.</li>\n  <li>Call <b>Set Custom Data Value Replicated</b> with the instance index, the float index and the value. Tick <b>Mark Render State Dirty</b> on the last call of a batch so the change shows.</li>\n</ol>\n<p>Values replicate to all clients, including late joiners. Setting a value back to 0 removes it from the network\nstate. <b>Set Num Custom Data Floats Preserved</b> resizes the buffer locally without replicating; it is used\ninternally and is rarely needed directly.</p>",
+   "headings": [],
+   "summary": "Custom data floats let a material read per-instance values (colour, damage, growth, any shader parameter) through the PerInstanceCustomData material node."
+  },
+  {
+   "id": "using-with-foliage",
+   "title": "Using with Foliage",
+   "html": "<ol>\n  <li>Open your <b>Foliage Type</b> asset.</li>\n  <li>Find <b>Component Class</b> and set it to <b>Replicated Instanced Static Mesh Component</b> (or <b>Replicated Hierarchical Instanced Static Mesh Component</b>).</li>\n  <li>Foliage actors don't replicate by default: add them to a <b>Replicate Actor Helper</b> (section 8).</li>\n</ol>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "using-with-pcg",
+   "title": "Using with PCG",
+   "html": "<ol>\n  <li>In your PCG Graph, open the settings of the <b>Static Mesh Spawner</b> node.</li>\n  <li>Find <b>Component Class</b> and set it to <b>Replicated Instanced Static Mesh Component</b> (or <b>Replicated Hierarchical Instanced Static Mesh Component</b>).</li>\n  <li>PCG actors don't replicate by default: add them to a <b>Replicate Actor Helper</b> (section 8). Use its delay so generation finishes first.</li>\n</ol>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "replicate-actor-helper",
+   "title": "Replicate Actor Helper",
+   "html": "<p>The <b>Replicate Actor Helper</b> is an actor that switches replication on for other actors in the level, such as\nFoliage actors (<code>AInstancedFoliageActor</code>) and PCG actors (<code>APCGVolume</code>, or\n<code>APCGPartitionActor</code> for partitioned PCG), whose defaults you can't change.</p>\n<ol>\n  <li>Open the <b>Place Actors</b> panel (or <b>Quickly Add to the Project</b> in the toolbar), search for <b>Replicate Actor Helper</b> and drag it into your level.</li>\n  <li>In its Details panel, add every actor that must replicate to <b>Actors To Replicate</b>.</li>\n  <li>Optional: set <b>Time To Wait To Replicate</b> (seconds) to wait before switching replication on, for example until PCG generation has finished.</li>\n</ol>\n<p>When the game starts, the helper (on the server) sets each listed actor to replicate, wakes it from dormancy, and\nthen removes itself. It is not spatially loaded, so it works in World Partition levels. You can also add actors at\nruntime with the <b>Add Actor To Replicate</b> node (server only).</p>",
+   "headings": [],
+   "summary": "The Replicate Actor Helper is an actor that switches replication on for other actors in the level, such as Foliage actors (AInstancedFoliageActor) and PCG actors (APCGVolume, or APCGPartitionActor for partitioned PCG), whose defaults you can't change."
+  },
+  {
+   "id": "large-numbers-of-changes-and-late-joiners",
+   "title": "Large numbers of changes and late joiners",
+   "html": "<p>There is no limit on the number of instances. There is an engine limit on how many changes one network update can\ncarry: a client that joins late receives each component's list of runtime changes in a single update, and by default\nthe engine accepts at most <b>2048</b> changes per update. Past that, the late joiner doesn't receive the list.</p>\n<p>The plugin logs a warning on the server when a list crosses the limit. To raise it, add this to\n<code>Config/DefaultEngine.ini</code> (it must be in both the server and the client build):</p>\n<pre>[ConsoleVariables]\nnet.MaxNumberOfAllowedTArrayChangesPerUpdate=8192\nnet.MaxNumberOfAllowedTArrayDeletionsPerUpdate=8192\nnet.MaxConstructedPartialBunchSizeBytes=262144</pre>\n<p>The first two raise the number of changes per update; the third raises the maximum size of one update, which large\nlists can also reach. Only runtime changes count: instances placed in the level don't.</p>",
+   "headings": [],
+   "summary": "There is no limit on the number of instances. There is an engine limit on how many changes one network update can carry: a client that joins late receives each component's list of runtime changes in a single update, and by default the engine accepts at most 2048 changes per update. Past that, the late joiner doesn't receive the list."
+  },
+  {
+   "id": "transform-precision",
+   "title": "Transform precision",
+   "html": "<p>To keep bandwidth low, transforms are quantized before they are sent:</p>\n<div class=\"scroll\"><table>\n  <tr><th>Part</th><th>Precision</th></tr>\n  <tr><td>Location</td><td>0.1 cm</td></tr>\n  <tr><td>Rotation</td><td>0.1 degree</td></tr>\n  <tr><td>Scale</td><td>whole numbers (1, 2, 3 ...)</td></tr>\n</table></div>\n<p>The server uses the same quantized transform, so server and clients always match. Because instances are found by\ntransform, <b>two instances can't share the same quantized transform</b>: keep instance origins at least 0.1 cm apart\n(their bounds may overlap).</p>",
+   "headings": [],
+   "summary": "To keep bandwidth low, transforms are quantized before they are sent:"
+  },
+  {
+   "id": "node-reference",
+   "title": "Node reference",
+   "html": "<p>Both components have the same nodes. All replicated nodes are <b>Authority Only</b> (server).</p>\n<div class=\"scroll\"><table>\n  <tr><th>Node</th><th>What it does</th><th>Inputs (defaults)</th></tr>\n  <tr><td>Add Instance Replicated</td><td>Adds one instance; returns its index.</td><td>In Transform, World Space (true)</td></tr>\n  <tr><td>Add Instances Replicated</td><td>Adds many instances; returns their indices.</td><td>Instance Transforms, World Space (true)</td></tr>\n  <tr><td>Queue Add Instance Replicated</td><td>Adds one instance after a delay.</td><td>In Transform, Time Till Add (s), World Space (true)</td></tr>\n  <tr><td>Queue Add Instances Replicated</td><td>Adds many instances after a delay.</td><td>Instance Transforms, Time Till Add (s), World Space (true)</td></tr>\n  <tr><td>Remove Instance Replicated</td><td>Removes one instance.</td><td>Instance Index</td></tr>\n  <tr><td>Remove Instances Replicated</td><td>Removes many instances.</td><td>Instances to Remove</td></tr>\n  <tr><td>Queue Remove Instance Replicated</td><td>Removes one instance after a delay.</td><td>Instance Index, Time Till Remove (s)</td></tr>\n  <tr><td>Queue Remove Instances Replicated</td><td>Removes many instances after a delay.</td><td>Instances to Remove, Time Till Remove (s)</td></tr>\n  <tr><td>Update Instance Transform Replicated</td><td>Moves one instance; it keeps its index and custom data.</td><td>Instance Index, New Transform, World Space (true), Teleport (false)</td></tr>\n  <tr><td>Update Instances Transforms Replicated</td><td>Moves many instances.</td><td>Instance Indices, New Transforms (one per index), World Space (true), Teleport (false)</td></tr>\n  <tr><td>Set Num Custom Data Floats Replicated</td><td>Sets the custom data floats per instance.</td><td>In Num Custom Data Floats, Preserve Custom Data (false)</td></tr>\n  <tr><td>Set Custom Data Value Replicated</td><td>Sets one custom data value.</td><td>Instance Index, Custom Data Index, Custom Data Value, Mark Render State Dirty (false)</td></tr>\n  <tr><td>Set Num Custom Data Floats Preserved</td><td>Resizes custom data locally, keeping values (not replicated).</td><td>In Num Custom Data Floats</td></tr>\n  <tr><td>Get Instance Index By Transform</td><td>Index of the instance at a world transform, or -1.</td><td>Target Transform</td></tr>\n  <tr><td>Pre Allocate Instances Memory</td><td>Reserves memory before adding many instances (engine function, exposed to Blueprint).</td><td>Added Instance Count</td></tr>\n  <tr><td>Add Actor To Replicate</td><td>Replicate Actor Helper: switches replication on for an actor.</td><td>Actor To Add</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Both components have the same nodes. All replicated nodes are Authority Only (server)."
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"clients-don-t-see-my-changes\">Clients don't see my changes</h3>\n<p>Check that the owning actor replicates (section 3) and that you call the nodes on the server. Look in the Output Log\nfor <code>LogReplicatedISMC</code> or <code>LogReplicatedHISMC</code> errors.</p>\n<h3 id=\"a-late-joining-client-is-missing-instances\">A late-joining client is missing instances</h3>\n<p>The change list probably went past the engine's per-update limit: look for the plugin's warning on the server and\nraise the limits (section 9).</p>\n<h3 id=\"transform-not-found-or-an-instance-can-t-be-found-by-transform\">\"Transform not found\" or an instance can't be found by transform</h3>\n<p>Two instances share the same quantized transform, or the transform you pass differs by more than the precision\n(section 10). Keep origins at least 0.1 cm apart.</p>\n<h3 id=\"my-scaled-instances-look-different-from-what-i-set\">My scaled instances look different from what I set</h3>\n<p>Scale is quantized to whole numbers (section 10).</p>\n<h3 id=\"packaging-fails-with-lnk2005-customdatachanged-already-defined\">Packaging fails with LNK2005 \"CustomDataChanged already defined\"</h3>\n<p>Fixed in version 1.1. Update the plugin from the Fab Library.</p>\n<h3 id=\"does-it-work-in-c\">Does it work in C++?</h3>\n<p>Yes. Include <code>ReplicatedISM/Components/ReplicatedInstancedStaticMeshComponent.h</code> (or the hierarchical one)\nand add <code>\"ReplicatedISM\"</code> to your module's dependencies. The functions are the same as the nodes.</p>",
+   "headings": [
+    {
+     "id": "clients-don-t-see-my-changes",
+     "text": "Clients don't see my changes"
+    },
+    {
+     "id": "a-late-joining-client-is-missing-instances",
+     "text": "A late-joining client is missing instances"
+    },
+    {
+     "id": "transform-not-found-or-an-instance-can-t-be-found-by-transform",
+     "text": "\"Transform not found\" or an instance can't be found by transform"
+    },
+    {
+     "id": "my-scaled-instances-look-different-from-what-i-set",
+     "text": "My scaled instances look different from what I set"
+    },
+    {
+     "id": "packaging-fails-with-lnk2005-customdatachanged-already-defined",
+     "text": "Packaging fails with LNK2005 \"CustomDataChanged already defined\""
+    },
+    {
+     "id": "does-it-work-in-c",
+     "text": "Does it work in C++?"
+    }
+   ],
+   "summary": "Check that the owning actor replicates (section 3) and that you call the nodes on the server. Look in the Output Log for LogReplicatedISMC or LogReplicatedHISMC errors."
+  },
+  {
+   "id": "source-build-users-advanced",
+   "title": "Source build users (advanced)",
+   "html": "<p>With a source build of Unreal Engine you can skip the Replicate Actor Helper: open the class you need\n(<code>AInstancedFoliageActor</code>, <code>APCGVolume</code> for non-partitioned PCG, or <code>APCGPartitionActor</code>\nfor partitioned PCG), and in its constructor set:</p>\n<pre>bReplicates = true;</pre>\n<p>The actor then replicates natively, with no helper actor in your level.</p>",
+   "headings": [],
+   "summary": "With a source build of Unreal Engine you can skip the Replicate Actor Helper: open the class you need (AInstancedFoliageActor, APCGVolume for non-partitioned PCG, or APCGPartitionActor for partitioned PCG), and in its constructor set:"
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, what you did, what happened, and any <code>LogReplicatedISMC</code> /\n<code>LogReplicatedHISMC</code> lines from the Output Log.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-1-1\">1.1.1</h3>\n<p>Bug fixes:</p>\n<ul>\n  <li><b>Hierarchical (HISM) components</b> now replicate in packaged games when their name contains &quot;HISM&quot;. Before, the server and clients could give the component different names, so it stopped replicating for actors spawned at runtime.</li>\n  <li><b>Component names</b> that already exist on the actor no longer crash the game. Before, a component whose replicated name (for example &quot;ISM&quot; becoming &quot;RISM&quot;) was already taken caused a fatal error.</li>\n  <li><b>Set Num Custom Data Floats Replicated</b> followed by <b>Set Custom Data Value Replicated</b> now keeps the values on every client. Before, clients that joined later, or calls made in the same frame, could reset the values to 0.</li>\n  <li><b>Late-joining clients</b> no longer see custom data that the server has reset or removed with Set Num Custom Data Floats Replicated.</li>\n  <li><b>Clearing custom data</b> on an instance that was moved now reaches connected clients. Before, the old value stayed on clients, and another instance at the old position could lose its value instead.</li>\n  <li><b>Instances rotated to 180&#176;</b> (yaw or roll) are now always found by transform. Before, removing or moving them could be recorded wrongly when the actor was rotated, and late joiners could show a moved instance at its old position.</li>\n  <li><b>Scale</b> is now told apart in lookups: scale 1 and scale 2 at the same spot are different instances. Before, re-adding an instance with a different scale where one was removed showed the old scale on clients.</li>\n  <li><b>Batch Update Instances Transforms</b> on the ISM component keeps lookups by transform correct. Before, later lookups could return the wrong instance.</li>\n  <li><b>Queue Add / Queue Remove</b> with a delay of 0 or less now act straight away. Before, nothing happened, although the node returned true.</li>\n  <li><b>Replicate Actor Helper</b> with a negative Time To Wait To Replicate now replicates straight away. Before, the actors were never replicated.</li>\n</ul>\n<h3 id=\"1-1\">1.1</h3>\n<p>New:</p>\n<ul>\n  <li><b>Update Instance Transform Replicated</b> and <b>Update Instances Transforms Replicated</b> move instances on the server and every client, late joiners included. Moved instances keep their index and custom data.</li>\n  <li><b>Server warning</b> in the Output Log when a replicated change list passes the engine's per-update limit, with the settings to raise it (section 9).</li>\n</ul>\n<p>Bug fixes:</p>\n<ul>\n  <li><b>Packaging</b> now succeeds in every build configuration. Before, some configurations (DebugGame, source-built engines) failed with linker error LNK2005 &quot;CustomDataChanged already defined&quot;.</li>\n  <li><b>Late-joining clients</b> now show per-instance custom data on the right instances. Before, after instances were removed, values could land on the wrong instances.</li>\n  <li><b>HISM transform-update nodes</b> are now listed under the HISM category in the Blueprint menu. Before, they were listed under the ISM category.</li>\n</ul>\n<h3 id=\"1-0\">1.0</h3>\n<p>New:</p>\n<ul>\n  <li><b>Replicated ISM and HISM components</b> with replicated add, remove and queued (delayed) add and remove, per-instance custom data, and lookup by transform.</li>\n  <li><b>Replicate Actor Helper</b> to turn on replication for actors you can't edit, such as Foliage and PCG actors.</li>\n  <li><b>Engines:</b> Unreal Engine 5.4 &#8211; 5.8.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-1-1",
+     "text": "1.1.1"
+    },
+    {
+     "id": "1-1",
+     "text": "1.1"
+    },
+    {
+     "id": "1-0",
+     "text": "1.0"
+    }
+   ],
+   "summary": "Bug fixes:"
+  }
+ ],
+ "log": [
+  {
+   "v": "1.1.1",
+   "html": "<p>Bug fixes:</p>\n<ul>\n  <li><b>Hierarchical (HISM) components</b> now replicate in packaged games when their name contains &quot;HISM&quot;. Before, the server and clients could give the component different names, so it stopped replicating for actors spawned at runtime.</li>\n  <li><b>Component names</b> that already exist on the actor no longer crash the game. Before, a component whose replicated name (for example &quot;ISM&quot; becoming &quot;RISM&quot;) was already taken caused a fatal error.</li>\n  <li><b>Set Num Custom Data Floats Replicated</b> followed by <b>Set Custom Data Value Replicated</b> now keeps the values on every client. Before, clients that joined later, or calls made in the same frame, could reset the values to 0.</li>\n  <li><b>Late-joining clients</b> no longer see custom data that the server has reset or removed with Set Num Custom Data Floats Replicated.</li>\n  <li><b>Clearing custom data</b> on an instance that was moved now reaches connected clients. Before, the old value stayed on clients, and another instance at the old position could lose its value instead.</li>\n  <li><b>Instances rotated to 180&#176;</b> (yaw or roll) are now always found by transform. Before, removing or moving them could be recorded wrongly when the actor was rotated, and late joiners could show a moved instance at its old position.</li>\n  <li><b>Scale</b> is now told apart in lookups: scale 1 and scale 2 at the same spot are different instances. Before, re-adding an instance with a different scale where one was removed showed the old scale on clients.</li>\n  <li><b>Batch Update Instances Transforms</b> on the ISM component keeps lookups by transform correct. Before, later lookups could return the wrong instance.</li>\n  <li><b>Queue Add / Queue Remove</b> with a delay of 0 or less now act straight away. Before, nothing happened, although the node returned true.</li>\n  <li><b>Replicate Actor Helper</b> with a negative Time To Wait To Replicate now replicates straight away. Before, the actors were never replicated.</li>\n</ul>",
+   "date": "2026-11-26"
+  },
+  {
+   "v": "1.1",
+   "html": "<p>New:</p>\n<ul>\n  <li><b>Update Instance Transform Replicated</b> and <b>Update Instances Transforms Replicated</b> move instances on the server and every client, late joiners included. Moved instances keep their index and custom data.</li>\n  <li><b>Server warning</b> in the Output Log when a replicated change list passes the engine's per-update limit, with the settings to raise it (section 9).</li>\n</ul>\n<p>Bug fixes:</p>\n<ul>\n  <li><b>Packaging</b> now succeeds in every build configuration. Before, some configurations (DebugGame, source-built engines) failed with linker error LNK2005 &quot;CustomDataChanged already defined&quot;.</li>\n  <li><b>Late-joining clients</b> now show per-instance custom data on the right instances. Before, after instances were removed, values could land on the wrong instances.</li>\n  <li><b>HISM transform-update nodes</b> are now listed under the HISM category in the Blueprint menu. Before, they were listed under the ISM category.</li>\n</ul>",
+   "date": null
+  },
+  {
+   "v": "1.0",
+   "html": "<p>New:</p>\n<ul>\n  <li><b>Replicated ISM and HISM components</b> with replicated add, remove and queued (delayed) add and remove, per-instance custom data, and lookup by transform.</li>\n  <li><b>Replicate Actor Helper</b> to turn on replication for actors you can't edit, such as Foliage and PCG actors.</li>\n  <li><b>Engines:</b> Unreal Engine 5.4 &#8211; 5.8.</li>\n</ul>",
+   "date": "2026-11-20"
+  }
+ ],
+ "source": "ReplicatedISM"
+}

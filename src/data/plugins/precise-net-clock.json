@@ -1,0 +1,353 @@
+{
+ "order": 4,
+ "slug": "precise-net-clock",
+ "status": "live",
+ "cats": [
+  "Multiplayer"
+ ],
+ "rel": [
+  "replication-debugger",
+  "replicated-ism"
+ ],
+ "problem": "Clients and server disagree on the time",
+ "name": "Precise Net Clock",
+ "version": "1.0.0",
+ "fab": "https://www.fab.com/listings/91ad645c-1158-4ff8-a470-65dee83975ca",
+ "color": "#00B8FF",
+ "kind": "runtime",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "A server clock every client agrees on: the engine's server time runs behind by about half your ping, this one is corrected for latency and clock drift (median 0.1-0.5 ms off in our tests instead of 25-134 ms).",
+ "storeTitle": "Precise Net Clock - Latency-Corrected Server Time, About 1 ms Accurate, for Blueprint & C++ Multiplayer",
+ "short": "The engine's Get Server World Time Seconds runs behind by about half your ping. Precise Net Clock corrects for latency and clock drift: in our benchmark it read 0.1 to 1.1 ms from the true server time where the engine was 25 to 134 ms off.",
+ "shortHtml": "The engine&#39;s Get Server World Time Seconds runs behind by about half your ping. Precise Net Clock corrects for latency and clock drift: in our benchmark it read 0.1 to 1.1 ms from the true server time where the engine was 25 to 134 ms off.",
+ "intro": [
+  "The engine&#39;s server time is off by your ping. This one isn&#39;t.",
+  "Timed abilities, cooldowns, countdowns, hit rewind and anti-cheat time stamps all need the client to know what time it is on the server. Unreal&#39;s Get Server World Time Seconds has no latency correction, so on a client it reads behind by about half the round trip plus a frame. Adding half the ping by hand still leaves 9 to 13 ms. Precise Net Clock measures the link continuously and gives every client the server&#39;s time to within about a millisecond.",
+  "<b>Precise Net Clock</b> adds a world subsystem, a small component the server gives every player automatically, and Blueprint nodes:"
+ ],
+ "features": [
+  {
+   "h": "Accurate",
+   "p": "Every ping sets hard limits on the server clock (no packet can arrive before it was sent), and the clock fits the tightest of them, minute after minute. Measured, median of 6 runs each (UE 5.8): 0.09 ms on LAN, 0.25 ms at 130 ms ping, 0.54 ms at 240 ms ping, 0.32 ms with 10% packet loss."
+  },
+  {
+   "h": "Drift tracking",
+   "p": "Clocks on two PCs run at slightly different rates. The plugin measures the difference and corrects for it, so the clock stays right over a long session (1.1 ms with an extreme 200 ppm drift in the benchmark)."
+  },
+  {
+   "h": "Drop-in",
+   "p": "Get Precise Server Time is the same clock as Get Server World Time Seconds (it pauses and dilates with the server), just correct. Get Precise Server Real Time gives the server&#39;s real-time clock for logs, long timers and time stamps."
+  },
+  {
+   "h": "Smooth",
+   "p": "Corrections are slewed in gradually; the clock never jumps and never runs backwards."
+  },
+  {
+   "h": "Helpers",
+   "p": "Seconds Until Server Time, Server Time To Local Time and back, Is Precise Net Clock Synced, Wait For Precise Net Clock Sync (latent node), On Clock Synced, Round Trip Time and a guaranteed worst-case Error Bound."
+  },
+  {
+   "h": "Tiny bandwidth",
+   "p": "One 47-byte ping and one 60-byte pong, twice a second: about 95 B/s up and 120 B/s down per client. The server rate-limits pings, so a client can&#39;t flood it."
+  },
+  {
+   "h": "See it working",
+   "p": "The PreciseNetClock.Debug console command shows a live overlay: server time, how far the engine&#39;s clock is behind, round trip, drift, bandwidth and a graph of the last minute of pings. On a dedicated server it prints the same to the log."
+  },
+  {
+   "h": "Works everywhere multiplayer does",
+   "p": "Dedicated and listen servers, Play In Editor (Play As Client and Listen Server), legacy replication and Iris."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Honest about the limits",
+   "items": [
+    "If a connection is slower one way than the other, half of that difference is error that no ping-pong clock can detect. The benchmark includes that case.",
+    "The Error Bound node is a guaranteed worst case (about the round trip); the typical error is far smaller.",
+    "The server never reads or trusts client time stamps.",
+    "It is a clock, not lag compensation; use it to build lag compensation, synced events and timers."
+   ]
+  }
+ ],
+ "setup": "<b>No setup.</b> Enable the plugin: the server adds the clock to every player and clients sync within about 2 seconds of joining. Replace Get Server World Time Seconds with Get Precise Server Time. All settings are in Project Settings &gt; Plugins &gt; Precise Net Clock.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>PreciseNetClock</code> (Runtime)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "5 (plus 1 struct)"
+  ],
+  [
+   "Network replicated",
+   "Yes (unreliable ping/pong RPCs and one owner-only replicated value per player)"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "No other plugins required. Accuracy figures were measured with emulated lag between processes on one PC (Docs: the benchmark section); real networks with very asymmetric paths can read up to half the asymmetry off. Each map loads its own clock, so after a map change clients re-sync within about 2 seconds (using the engine value meanwhile)."
+  ]
+ ],
+ "faq": [
+  [
+   "How accurate is it?",
+   "In our benchmark (dedicated server and clients on one PC with emulated lag, median of 6 runs of 3 minutes each, UE 5.8) the mean error was 0.09 ms on LAN, 0.33 ms at 90 ms ping, 0.25 ms at 130 ms, 0.54 ms at 240 ms and 0.32 ms with 10% loss. The engine&#39;s Get Server World Time Seconds was 25 to 134 ms off on the same links. The user guide has the full tables, including UE 5.4."
+  ],
+  [
+   "How is it different from Get Server World Time Seconds?",
+   "The engine copies the server&#39;s time to clients without correcting for the time the copy takes to arrive, so a client reads behind by about half its ping. Precise Net Clock measures the delay with its own pings and corrects for it, and for the difference in clock rates between the two machines."
+  ],
+  [
+   "What do I need to set up?",
+   "Nothing. With Auto Add Component on (the default) the server adds the clock component to every player&#39;s PlayerController. Use Get Precise Server Time wherever you used Get Server World Time Seconds."
+  ],
+  [
+   "Should I use server time or server real time?",
+   "Get Precise Server Time follows the server&#39;s world: it pauses and slows down with it, like Get Time Seconds on the server. Use it for gameplay. Get Precise Server Real Time never pauses or resets on map change; use it for logs, long real-time timers and time stamps."
+  ],
+  [
+   "How do I know the clock is ready?",
+   "Clients sync within about 2 seconds of joining (1.2 to 1.9 s in the benchmark). Use Wait For Precise Net Clock Sync (latent node), the On Clock Synced event or Is Precise Net Clock Synced. Before that, Get Precise Server Time returns the engine&#39;s value."
+  ],
+  [
+   "Does it work on the server, a listen server and in PIE?",
+   "Yes. On the server the values are exact (they are the server&#39;s own clocks). It was tested on dedicated and listen servers and in Play In Editor (Play As Client and Listen Server)."
+  ],
+  [
+   "Does it work with Iris?",
+   "Yes. It was benchmarked with Iris enabled as well as with the default replication."
+  ],
+  [
+   "How much bandwidth does it use?",
+   "About 95 B/s up and 120 B/s down per client after the first 30 seconds (2 pings a second), plus a short burst of 20 pings when a client joins. The ping rate is a setting."
+  ],
+  [
+   "What is the Error Bound?",
+   "A guaranteed worst case: the true server time is always within this many seconds of the clock, whatever the network does. It is about the round trip. The typical error is far smaller; see the accuracy figures above."
+  ],
+  [
+   "Can it fix a connection that is slower one way than the other?",
+   "No clock that works by pinging can: half of the difference between the two directions looks exactly like a clock offset. On typical connections the difference is small; the guaranteed error bound always covers it."
+  ],
+  [
+   "Is it lag compensation or anti-cheat?",
+   "It is the clock those systems need. The server never reads or trusts time stamps from clients, so a cheating client can only change its own clock."
+  ],
+  [
+   "Which engine versions and platforms are supported?",
+   "Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8, on Windows, macOS and Linux, in the editor and in packaged games. Full C++ source is included."
+  ],
+  [
+   "How do I get help?",
+   "Email uedondev@gmail.com with your engine version, the network setup (dedicated, listen, PIE) and the output of the PreciseNetClock.Debug command."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "Server time without the ping error",
+   "sub": "6 emulated links, median of 6 runs (UE 5.8): the engine is 25 to 134 ms off, Precise Net Clock 0.09 to 1.1 ms"
+  },
+  {
+   "file": "02_overtime.webp",
+   "title": "Stays on the server's time",
+   "sub": "130 ms ping for 3 minutes, mean error: engine -84 ms, engine + ping/2 -13 ms, Precise Net Clock +0.19 ms"
+  },
+  {
+   "file": "03_blueprint.webp",
+   "title": "Drop-in Blueprint nodes",
+   "sub": "A countdown that ends at the same instant on the server and every client"
+  },
+  {
+   "file": "04_nodes.webp",
+   "title": "Every node, one search away",
+   "sub": "Server time, real time, sync, conversions, round trip, error bound and Wait For Sync"
+  },
+  {
+   "file": "05_overlay.webp",
+   "title": "See it working, live",
+   "sub": "PreciseNetClock.Debug on a client with a 130 ms ping: here the engine's clock is 89 ms behind"
+  },
+  {
+   "file": "06_settings.webp",
+   "title": "Works out of the box, tunable",
+   "sub": "Project Settings > Plugins > Precise Net Clock. Defaults: 2 pings a second, about 95 B/s up and 120 B/s down per client"
+  },
+  {
+   "file": "07_bounds.webp",
+   "title": "Boxed in from both sides",
+   "sub": "Every ping sets hard limits on the server clock; the fastest ones box the true time in, and the clock sits in the middle"
+  }
+ ],
+ "guideIntro": "<p>Precise Net Clock gives every client in a multiplayer game the server's time, corrected for network latency and for the\ndifference in clock rates between machines. The engine's <b>Get Server World Time Seconds</b> has no latency correction, so\non a client it reads behind by about half the round trip plus a frame. In our benchmark the engine was 25 to 134 ms off;\nPrecise Net Clock was 0.09 to 1.1 ms off (median of 6 runs per link, UE 5.8). It is a runtime plugin with Blueprint nodes\nand a C++ API, and it needs no setup.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Precise Net Clock</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Precise Net Clock</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>Precise Net Clock is a runtime plugin: it is part of your packaged game (server and clients) and works on Windows,\nmacOS and Linux. It needs no other plugins and adds no content to your project. To use it from C++, add\n<code>\"PreciseNetClock\"</code> to your module's <code>PublicDependencyModuleNames</code> in its <code>.Build.cs</code>.</p>",
+   "headings": [],
+   "summary": "Precise Net Clock is a runtime plugin: it is part of your packaged game (server and clients) and works on Windows, macOS and Linux. It needs no other plugins and adds no content to your project. To use it from C++, add \"PreciseNetClock\" to your module's PublicDependencyModuleNames in its .Build.cs."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Enable the plugin. With <b>Auto Add Component</b> on (the default) the server adds a <b>Precise Net Clock</b>\n      component to every remote player's PlayerController. Clients sync within about 2 seconds of joining.</li>\n  <li>Wherever you used <b>Get Server World Time Seconds</b>, use <b>Get Precise Server Time</b> instead.</li>\n  <li>To see it working, set <b>Play &gt; Number of Players</b> to 2 and <b>Net Mode</b> to <b>Play As Client</b>, press\n      Play, open the console (<code>`</code>) and run <code>PreciseNetClock.Debug</code>. Each client shows\n      <i>synced</i>, the server time and how far the engine's own clock is behind.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> search the Blueprint node menu for <b>Precise Net Clock</b> to see every node.</p>",
+   "headings": [],
+   "summary": "Tip: search the Blueprint node menu for Precise Net Clock to see every node."
+  },
+  {
+   "id": "which-clock-to-use",
+   "title": "Which clock to use",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Node</th><th>What it returns</th><th>Use it for</th></tr>\n  <tr><td><b>Get Precise Server Time</b></td><td>The server's <i>world</i> time now: the same clock as <b>Get Time Seconds</b> on the\n      server. It pauses and slows down (time dilation) with the server's world. On the server it is exactly Get Time Seconds.</td>\n      <td>Gameplay: abilities, cooldowns, timed events, countdowns, hit rewind. Drop-in replacement for Get Server World Time Seconds.</td></tr>\n  <tr><td><b>Get Precise Server Real Time</b></td><td>Seconds since the server process started. Never pauses, dilates or resets on map change.</td>\n      <td>Logs, long real-time timers, time stamps that must survive a pause or a map change.</td></tr>\n  <tr><td><b>Seconds Until Server Time</b></td><td>Server time you pass in minus Get Precise Server Time. Negative once it has passed.</td>\n      <td>Countdowns and \"starts in\" timers.</td></tr>\n  <tr><td><b>Server Time To Local Time</b> / <b>Local Time To Server Time</b></td><td>Converts between server time and this machine's\n      Get Time Seconds, using both clocks at the start of the frame, so the result is the same all frame and the two nodes are exact inverses.</td>\n      <td>Starting a local timer, effect or animation exactly when a server event happens.</td></tr>\n</table></div>\n<p>On a client, Get Precise Server Time is the server time <i>at this instant</i>, so two calls in the same frame can\ndiffer by a fraction of a millisecond. The C++ function <code>GetServerTimeAtFrameStart()</code> gives the value at the\nstart of the frame (the instant Get Time Seconds refers to) when you need a value that stays the same all frame.</p>",
+   "headings": [],
+   "summary": "On a client, Get Precise Server Time is the server time at this instant, so two calls in the same frame can differ by a fraction of a millisecond. The C++ function GetServerTimeAtFrameStart() gives the value at the start of the frame (the instant Get Time Seconds refers to) when you need a value that stays the same all frame."
+  },
+  {
+   "id": "waiting-for-the-clock",
+   "title": "Waiting for the clock",
+   "html": "<p>A client sends a quick burst of pings when it joins and reports itself synced within about 2 seconds (1.2 to 1.9 s in the\nbenchmark). Before that, Get Precise Server Time returns the engine's value, and Get Precise Server Real Time returns 0.</p>\n<ul>\n  <li><b>Wait For Precise Net Clock Sync</b> (latent node): continues once the clock is synced, at once if it already is\n      (always at once on the server and in standalone).</li>\n  <li><b>Is Precise Net Clock Synced</b>: true on the server, and on a client once synced.</li>\n  <li><b>On Clock Synced</b>: an event on the Precise Net Clock subsystem (Get PreciseNetClockSubsystem, then bind). Fires once per client.</li>\n</ul>\n<p>Each map has its own clock, so after a map change (including seamless travel) the client syncs again, within about 2\nseconds, and uses the engine's value meanwhile.</p>",
+   "headings": [],
+   "summary": "A client sends a quick burst of pings when it joins and reports itself synced within about 2 seconds (1.2 to 1.9 s in the benchmark). Before that, Get Precise Server Time returns the engine's value, and Get Precise Server Real Time returns 0."
+  },
+  {
+   "id": "example-a-countdown-that-ends-at-the-same-instant-everywhere",
+   "title": "Example: a countdown that ends at the same instant everywhere",
+   "html": "<p>In an Actor Blueprint that replicates (Class Defaults &gt; Replicates), add a float variable <b>MatchStartTime</b> with\n<b>Replication</b> set to <b>Replicated</b>. Then:</p>\n<ol>\n  <li><b>Server:</b> Event BeginPlay &gt; Branch on <b>Has Authority</b> &gt; True &gt; <b>Set MatchStartTime</b> to\n      <b>Get Precise Server Time</b> + 10. The match now starts 10 seconds from now, in server time.</li>\n  <li><b>Every machine:</b> Event Tick &gt; Print String of <b>Seconds Until Server Time</b>(MatchStartTime). Every client\n      shows the same number at the same instant, whatever its ping.</li>\n</ol>\n<p>With the engine's Get Server World Time Seconds instead, each client's countdown would end late by about half its own\nping, so players with different pings would see the match start at different moments.</p>",
+   "headings": [],
+   "summary": "In an Actor Blueprint that replicates (Class Defaults > Replicates), add a float variable MatchStartTime with Replication set to Replicated. Then:"
+  },
+  {
+   "id": "debug-overlay-and-console-commands",
+   "title": "Debug overlay and console commands",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Command</th><th>What it does</th></tr>\n  <tr><td><code>PreciseNetClock.Debug</code></td><td>Toggles the on-screen overlay and prints every clock's status to the log\n      (on a dedicated server, which has no screen, use it for the log). <code>PreciseNetClock.Debug 1</code> shows the overlay,\n      <code>0</code> hides it, <code>log</code> only prints.</td></tr>\n  <tr><td><code>PreciseNetClock.Debug.Scale</code></td><td>Size of the overlay. 0 (default) is automatic: 1 at 1080p, larger on taller screens.</td></tr>\n</table></div>\n<p>On a client the overlay shows: server time; how far the engine's Get Server World Time Seconds is behind; server real\ntime; shortest and last round trip; the guaranteed error bound; the measured clock drift; samples and ping rate;\nbandwidth; and what is left of the last smoothed correction. The graph shows the last minute of pings: each bar is one\nping's hard limits on the server clock, the green band is where they all overlap, and the line in its middle is the\nclock. On the server the overlay shows the server's clocks, the world time rate and the number of linked clients.</p>",
+   "headings": [],
+   "summary": "On a client the overlay shows: server time; how far the engine's Get Server World Time Seconds is behind; server real time; shortest and last round trip; the guaranteed error bound; the measured clock drift; samples and ping rate; bandwidth; and what is left of the last smoothed correction. The graph shows the last minute of pings: each bar is one ping's hard limits on the server clock, the green band is where they all overlap, and the line in its middle is the clock. On the server the overlay shows the server's clocks, the world time rate and the number of linked clients."
+  },
+  {
+   "id": "how-it-works-and-how-accurate-it-is",
+   "title": "How it works and how accurate it is",
+   "html": "<p>The client sends a small ping; the server answers with its clock readings; the client notes when the answer arrives.\nBecause no packet can arrive before it was sent, every ping gives two hard limits on the difference between the two\nclocks, whatever the delays were. Precise Net Clock keeps the last 5 minutes of pings and fits the line that stays\nfurthest from all those limits; its slope is the drift between the two machines' clocks. The fastest pings in each\ndirection pin the clock down, so slow or delayed pings can only loosen a limit, never pull the clock off. Corrections are\nslewed in gradually (at most 5% faster or slower than real time) instead of jumping, and the clock never runs backwards.</p>\n<p>Measured with a dedicated server (30 Hz) and clients (60 fps) on one PC, with network lag emulated in both directions,\nso the true server time was known exactly. Mean error in ms, median over runs of 3 minutes each (range for Precise Net Clock):</p>\n<div class=\"scroll\"><table>\n  <tr><th>Link (UE 5.8, 6 runs each)</th><th>Round trip</th><th>Engine (Get Server World Time Seconds)</th><th>Engine + half the ping</th><th>Precise Net Clock</th></tr>\n  <tr><td>LAN</td><td>33 ms</td><td>25</td><td>9.1</td><td><b>0.09</b> (0.02 &#8211; 0.31)</td></tr>\n  <tr><td>10 &#8211; 40 ms lag each way</td><td>87 ms</td><td>59</td><td>12</td><td><b>0.33</b> (0.04 &#8211; 0.99)</td></tr>\n  <tr><td>35 &#8211; 65 ms lag each way</td><td>133 ms</td><td>84</td><td>13</td><td><b>0.25</b> (0.04 &#8211; 1.6)</td></tr>\n  <tr><td>85 &#8211; 115 ms lag each way</td><td>244 ms</td><td>134</td><td>13</td><td><b>0.54</b> (0.13 &#8211; 3.7)</td></tr>\n  <tr><td>35 &#8211; 65 ms lag, 10% loss each way</td><td>142 ms</td><td>84</td><td>8.7</td><td><b>0.32</b> (0.08 &#8211; 1.4)</td></tr>\n  <tr><td>35 &#8211; 65 ms lag, client clock 200 ppm fast</td><td>133 ms</td><td>84</td><td>13</td><td><b>1.1</b> (1.0 &#8211; 3.4)</td></tr>\n</table></div>\n<p>UE 5.4 (4 runs each): LAN 0.10 ms, 96 ms round trip 0.63 ms, 150 ms 1.7 ms, 235 ms 0.31 ms, 10% loss 0.32 ms,\n200 ppm drift 1.1 ms; the engine was 25 to 134 ms off. Iris replication and a 60 Hz server gave the same picture. The\nlargest errors in single runs came from the emulated link itself being slower one way than the other (see Limits).</p>\n<p>Cost: one ping of 47 bytes and one answer of about 60 bytes (UDP and IP headers included), twice a second: about\n95 B/s up and 120 B/s down per client. The first 30 seconds run at 4 pings a second, after a burst of 20 pings on joining\n(about 2 KB once). Each answer takes the client about 0.1 ms of CPU with a full 5-minute sample window.</p>",
+   "headings": [],
+   "summary": "The client sends a small ping; the server answers with its clock readings; the client notes when the answer arrives. Because no packet can arrive before it was sent, every ping gives two hard limits on the difference between the two clocks, whatever the delays were. Precise Net Clock keeps the last 5 minutes of pings and fits the line that stays furthest from all those limits; its slope is the drift between the two machines' clocks. The fastest pings in each direction pin the clock down, so slow or delayed pings can only loosen a limit, never pull the clock off. Corrections are slewed in gradually (at most 5% faster or slower than real time) instead of jumping, and the clock never runs backwards."
+  },
+  {
+   "id": "limits",
+   "title": "Limits",
+   "html": "<ul>\n  <li><b>One-way asymmetry.</b> If a connection is slower in one direction than the other, half of that difference looks\n      exactly like a clock offset and no ping-pong clock can detect it. On typical connections it is small. The\n      guaranteed error bound always covers it.</li>\n  <li><b>The error bound is a worst case.</b> <b>Get Precise Net Clock Error Bound</b> is how far the clock could be off\n      if the whole round trip were one-sided (assuming the machines' clocks drift by less than 500 ppm; real PCs are\n      within about 100). It is about the round trip. The typical error is far smaller (section 7).</li>\n  <li><b>Security.</b> The server never reads or trusts time stamps from clients: a cheating client can only change its own\n      clock. The server rate-limits pings (60 per second per client) so a client can't make it send packets as fast as it likes.</li>\n  <li><b>It is a clock, not lag compensation.</b> Use it to build lag compensation, synced events and timers.</li>\n  <li><b>Map changes.</b> Each map has its own clock; clients re-sync within about 2 seconds after a map change.</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "c",
+   "title": "C++",
+   "html": "<p>Add <code>\"PreciseNetClock\"</code> to your module's dependencies, then:</p>\n<p><code>#include \"PreciseNetClockSubsystem.h\"</code><br>\n<code>if (UPreciseNetClockSubsystem* Clock = UPreciseNetClockSubsystem::Get(this))</code><br>\n<code>{ const double ServerTime = Clock-&gt;GetServerTime(); }</code></p>\n<div class=\"scroll\"><table>\n  <tr><th>Function</th><th>What it returns</th></tr>\n  <tr><td><code>GetServerTime()</code></td><td>Server world time now (Get Precise Server Time).</td></tr>\n  <tr><td><code>GetServerTimeAtFrameStart()</code></td><td>Server world time at the start of this frame; the same all frame.</td></tr>\n  <tr><td><code>GetServerRealTime()</code></td><td>Server real time now.</td></tr>\n  <tr><td><code>IsSynced()</code>, <code>IsAuthority()</code></td><td>Synced yet; whether this is the server (exact clocks).</td></tr>\n  <tr><td><code>GetRoundTripTime()</code>, <code>GetLastRoundTripTime()</code></td><td>Shortest round trip in the sample window; the newest one.</td></tr>\n  <tr><td><code>GetErrorBound()</code>, <code>GetDriftPpm()</code>, <code>GetNumSamples()</code></td><td>Guaranteed worst-case error; measured drift; samples kept.</td></tr>\n  <tr><td><code>OnClockSynced</code>, <code>OnSample</code></td><td>Fires once when synced; native event for every accepted sample.</td></tr>\n  <tr><td><code>GetEstimator()</code></td><td>The <code>FPreciseNetClockEstimator</code> itself (offset, drift, samples) for tools.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Add \"PreciseNetClock\" to your module's dependencies, then:"
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; Precise Net Clock</b> (saved in DefaultGame.ini).</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Auto Add Component</td><td>The server adds the Precise Net Clock component to every remote player's PlayerController. Turn off to add it yourself.</td><td>On</td></tr>\n  <tr><td>Ping Interval</td><td>Seconds between pings once synced. More pings tighten the clock faster on jittery links (in tests: 1 s gave 1.6 ms, 0.5 s 1.0 ms, 0.25 s 0.6 ms with 20 ms of jitter each way).</td><td>0.5 s</td></tr>\n  <tr><td>Initial Ping Count</td><td>Pings sent quickly on joining before the clock reports itself synced.</td><td>20</td></tr>\n  <tr><td>Initial Ping Interval</td><td>Seconds between the initial pings.</td><td>0.05 s</td></tr>\n  <tr><td>Warmup Duration (Advanced)</td><td>For this long after joining, pings go out every Warmup Ping Interval.</td><td>30 s</td></tr>\n  <tr><td>Warmup Ping Interval (Advanced)</td><td>Seconds between pings during the warm-up.</td><td>0.25 s</td></tr>\n  <tr><td>Sample Window (Advanced)</td><td>Seconds of pings the clock keeps. Longer gives tighter limits and a better drift estimate.</td><td>5 min</td></tr>\n  <tr><td>Flush Immediately (Advanced)</td><td>Send each ping and answer at once instead of at the end of the frame (default replication; Iris sends them with its own update).</td><td>On</td></tr>\n  <tr><td>Step Threshold</td><td>Corrections smaller than this are slewed in smoothly; larger ones (a reconnect, a server clock step) jump.</td><td>0.1 s</td></tr>\n  <tr><td>Max Slew Rate</td><td>How fast corrections are slewed in, as a fraction of real time (0.05: up to 5% fast or slow while correcting).</td><td>0.05</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > Precise Net Clock (saved in DefaultGame.ini)."
+  },
+  {
+   "id": "reference",
+   "title": "Reference",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Blueprint node</th><th>What it does</th></tr>\n  <tr><td>Get Precise Server Time</td><td>Server world time now. Section 3.</td></tr>\n  <tr><td>Get Precise Server Real Time</td><td>Server real time now. Section 3.</td></tr>\n  <tr><td>Is Precise Net Clock Synced</td><td>True on the server, and on a client once synced.</td></tr>\n  <tr><td>Wait For Precise Net Clock Sync</td><td>Latent: continues once synced (at once if it already is).</td></tr>\n  <tr><td>Seconds Until Server Time</td><td>Seconds from now until a server time; negative once passed.</td></tr>\n  <tr><td>Server Time To Local Time</td><td>Server time to this machine's Get Time Seconds (frame-stable).</td></tr>\n  <tr><td>Local Time To Server Time</td><td>The inverse.</td></tr>\n  <tr><td>Get Precise Net Clock Round Trip Time</td><td>Shortest round trip to the server in the sample window, in seconds (0 on the server).</td></tr>\n  <tr><td>Get Precise Net Clock Error Bound</td><td>Guaranteed worst-case error in seconds (0 on the server). Section 8.</td></tr>\n  <tr><td>On Clock Synced (event)</td><td>On the Precise Net Clock subsystem: fires once when a client's clock is first synced.</td></tr>\n  <tr><td>Precise Net Clock (component)</td><td>The network link, one per remote player. Added automatically unless Auto Add Component is off.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"is-precise-net-clock-synced-never-becomes-true\">Is Precise Net Clock Synced never becomes true.</h3>\n<p>The client needs the component on its PlayerController. If you turned Auto Add Component off, add the Precise Net Clock\ncomponent to your PlayerController class. Run <code>PreciseNetClock.Debug log</code> on the client: \"waiting for the first\npong\" means no answers are arriving.</p>\n<h3 id=\"get-precise-server-time-equals-the-engine-s-value\">Get Precise Server Time equals the engine's value.</h3>\n<p>The clock isn't synced yet (section 4), or you are on the server, where both are the server's own world time.</p>\n<h3 id=\"the-overlay-shows-a-large-error-bound\">The overlay shows a large error bound.</h3>\n<p>That is expected: it is a guaranteed worst case of about the round trip. The typical error is far smaller (section 7).</p>\n<h3 id=\"does-it-work-in-play-in-editor\">Does it work in Play In Editor?</h3>\n<p>Yes, with Play As Client and Play As Listen Server, and with the editor's network emulation.</p>\n<h3 id=\"does-it-work-with-iris\">Does it work with Iris?</h3>\n<p>Yes. It was benchmarked with Iris as well as with the default replication.</p>\n<h3 id=\"can-i-change-how-often-it-pings\">Can I change how often it pings?</h3>\n<p>Yes: Ping Interval in the settings. Faster pinging helps most on jittery links and costs about 47 bytes up and 60 bytes down per ping.</p>\n<h3 id=\"why-does-a-client-with-a-one-sided-slow-connection-read-a-little-off\">Why does a client with a one-sided slow connection read a little off?</h3>\n<p>See Limits: half of any difference between the two directions can't be measured by any ping-pong clock.</p>",
+   "headings": [
+    {
+     "id": "is-precise-net-clock-synced-never-becomes-true",
+     "text": "Is Precise Net Clock Synced never becomes true."
+    },
+    {
+     "id": "get-precise-server-time-equals-the-engine-s-value",
+     "text": "Get Precise Server Time equals the engine's value."
+    },
+    {
+     "id": "the-overlay-shows-a-large-error-bound",
+     "text": "The overlay shows a large error bound."
+    },
+    {
+     "id": "does-it-work-in-play-in-editor",
+     "text": "Does it work in Play In Editor?"
+    },
+    {
+     "id": "does-it-work-with-iris",
+     "text": "Does it work with Iris?"
+    },
+    {
+     "id": "can-i-change-how-often-it-pings",
+     "text": "Can I change how often it pings?"
+    },
+    {
+     "id": "why-does-a-client-with-a-one-sided-slow-connection-read-a-little-off",
+     "text": "Why does a client with a one-sided slow connection read a little off?"
+    }
+   ],
+   "summary": "The client needs the component on its PlayerController. If you turned Auto Add Component off, add the Precise Net Clock component to your PlayerController class. Run PreciseNetClock.Debug log on the client: \"waiting for the first pong\" means no answers are arriving."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, the network setup (dedicated server, listen server, PIE), what you did, what\nhappened, and the output of <code>PreciseNetClock.Debug log</code> from the client and the server.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: latency- and drift-corrected server world time and real time, 9 Blueprint nodes and the On Clock Synced\n      event, guaranteed error bound, smooth corrections, automatic per-player component, debug overlay and console commands,\n      Project Settings page, C++ API.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8; Windows, macOS and Linux.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: latency- and drift-corrected server world time and real time, 9 Blueprint nodes and the On Clock Synced\n      event, guaranteed error bound, smooth corrections, automatic per-player component, debug overlay and console commands,\n      Project Settings page, C++ API.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8; Windows, macOS and Linux.</li>\n</ul>",
+   "date": "2026-11-29"
+  }
+ ],
+ "source": "PreciseNetClock"
+}

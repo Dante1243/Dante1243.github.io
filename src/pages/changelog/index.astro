@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { Image } from 'astro:assets';
+import { RELEASES, img, fmtDate } from '../../lib/plugins';
+const crumbs: [string, string?][] = [['Home', '/'], ["What's new", '/changelog/']];
+---
+<Base title="What's new" description="Every release of every Don Dev Unreal Engine plugin, newest first." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="What's new" lead="Every release of every plugin, newest first. Update from your Fab library in the Epic Games Launcher.">
+    <a class="btn" href="/changelog/rss.xml">RSS feed</a>
+  </PageHead>
+  <section class="band">
+    <div class="wrap wn">
+      {RELEASES.map((r) => (
+        <article class="box" style={`--pc:${r.p.color}`}>
+          <Image src={img(r.p, 'icon.png')} alt="" width={112} height={112} loading="lazy" />
+          <div>
+            <h2><a href={`/products/${r.p.slug}/`}>{r.p.name} {r.v}</a></h2>
+            {r.date && <time datetime={r.date}>{fmtDate(r.date)}</time>}
+            <div class="body" set:html={r.html} />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

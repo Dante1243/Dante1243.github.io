@@ -1,0 +1,18 @@
+---
+// Hidden until SITE.buttondown is set. Posts straight to Buttondown's signup form; Buttondown sends the confirmation email.
+import { SITE } from '../site.config.mjs';
+interface Props { title?: string; text?: string }
+const { title = 'Get new plugins and updates', text = 'One email when a plugin ships or gets a big update. No spam, unsubscribe any time.' } = Astro.props;
+const u = SITE.buttondown;
+---
+{u && (
+  <div class="box">
+    <h3>{title}</h3>
+    <p>{text}</p>
+    <form class="nl" action={`https://buttondown.com/api/emails/embed-subscribe/${u}`} method="post" target="_blank">
+      <input type="email" name="email" placeholder="you@studio.com" aria-label="Email address" required>
+      <input type="hidden" name="embed" value="1">
+      <button class="btn pri" type="submit">Subscribe</button>
+    </form>
+  </div>
+)}

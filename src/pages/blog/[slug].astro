@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { bySlug, img, fmtDate } from '../../lib/plugins';
+import { SITE } from '../../site.config.mjs';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content, remarkPluginFrontmatter } = await render(post);
+const d = post.data;
+const p = d.plugin ? bySlug(d.plugin) : undefined;
+const words = (post.body || '').split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 220));
+const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/'], [d.title, `/blog/${post.id}/`]];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
+  datePublished: d.date.toISOString(), dateModified: (d.updated || d.date).toISOString(),
+  author: { '@type': 'Person', name: SITE.author }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  url: new URL(`/blog/${post.id}/`, SITE.url).href, keywords: d.tags.join(', '),
+};
+const others = (await getCollection('blog', ({ data }) => !data.draft)).filter((x) => x.id !== post.id).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+void remarkPluginFrontmatter;
+---
+<Base title={d.title} description={d.description} image={p ? img(p, 'thumb.webp') : undefined} type="article" crumbs={crumbs} jsonld={[ld]} search="Posts">
+  <section class="band">
+    <div class="wrap two">
+      <article class="art doc">
+        <Crumbs items={crumbs} />
+        <div class="tags">{d.tags.map((t) => <a class="tag" href={`/blog/tags/${encodeURIComponent(t.toLowerCase())}/`}>{t}</a>)}</div>
+        <h1>{d.title}</h1>
+        <p class="dt"><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>{d.updated && <> · updated {fmtDate(d.updated)}</>} · {minutes} min read · by {SITE.author}</p>
+        {d.youtube && (
+          <a class="shot" href={`https://www.youtube.com/watch?v=${d.youtube}`} target="_blank" rel="noopener" style="cursor:pointer"><img src={`https://i.ytimg.com/vi/${d.youtube}/hqdefault.jpg`} alt="Watch the video on YouTube" loading="lazy" width="480" height="360"></a>
+        )}
+        <Content />
+        {p && <p>Want this without building it yourself? <a class="link" href={`/products/${p.slug}/`}>{p.name}</a> does it for you, <a class="link" href={p.fab} target="_blank" rel="noopener" data-goatcounter-click={`fab-${p.slug}-post`}>on Fab ↗</a>.</p>}
+        <div style="margin-top:32px" data-pagefind-ignore><Newsletter title="Liked this post?" text="Get the next one, plus new plugins, by email." /></div>
+        {others.length > 0 && (
+          <div data-pagefind-ignore>
+            <div class="sec" style="margin-top:36px"><h2 style="font-size:24px">More posts</h2></div>
+            <div class="posts">{others.map((b) => <a class="post" href={`/blog/${b.id}/`}><time>{fmtDate(b.data.date)}</time><div><h3>{b.data.title}</h3><p>{b.data.description}</p></div><div class="tags" /></a>)}</div>
+          </div>
+        )}
+      </article>
+      {p && <aside class="side sticky" data-pagefind-ignore><ProductCard p={p} /></aside>}
+    </div>
+  </section>
+</Base>

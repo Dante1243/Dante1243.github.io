@@ -1,0 +1,24 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { fmtDate } from '../../../lib/plugins';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({ params: { tag: tag.toLowerCase() }, props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) } }));
+}
+const { tag, posts } = Astro.props as { tag: string; posts: CollectionEntry<'blog'>[] };
+const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/'], [tag, `/blog/tags/${tag.toLowerCase()}/`]];
+---
+<Base title={`${tag} posts`} description={`Don Dev posts about ${tag} in Unreal Engine.`} crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title={`Posts tagged ${tag}`} />
+  <section class="band">
+    <div class="wrap">
+      <div class="posts">
+        {posts.map((b) => <a class="post" href={`/blog/${b.id}/`}><time datetime={b.data.date.toISOString()}>{fmtDate(b.data.date)}</time><div><h3>{b.data.title}</h3><p>{b.data.description}</p></div><div class="tags">{b.data.tags.map((t) => <span class="tag">{t}</span>)}</div></a>)}
+      </div>
+    </div>
+  </section>
+</Base>

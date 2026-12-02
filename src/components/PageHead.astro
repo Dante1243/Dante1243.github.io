@@ -1,0 +1,14 @@
+---
+import Crumbs from './Crumbs.astro';
+interface Props { crumbs: [string, string?][]; title: string; lead?: string }
+const { crumbs, title, lead } = Astro.props;
+---
+<section class="band ph">
+  <div class="wrap">
+    <Crumbs items={crumbs} />
+    <div class="phg">
+      <div><h1>{title}</h1>{lead && <p class="lead">{lead}</p>}</div>
+      <slot />
+    </div>
+  </div>
+</section>

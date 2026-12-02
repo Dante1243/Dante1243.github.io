@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import DocNav from '../../../components/DocNav.astro';
+import { Image } from 'astro:assets';
+import { type Plugin, type DocSection, LIVE, img, range, mailto, clip } from '../../../lib/plugins';
+import { SITE } from '../../../site.config.mjs';
+
+export function getStaticPaths() {
+  return LIVE.flatMap((p) => p.docs.map((d, i) => ({ params: { slug: p.slug, section: d.id }, props: { p, d, prev: p.docs[i - 1], next: p.docs[i + 1] } })));
+}
+const { p, d, prev, next } = Astro.props as { p: Plugin; d: DocSection; prev?: DocSection; next?: DocSection };
+const crumbs: [string, string?][] = [['Home', '/'], ['Docs', '/docs/'], [p.name, `/docs/${p.slug}/`], [d.title, `/docs/${p.slug}/${d.id}/`]];
+const toc = d.headings.length >= 3;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'TechArticle', headline: `${p.name}: ${d.title}`,
+  about: p.name, url: new URL(`/docs/${p.slug}/${d.id}/`, SITE.url).href, author: { '@type': 'Person', name: SITE.author },
+};
+---
+<Base title={`${d.title} · ${p.name}`} description={clip(d.summary || `${d.title} in the ${p.name} user guide.`)} image={img(p, 'thumb.webp')} crumbs={crumbs} jsonld={[ld]} type="article" search="Docs" searchSub={p.name}>
+  <section class="band" style={`--pc:${p.color}`}>
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <div class:list={['docs', { notoc: !toc }]}>
+        <DocNav p={p} current={d.id} />
+        <article class="doc">
+          <div class="eyebrow"><Image src={img(p, 'icon.png')} alt="" width={48} height={48} />{p.name}</div>
+          <h1>{d.title}</h1>
+          <p class="dmeta"><span>Applies to version {p.version}</span><span>{range(p)}</span></p>
+          <Fragment set:html={d.html} />
+          <p class="fine" style="margin-top:28px" data-pagefind-ignore>Something wrong or unclear on this page? <a class="link" href={mailto(p, 'Docs')}>Tell me</a>.</p>
+          <nav class="pn" aria-label="Previous and next section" data-pagefind-ignore>
+            {prev ? <a href={`/docs/${p.slug}/${prev.id}/`}>← {prev.title}</a> : <a href={`/docs/${p.slug}/`}>← Overview</a>}
+            {next ? <a href={`/docs/${p.slug}/${next.id}/`}>{next.title} →</a> : <a href={`/products/${p.slug}/`}>{p.name} product page →</a>}
+          </nav>
+        </article>
+        {toc && <aside class="toc" data-pagefind-ignore><h2>On this page</h2>{d.headings.map((h) => <a href={`#${h.id}`}>{h.text}</a>)}</aside>}
+      </div>
+    </div>
+  </section>
+</Base>

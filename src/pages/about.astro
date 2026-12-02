@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { LIVE } from '../lib/plugins';
+import { SITE } from '../site.config.mjs';
+const crumbs: [string, string?][] = [['Home', '/'], ['About', '/about/']];
+---
+<Base title="About" description="Don Dev is Dante, an Unreal Engine plugin developer. Each plugin solves one specific problem and ships with full docs." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="About Don Dev" lead="I'm Dante. I make Unreal Engine plugins that each solve one specific problem, and document them fully so you can see exactly what you're getting." />
+  <section class="band">
+    <div class="wrap two">
+      <div class="art">
+        <h2 style="margin-top:0">How the plugins are built</h2>
+        <p>Every plugin supports Unreal Engine 5.4 to 5.8 and comes with a full user guide and a changelog, all on this site. There are {LIVE.length} on Fab so far, mostly for multiplayer, debugging and editor workflows.</p>
+        <h2>Find Don Dev elsewhere</h2>
+        <ul class="res">
+          <li><a href={SITE.seller} target="_blank" rel="noopener">Fab seller page<span>fab.com ↗</span></a></li>
+          <li><a href={SITE.github} target="_blank" rel="noopener">GitHub<span>github.com ↗</span></a></li>
+        </ul>
+        <h2>Support</h2>
+        <p>Email <a class="link" href={`mailto:${SITE.support}`}>{SITE.support}</a>, or see the <a class="link" href="/support/">Support page</a> for what to include.</p>
+      </div>
+      <aside class="side"><Newsletter /></aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import DocNav from '../../../components/DocNav.astro';
+import { Image } from 'astro:assets';
+import { type Plugin, LIVE, img, range, platforms, KIND } from '../../../lib/plugins';
+
+export function getStaticPaths() {
+  return LIVE.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Plugin };
+const crumbs: [string, string?][] = [['Home', '/'], ['Docs', '/docs/'], [p.name, `/docs/${p.slug}/`]];
+---
+<Base title={`${p.name} documentation`} description={`The ${p.name} user guide: installation, quick start, reference and troubleshooting for Unreal Engine ${p.engines[0]} to ${p.engines[p.engines.length - 1]}.`} image={img(p, 'thumb.webp')} crumbs={crumbs} search="Docs" searchSub={p.name}>
+  <section class="band" style={`--pc:${p.color}`}>
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <div class="docs notoc">
+        <DocNav p={p} />
+        <article class="doc">
+          <div class="eyebrow"><Image src={img(p, 'icon.png')} alt="" width={48} height={48} />{p.name} docs</div>
+          <h1>{p.name}</h1>
+          <p class="dmeta"><span>Version {p.version}</span><span>{range(p)}</span><span>{platforms(p)}</span><span>{KIND[p.kind]}</span></p>
+          <Fragment set:html={p.guideIntro} />
+          <h2>Sections</h2>
+          <ul class="res">{p.docs.map((d, i) => <li><a href={`/docs/${p.slug}/${d.id}/`}>{i + 1}. {d.title}<span>→</span></a></li>)}</ul>
+          <div class="btns" style="margin-top:24px" data-pagefind-ignore>
+            <a class="btn pri" href={p.fab} target="_blank" rel="noopener" data-goatcounter-click={`fab-${p.slug}-docs`}>Get it on Fab ↗</a>
+            <a class="btn" href={`/products/${p.slug}/`}>Product page</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>

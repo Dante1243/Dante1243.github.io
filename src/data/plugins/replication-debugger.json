@@ -1,0 +1,358 @@
+{
+ "order": 3,
+ "slug": "replication-debugger",
+ "status": "live",
+ "cats": [
+  "Multiplayer",
+  "Debugging"
+ ],
+ "rel": [
+  "replicated-ism",
+  "online-session-doctor"
+ ],
+ "problem": "My multiplayer game uses too much bandwidth",
+ "name": "Live Replication Debugger",
+ "version": "1.1.0",
+ "fab": "https://www.fab.com/listings/6cce992b-e692-4ad8-be4d-2f9e2435f579",
+ "color": "#00C2A8",
+ "kind": "runtime",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "See which actors, properties and RPCs use your network bandwidth, live in the game: labels above every actor and a dashboard window, no engine changes.",
+ "storeTitle": "Live Replication Debugger - Per-Actor Network Bandwidth, Property and RPC Profiler for Multiplayer",
+ "short": "See which actors, properties and RPCs use your network bandwidth while the game runs: live labels above every replicated actor and a dashboard window with graphs, warnings and a per-property breakdown. No engine changes, no content, works in PIE and in Development builds.",
+ "shortHtml": "See which actors, properties and RPCs use your network bandwidth while the game runs: live labels above every replicated actor and a dashboard window with graphs, warnings and a per-property breakdown. No engine changes, no content, works in PIE and in Development builds.",
+ "intro": [
+  "Your multiplayer game sends too much data, but which actor, and which property? Live Replication Debugger tells you while you play.",
+  "<b>Live Replication Debugger</b> measures replication traffic inside the engine (the actor channel, or Iris&#39;s replication stream on UE 5.6 and newer) and shows it in two places:"
+ ],
+ "features": [
+  {
+   "h": "In-world labels",
+   "p": "Above each replicated actor: bytes per second out or in, updates per second, how many connections it is relevant to, and its most expensive properties and RPCs. Colour-coded against a per-connection budget (green, yellow, red). Filter by class, distance, minimum rate and count. Each PIE window shows its own view."
+  },
+  {
+   "h": "Dashboard (Tools &gt; Replication Debugger)",
+   "p": "A tab you can dock anywhere in the editor (its own window in a game) with a 60-second bandwidth graph (out, in, actor traffic). Pause it and click the graph to see every number as it was at that second. A sortable and searchable actor table, per-connection rows (rate, saturation, lag, packet loss) and a details pane per actor with its own graph and budget line."
+  },
+  {
+   "h": "Property and RPC breakdown",
+   "p": "Per actor, which replicated properties and RPCs make up the traffic, in bytes per second and calls per second, on the sending and the receiving side. Arrays are grouped under their property."
+  },
+  {
+   "h": "Warnings",
+   "p": "Actors over budget, saturated connections, packet loss, and traffic that the engine cannot name (such as queued unreliable multicast RPCs on the sending side)."
+  },
+  {
+   "h": "Server and client",
+   "p": "The server sees what it sends to each connection; every client sees what it receives."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "No engine changes and no project changes: it swaps in a measuring subclass of the actor channel at runtime, and under Iris a pass-through wrapper around the replication stream. Nothing sent over the network changes.",
+    "If your project already uses its own actor channel (or its own Iris replication stream), it leaves it alone, says so on screen and still shows connection totals.",
+    "Measures its own cost and shows it in the dashboard (capture about 0.2 ms per second with the breakdown on).",
+    "Not compiled into Shipping builds."
+   ]
+  }
+ ],
+ "setup": "<b>No content, no setup:</b> enable the plugin, start PIE with clients (or a listen server and clients), and choose Tools &gt; Replication Debugger. Defaults live in Project Settings &gt; Plugins &gt; Replication Debugger.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>ReplicationDebugger</code> (Runtime; not loaded in Shipping; in the editor it also adds the Tools menu"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "3"
+  ],
+  [
+   "Network replicated",
+   "No (it measures replication; it adds nothing that replicates)"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Win64, Mac, Linux (Debug, Development and Test configurations; excluded from Shipping)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Per-actor data works with the generic replication system and with Iris on UE 5.6 and newer."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Enable it in Edit &gt; Plugins and restart. In the editor, choose Tools &gt; Replication Debugger and start PIE. In a game started with -game, or a Development build, type <code>RepDbg.Dashboard</code> in the console. Labels: tick &quot;Labels in viewport&quot; in the dashboard or type <code>RepDbg.Labels 1</code>."
+  ],
+  [
+   "The dashboard does not open.",
+   "It opens only where something renders (not on a dedicated server or in a commandlet). In a game window there is no Tools menu: use the <code>RepDbg.Dashboard</code> console command, or set a key in Project Settings &gt; Plugins &gt; Replication Debugger &gt; Dashboard Key (none by default)."
+  ],
+  [
+   "Why do I only see totals, no actors?",
+   "Your project uses its own actor channel class, or Iris on UE 5.4/5.5. The dashboard says which one. Per-actor data works with the engine&#39;s actor channel (also under Replication Graph) and with Iris on UE 5.6 and newer."
+  ],
+  [
+   "What does &quot;(headers / unnamed)&quot; mean?",
+   "Bits the engine sends that do not belong to a named property or RPC: packet and bunch headers, the header in front of each replicated subobject in every update, and on the sending side queued unreliable multicast RPCs, which the engine names only on the receiving side. Properties of replicated subobjects (inventory items and the like) are named."
+  ],
+  [
+   "What is the &quot;budget&quot;?",
+   "A bytes-per-second limit per actor per connection (default 2048). Labels and table rows turn yellow from half the budget and red above it. Set it in Project Settings or with <code>RepDbg.Budget</code>."
+  ],
+  [
+   "How much does it cost at runtime?",
+   "Capture is about 0.2 ms per second with the property breakdown on. Labels cost about 15-20 microseconds per label per frame; the dashboard about 3 ms per second while open. The dashboard shows the live numbers."
+  ],
+  [
+   "Is anything added to my packaged game?",
+   "The module is excluded from Shipping builds. In Development and Test builds it loads but does nothing visible until you open the dashboard or turn on labels."
+  ],
+  [
+   "Does it work with Replication Graph?",
+   "Yes. Replication Graph uses the engine&#39;s actor channel, so per-actor data and the breakdown work as normal."
+  ],
+  [
+   "Does it work with Iris?",
+   "Yes, on UE 5.6 and newer: per-actor data, properties and RPCs, on server and clients. On 5.4 and 5.5 Iris shows connection totals (in, out, lag, loss) and a note explaining why. Under Iris, &quot;relevant to&quot; counts the connections that received the actor in the last second."
+  ],
+  [
+   "Do I need to change my code or Blueprints?",
+   "No. There is nothing to place or call. Everything is switched on from the dashboard, Project Settings or the console."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source of the plugin."
+  ],
+  [
+   "How do I get help?",
+   "Email uedondev@gmail.com with your engine version, whether you use Iris or Replication Graph, and a screenshot of the dashboard."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "See what uses your network bandwidth",
+   "sub": "Live bytes per second, update rate and top properties above every replicated actor"
+  },
+  {
+   "file": "02_dashboard.webp",
+   "title": "Every actor, ranked by cost",
+   "sub": "Bandwidth graph, warnings, sortable actor table and connections in one window, from the Tools menu"
+  },
+  {
+   "file": "03_breakdown.webp",
+   "title": "Down to the property and RPC",
+   "sub": "MulticastKillFeed: 2.0 KB/s, received 61 times a second"
+  },
+  {
+   "file": "04_warnings.webp",
+   "title": "Problems flagged as they happen",
+   "sub": "Actors over budget, saturated connections, packet loss and unnamed RPC traffic"
+  },
+  {
+   "file": "05_server_client.webp",
+   "title": "Server and client, side by side",
+   "sub": "The server sees what it sends to each connection; every client sees what it receives"
+  },
+  {
+   "file": "06_settings.webp",
+   "title": "Set your defaults once",
+   "sub": "Project Settings > Plugins > Replication Debugger, saved in DefaultGame.ini"
+  },
+  {
+   "file": "07_iris.webp",
+   "title": "Clear about what it can measure",
+   "sub": "Under Iris or a custom actor channel it says so and still shows connection totals"
+  }
+ ],
+ "guideIntro": "<p>Live Replication Debugger shows which actors, properties and RPCs use your network bandwidth while the game runs.\nIt draws labels above every replicated actor and opens a dashboard (a tab you can dock in the editor) with a bandwidth\ngraph you can step back through, warnings, a sortable actor table, per-connection numbers and a per-property breakdown. It needs no engine changes, no content and no setup:\nit measures traffic in the engine's own actor channel.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Live Replication Debugger</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Replication Debugger</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin is one Runtime module. In the editor it adds <b>Replication Debugger</b> to the <b>Tools</b> menu, next to the\nengine's other tools. The module loads in the editor and in Debug, Development and Test builds, and is excluded\nfrom Shipping builds. The plugin adds no content to your project and needs no other plugins.</p>",
+   "headings": [],
+   "summary": "The plugin is one Runtime module. In the editor it adds Replication Debugger to the Tools menu, next to the engine's other tools. The module loads in the editor and in Debug, Development and Test builds, and is excluded from Shipping builds. The plugin adds no content to your project and needs no other plugins."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>In the editor toolbar, open the Play options: set <b>Number of Players</b> to 2 and <b>Net Mode</b> to <b>Play As Listen Server</b> (or <b>Play As Client</b>).</li>\n  <li>Press <b>Play</b>.</li>\n  <li>In the editor's main menu, choose <b>Tools &gt; Replication Debugger</b>. The dashboard opens as a floating tab: drag it by its tab into any editor panel to dock it, and the editor remembers where you put it. It lists every PIE world. If the game keeps the mouse, press <b>Shift+F1</b> to free it first.</li>\n  <li>Tick <b>Labels in viewport</b> in the dashboard to see labels above the actors.</li>\n  <li>Tick <b>Property / RPC breakdown</b> to see which properties and RPCs make up each actor's traffic.</li>\n</ol>\n<p class=\"note\"><b>Nothing shows up?</b> With Net Mode set to <b>Play Standalone</b> there is no networking, so nothing\nreplicates. The dashboard and the label header say so. Switch Net Mode to <b>Play As Listen Server</b> or\n<b>Play As Client</b>, or in a game open the map with <code>?listen</code> (Lyra: use <b>Host</b> instead of quick play).</p>\n<p class=\"note\"><b>Tip:</b> outside the editor (a <code>-game</code> run or a packaged Development build) there is no\nTools menu: open the console (<code>`</code>) and type <code>RepDbg.Dashboard</code>, or add <code>-RepDbgDashboard</code>\nto the command line to open it at start. You can also set a Dashboard Key in the settings (none by default).</p>",
+   "headings": [],
+   "summary": "Nothing shows up? With Net Mode set to Play Standalone there is no networking, so nothing replicates. The dashboard and the label header say so. Switch Net Mode to Play As Listen Server or Play As Client, or in a game open the map with ?listen (Lyra: use Host instead of quick play)."
+  },
+  {
+   "id": "in-world-labels",
+   "title": "In-world labels",
+   "html": "<p>Each label sits above a replicated actor and shows, for the last second:</p>\n<ul>\n  <li>The actor name, coloured by budget: green (under half the budget), yellow (from half the budget), red (over it).</li>\n  <li><b>Out</b> (server) or <b>In</b> (client): bytes per second and updates per second. On the server, \"to N conn\" is the number of connections the actor is relevant to.</li>\n  <li>The most expensive properties and RPCs (when the breakdown is on), two lines by default.</li>\n</ul>\n<p>Labels are drawn in every game viewport, so in PIE each window shows its own world: the server window shows what\nit sends, each client window shows what it receives. Labels that would overlap are moved up with a thin leader line\nto their actor. Actors without a location (GameState, PlayerState and similar) have no label; find them in the dashboard.</p>\n<p>Filters (Project Settings or console): minimum bytes per second, maximum distance, maximum number of labels (most\nexpensive first) and a class or name filter. A one-line summary sits at the top left while labels are on; in a\nStandalone game it says that nothing replicates.</p>",
+   "headings": [],
+   "summary": "Each label sits above a replicated actor and shows, for the last second:"
+  },
+  {
+   "id": "the-dashboard",
+   "title": "The dashboard",
+   "html": "<p>Opened from <b>Tools &gt; Replication Debugger</b> in the editor or with <code>RepDbg.Dashboard</code>. In the editor it\nis a tab: it floats the first time, and you can dock it next to the viewport, the Details panel or anywhere else like\nany editor tab. In a game (<code>-game</code> or a Development build) it is its own window. From top to bottom:</p>\n<ul>\n  <li><b>Toolbar</b>: <b>View</b> picks the net driver (server or client world; in PIE every world is listed), <b>Pause</b> freezes the dashboard, the two checkboxes turn the breakdown and the labels on and off, <b>Reset</b> clears all data.</li>\n  <li><b>Summary</b>: total out and in, number of connections and actors, and the debugger's own cost in milliseconds per second (capture and UI). With no networked game it says why: no game running, a client still connecting, or a game running <b>Standalone</b> (no networking).</li>\n  <li><b>Graph</b>: the last 60 seconds of out, in and actor traffic.</li>\n  <li><b>Going back in time</b>: tick <b>Pause</b>, then click (or drag) on the graph. A white line marks the second you picked, the legend shows its values, and the summary, warnings, actor table, connections and details all show that second. A banner above the summary shows the time of that second and how far back it is. Click <b>Resume</b> on the banner (or untick <b>Pause</b>) to go back to live data. The dashboard keeps the seconds it was open for (up to 60), so open it before the moment you want to look at. Measuring continues while paused.</li>\n  <li><b>Warnings</b>: see section 6.</li>\n  <li><b>Actor table</b>: every actor with traffic, sorted by cost. Click a column header to sort; type in the filter box to search by name or class. Columns: Out, In, updates per second, and connections (server) or role (client). Destroyed actors stay for a moment, marked \"(destroyed)\".</li>\n  <li><b>Details</b>: the selected actor's role, rates, bytes \"on the wire\" (payload plus bunch headers), largest per-connection rate, relevancy, session totals, a graph with the budget line, and its properties and RPCs. Until you click a row, it shows the most expensive actor.</li>\n  <li><b>Connections</b>: per connection, out and in, how full it is compared to its net speed, lag and packet loss.</li>\n</ul>",
+   "headings": [],
+   "summary": "Opened from Tools > Replication Debugger in the editor or with RepDbg.Dashboard. In the editor it is a tab: it floats the first time, and you can dock it next to the viewport, the Details panel or anywhere else like any editor tab. In a game (-game or a Development build) it is its own window. From top to bottom:"
+  },
+  {
+   "id": "property-and-rpc-breakdown",
+   "title": "Property and RPC breakdown",
+   "html": "<p>Tick <b>Property / RPC breakdown</b> (or <code>RepDbg.Fields 1</code>). For each actor the dashboard and the labels\nthen list each replicated property and RPC with its bytes per second and how many times a second it was sent or\nreceived. Array elements are counted under the array property.</p>\n<p><b>(headers / unnamed)</b> holds bits that do not belong to one named field: packet and bunch headers, the small\nheader in front of each replicated subobject (inventory items and the like) in every update, and on the sending side\nqueued unreliable multicast RPCs (the engine names those only on the receiving side, so look at a client to see their\nnames). The properties of replicated subobjects are named and counted under the actor that owns them.</p>\n<p>The breakdown uses the engine's network trace instrumentation, which exists in non-Shipping builds. It costs about\n0.1 ms per second.</p>",
+   "headings": [],
+   "summary": "Tick Property / RPC breakdown (or RepDbg.Fields 1). For each actor the dashboard and the labels then list each replicated property and RPC with its bytes per second and how many times a second it was sent or received. Array elements are counted under the array property."
+  },
+  {
+   "id": "warnings",
+   "title": "Warnings",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Warning</th><th>When</th></tr>\n  <tr><td>Actors over the budget</td><td>An actor sends (or receives) more than the budget per connection.</td></tr>\n  <tr><td>Connection saturated</td><td>A connection uses 90% or more of its net speed.</td></tr>\n  <tr><td>Packet loss</td><td>A connection loses 2% or more of its packets.</td></tr>\n  <tr><td>Traffic is not named</td><td>More than half of an actor's traffic (and at least 256 B/s) has no property or RPC name. Usually queued unreliable multicast RPCs; an actor with many small, often-changing subobjects can also get here through their headers.</td></tr>\n  <tr><td>Totals only</td><td>Per-actor data is not available (see section 7). The reason is shown.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "what-it-can-and-cannot-measure",
+   "title": "What it can and cannot measure",
+   "html": "<ul>\n  <li><b>Generic replication system</b> (the default) and <b>Replication Graph</b>: everything works.</li>\n  <li><b>Iris, UE 5.6 and newer</b>: everything works. Iris does not use the actor channel; the plugin reads Iris's own replication stream instead (a pass-through wrapper, nothing sent over the network changes). The network tracing stays on while an Iris connection exists. \"Relevant to\" counts the connections that received the actor in the last second.</li>\n  <li><b>Iris, UE 5.4 and 5.5</b>: no per-actor data (the engine does not allow the wrapper there). The dashboard says so and still shows connection totals, lag and loss.</li>\n  <li><b>A project with its own Iris replication stream</b>: the plugin leaves it alone and shows totals.</li>\n  <li><b>A project with its own actor channel class</b>: the plugin does not replace it. It shows totals and says why, so your channel keeps working exactly as before.</li>\n  <li><b>One process, its own connections</b>: a client sees only its connection to the server. To see what the server sends to everyone, look at the server's view (the listen server window, or the server world in PIE's View list).</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; Replication Debugger</b>. Saved in <code>Config/DefaultGame.ini</code>.\nEach setting sets one console variable at startup; the console and the command line still override them.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Patch Actor Channel</td><td>Swap in the measuring actor channel on each new game net driver.</td><td>On</td></tr>\n  <tr><td>Property Breakdown</td><td>Per-property and per-RPC data.</td><td>Off</td></tr>\n  <tr><td>Budget (bytes per second)</td><td>Per-actor, per-connection budget for colours and warnings. 0 = no budget.</td><td>2048</td></tr>\n  <tr><td>Show Labels</td><td>Labels in game viewports.</td><td>Off</td></tr>\n  <tr><td>Label Min (bytes per second)</td><td>Hide actors below this rate. 0 = also label idle actors.</td><td>1</td></tr>\n  <tr><td>Label Max Distance</td><td>Hide actors farther from the camera. 0 = no limit.</td><td>0</td></tr>\n  <tr><td>Label Max Count</td><td>At most this many labels, most expensive first.</td><td>25</td></tr>\n  <tr><td>Label Property Lines</td><td>Properties and RPCs listed per label.</td><td>2</td></tr>\n  <tr><td>Label Class Filter</td><td>Only label actors whose class or name contains this text.</td><td>(empty)</td></tr>\n  <tr><td>Label Header</td><td>One-line summary at the top left.</td><td>On</td></tr>\n  <tr><td>Dashboard Key</td><td>Optional key that opens and closes the dashboard from a game window.</td><td>None</td></tr>\n  <tr><td>Log Every Second</td><td>Write the numbers to the Output Log every second (<code>LogRepDbg</code>).</td><td>Off</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > Replication Debugger. Saved in Config/DefaultGame.ini. Each setting sets one console variable at startup; the console and the command line still override them."
+  },
+  {
+   "id": "reference",
+   "title": "Reference",
+   "html": "<h3 id=\"console-variables-and-commands\">Console variables and commands</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Name</th><th>What it does</th><th>Default</th></tr>\n  <tr><td><code>RepDbg.Dashboard</code></td><td>Command: open or close the dashboard (<code>RepDbg.Dashboard 1</code> opens it, <code>0</code> closes it).</td><td>-</td></tr>\n  <tr><td><code>RepDbg.Dashboard.Pause</code></td><td>Command: pause the open dashboard and show the second N seconds before the newest point (<code>0</code> = the newest, <code>-1</code> resumes). The same as Pause plus a click on the graph.</td><td>-</td></tr>\n  <tr><td><code>RepDbg.Reset</code></td><td>Command: clear actors, totals and history.</td><td>-</td></tr>\n  <tr><td><code>RepDbg.Dashboard.Key</code></td><td>Optional dashboard hotkey (a key name such as F9; empty = none).</td><td>(empty)</td></tr>\n  <tr><td><code>RepDbg.Dashboard.Select</code></td><td>Actor name (or part of it) the details pane shows until you click a row.</td><td>(empty)</td></tr>\n  <tr><td><code>RepDbg.Budget</code></td><td>Budget in bytes per second per connection.</td><td>2048</td></tr>\n  <tr><td><code>RepDbg.Fields</code></td><td>1 = property and RPC breakdown.</td><td>0</td></tr>\n  <tr><td><code>RepDbg.Labels</code></td><td>1 = labels in game viewports.</td><td>0</td></tr>\n  <tr><td><code>RepDbg.Labels.MinBps</code></td><td>Minimum bytes per second for a label.</td><td>1</td></tr>\n  <tr><td><code>RepDbg.Labels.MaxDistance</code></td><td>Maximum camera distance in world units (0 = no limit).</td><td>0</td></tr>\n  <tr><td><code>RepDbg.Labels.TopN</code></td><td>Maximum number of labels.</td><td>25</td></tr>\n  <tr><td><code>RepDbg.Labels.Class</code></td><td>Class or name filter.</td><td>(empty)</td></tr>\n  <tr><td><code>RepDbg.Labels.Fields</code></td><td>Properties and RPCs per label.</td><td>2</td></tr>\n  <tr><td><code>RepDbg.Labels.Header</code></td><td>1 = summary line at the top left.</td><td>1</td></tr>\n  <tr><td><code>RepDbg.Capture</code></td><td>0 = stop counting (bunches pass straight through).</td><td>1</td></tr>\n  <tr><td><code>RepDbg.PatchChannel</code></td><td>0 = do not swap the actor channel (use your own ChannelDefinitions) and do not wrap the Iris replication stream. Read at startup for Iris; for actor channels it applies to net drivers created afterwards.</td><td>1</td></tr>\n  <tr><td><code>RepDbg.Log</code></td><td>1 = numbers in the Output Log every second.</td><td>0</td></tr>\n</table></div>\n<h3 id=\"command-line-switches\">Command-line switches</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Switch</th><th>What it does</th></tr>\n  <tr><td><code>-RepDbgDashboard</code></td><td>Open the dashboard at start.</td></tr>\n  <tr><td><code>-RepDbgLabels</code></td><td>Labels on.</td></tr>\n  <tr><td><code>-RepDbgFields</code></td><td>Breakdown on.</td></tr>\n  <tr><td><code>-RepDbgLog</code></td><td>Log every second.</td></tr>\n  <tr><td><code>-RepDbgNoPatch</code></td><td>Do not swap the actor channel.</td></tr>\n  <tr><td><code>-RepDbgFieldsKeepTrace</code></td><td>Leave the engine's NetChannel trace output on while the breakdown runs.</td></tr>\n</table></div>",
+   "headings": [
+    {
+     "id": "console-variables-and-commands",
+     "text": "Console variables and commands"
+    },
+    {
+     "id": "command-line-switches",
+     "text": "Command-line switches"
+    }
+   ],
+   "summary": ""
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"where-is-the-dashboard\">Where is the dashboard?</h3>\n<p>In the editor: <b>Tools &gt; Replication Debugger</b>. In a game window: the <code>RepDbg.Dashboard</code> console\ncommand, or a Dashboard Key you set in the settings. The dashboard opens only where something renders (not on a\ndedicated server or in a commandlet).</p>\n<h3 id=\"the-dashboard-says-the-game-is-running-standalone\">The dashboard says the game is running Standalone.</h3>\n<p>Play Standalone (the default Net Mode with one player) and a game opened without <code>?listen</code> have no net\ndriver, so nothing replicates and there is nothing to measure. In the Play options set <b>Net Mode</b> to\n<b>Play As Listen Server</b> or <b>Play As Client</b>. In a game, host a session or open the map with\n<code>?listen</code>.</p>\n<h3 id=\"clicking-the-graph-does-nothing\">Clicking the graph does nothing.</h3>\n<p>Tick <b>Pause</b> first; the graph is clickable only while paused (the cursor turns into a crosshair).</p>\n<h3 id=\"the-dashboard-shows-totals-but-no-actors\">The dashboard shows totals but no actors.</h3>\n<p>Read the warning: the project uses Iris on UE 5.4 or 5.5, or its own actor channel class (or Iris replication stream), or <code>RepDbg.PatchChannel</code> is 0.\nSee section 7.</p>\n<h3 id=\"ue-5-5-the-breakdown-shows-only-headers-unnamed\">UE 5.5: the breakdown shows only \"(headers / unnamed)\".</h3>\n<p>Unreal Engine 5.5 (only that version) collects the property and RPC data only while a trace is running. Start one\nfrom Unreal Insights or with the console command <code>Trace.File</code>, and the breakdown fills in. The dashboard\nshows a warning while this applies. Bytes per actor are not affected.</p>\n<h3 id=\"the-breakdown-checkbox-is-greyed-out\">The breakdown checkbox is greyed out.</h3>\n<p>The engine's network tracing is not compiled into this build (for example a Shipping-like configuration). Hover\nthe checkbox for the reason.</p>\n<h3 id=\"a-client-shows-less-than-the-server\">A client shows less than the server.</h3>\n<p>Each process shows its own connections. A client sees only what it receives; the server sees what it sends to every client.</p>\n<h3 id=\"how-much-does-the-debugger-cost\">How much does the debugger cost?</h3>\n<p>The dashboard summary shows it live. Measured on 5.8: capture about 0.2 ms per second with the breakdown on, labels\nabout 15&#8211;20 microseconds per label per frame, the dashboard about 3 ms per second while open.</p>\n<h3 id=\"is-anything-added-to-my-packaged-game\">Is anything added to my packaged game?</h3>\n<p>Not to Shipping builds. In Development and Test builds the module loads and counts traffic, but shows nothing until\nyou open the dashboard or turn on labels.</p>",
+   "headings": [
+    {
+     "id": "where-is-the-dashboard",
+     "text": "Where is the dashboard?"
+    },
+    {
+     "id": "the-dashboard-says-the-game-is-running-standalone",
+     "text": "The dashboard says the game is running Standalone."
+    },
+    {
+     "id": "clicking-the-graph-does-nothing",
+     "text": "Clicking the graph does nothing."
+    },
+    {
+     "id": "the-dashboard-shows-totals-but-no-actors",
+     "text": "The dashboard shows totals but no actors."
+    },
+    {
+     "id": "ue-5-5-the-breakdown-shows-only-headers-unnamed",
+     "text": "UE 5.5: the breakdown shows only \"(headers / unnamed)\"."
+    },
+    {
+     "id": "the-breakdown-checkbox-is-greyed-out",
+     "text": "The breakdown checkbox is greyed out."
+    },
+    {
+     "id": "a-client-shows-less-than-the-server",
+     "text": "A client shows less than the server."
+    },
+    {
+     "id": "how-much-does-the-debugger-cost",
+     "text": "How much does the debugger cost?"
+    },
+    {
+     "id": "is-anything-added-to-my-packaged-game",
+     "text": "Is anything added to my packaged game?"
+    }
+   ],
+   "summary": "In the editor: Tools > Replication Debugger. In a game window: the RepDbg.Dashboard console command, or a Dashboard Key you set in the settings. The dashboard opens only where something renders (not on a dedicated server or in a commandlet)."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, whether you use Iris or Replication Graph, what you did, what happened, a\nscreenshot of the dashboard and any <code>LogRepDbg</code> lines from the Output Log.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-1-0\">1.1.0</h3>\n<p>New:</p>\n<ul>\n  <li><b>Dockable dashboard:</b> in the editor, Tools &gt; Replication Debugger now opens a tab you can dock anywhere,\n  next to the Details panel or the Output Log for example. It comes back where you left it with the editor layout.\n  In a packaged game it is still its own window.</li>\n  <li><b>Tools menu:</b> Replication Debugger is now listed in the Tools section with the engine's other tools, and the\n  menu entry and the tab show the plugin icon. Before, it had its own Networking section and no icon.</li>\n  <li><b>Go back in time:</b> tick <b>Pause</b>, then click or drag on the graph to pick any of the last 60 seconds.\n  The summary, warnings, actor table, connections and details all show that second. A banner shows which second\n  you are looking at, with a <b>Resume</b> button. Also available as the console command\n  <code>RepDbg.Dashboard.Pause &lt;seconds ago&gt;</code>.</li>\n  <li><b>Standalone notice:</b> when the game runs Standalone (for example PIE with Net Mode set to Play Standalone),\n  the dashboard and the viewport now say so. Before, they only said they were waiting for a net driver.</li>\n</ul>\n<h3 id=\"1-0-1\">1.0.1</h3>\n<p>Bug fixes:</p>\n<ul>\n  <li><b>Property and RPC breakdown</b> now keeps its names when you start or stop an Unreal Insights trace, or turn\n  the breakdown off and on, during a session. Before, some properties and RPCs then showed as\n  &quot;(headers / unnamed)&quot; until the game was restarted.</li>\n  <li><b>Dashboard warnings:</b> with Iris, the &quot;Unnamed traffic&quot; warning no longer lists almost every small\n  actor. Iris adds a small unnamed header to every update, which is normal.</li>\n  <li><b>Iris:</b> lower cost in large levels. Before, replicated objects that don't belong to an actor made the plugin\n  rescan the level up to 4 times a second.</li>\n</ul>\n<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: in-world labels, dashboard window, property and RPC breakdown, warnings, Project Settings page.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-1-0",
+     "text": "1.1.0"
+    },
+    {
+     "id": "1-0-1",
+     "text": "1.0.1"
+    },
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": "New:"
+  }
+ ],
+ "log": [
+  {
+   "v": "1.1.0",
+   "html": "<p>New:</p>\n<ul>\n  <li><b>Dockable dashboard:</b> in the editor, Tools &gt; Replication Debugger now opens a tab you can dock anywhere,\n  next to the Details panel or the Output Log for example. It comes back where you left it with the editor layout.\n  In a packaged game it is still its own window.</li>\n  <li><b>Tools menu:</b> Replication Debugger is now listed in the Tools section with the engine's other tools, and the\n  menu entry and the tab show the plugin icon. Before, it had its own Networking section and no icon.</li>\n  <li><b>Go back in time:</b> tick <b>Pause</b>, then click or drag on the graph to pick any of the last 60 seconds.\n  The summary, warnings, actor table, connections and details all show that second. A banner shows which second\n  you are looking at, with a <b>Resume</b> button. Also available as the console command\n  <code>RepDbg.Dashboard.Pause &lt;seconds ago&gt;</code>.</li>\n  <li><b>Standalone notice:</b> when the game runs Standalone (for example PIE with Net Mode set to Play Standalone),\n  the dashboard and the viewport now say so. Before, they only said they were waiting for a net driver.</li>\n</ul>",
+   "date": "2026-12-02"
+  },
+  {
+   "v": "1.0.1",
+   "html": "<p>Bug fixes:</p>\n<ul>\n  <li><b>Property and RPC breakdown</b> now keeps its names when you start or stop an Unreal Insights trace, or turn\n  the breakdown off and on, during a session. Before, some properties and RPCs then showed as\n  &quot;(headers / unnamed)&quot; until the game was restarted.</li>\n  <li><b>Dashboard warnings:</b> with Iris, the &quot;Unnamed traffic&quot; warning no longer lists almost every small\n  actor. Iris adds a small unnamed header to every update, which is normal.</li>\n  <li><b>Iris:</b> lower cost in large levels. Before, replicated objects that don't belong to an actor made the plugin\n  rescan the level up to 4 times a second.</li>\n</ul>",
+   "date": "2026-11-26"
+  },
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: in-world labels, dashboard window, property and RPC breakdown, warnings, Project Settings page.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "date": "2026-11-19"
+  }
+ ],
+ "source": "ReplicationDebugger"
+}

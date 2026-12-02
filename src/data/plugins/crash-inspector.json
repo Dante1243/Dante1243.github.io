@@ -1,0 +1,414 @@
+{
+ "order": 1,
+ "slug": "crash-inspector",
+ "status": "live",
+ "cats": [
+  "Debugging"
+ ],
+ "rel": [
+  "save-game-inspector",
+  "blueprint-status-scanner"
+ ],
+ "problem": "Players send crash reports I can't read",
+ "name": "Crash Inspector",
+ "version": "1.0.0",
+ "fab": "https://www.fab.com/listings/70f84d90-ddbd-42c8-93fe-4af30a5e396a",
+ "color": "#FF7A00",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64"
+ ],
+ "pitch": "Read your players' crash reports in the editor: open crash folders, zips and minidumps, get the real callstack with file and line, and see which crashes are the same bug. No crash server, nothing leaves your machine.",
+ "storeTitle": "Crash Inspector: Crash Report Viewer & Symbolicator",
+ "short": "Open your players' Unreal crash reports in the editor and get the real callstack with file and line, checked against the exact build that crashed. Hundreds of crashes are grouped into bugs you can track, and nothing ever leaves your machine.",
+ "shortHtml": "Open your players&#39; Unreal crash reports in the editor and get the real callstack with file and line, checked against the exact build that crashed. Hundreds of crashes are grouped into bugs you can track, and nothing ever leaves your machine.",
+ "intro": [
+  "A player sends you a crash folder, and all you can read is a hex address. Drop it on Crash Inspector and you get the function, the file and the line, in the editor, in seconds.",
+  "<b>Crash Inspector</b> adds a <b>Crash Inspector</b> tab (Tools &gt; Crash Reports &gt; Crash Inspector) that opens the crash reports Unreal games and the editor write: crash folders, zips, <code>.dmp</code> minidumps, or a whole folder of them. There is no crash server to set up and no account: everything is read on your PC."
+ ],
+ "features": [
+  {
+   "h": "Readable callstacks",
+   "p": "Every frame with function, source file and line. Your code is white, plugins blue, engine grey. Double-click a frame to open that line in your IDE (Visual Studio, Rider, VS Code: whatever the editor uses). Path remaps find the source when the build was made on another machine or a build server."
+  },
+  {
+   "h": "The right symbols, proven",
+   "p": "A PDB is only used when its id matches the minidump of the crash, so you never get a confident but wrong callstack from another build. Each module says whether its symbols are verified, a best guess, or from the wrong build."
+  },
+  {
+   "h": "Bare minidumps too",
+   "p": "A lone <code>.dmp</code> with no crash context still gets a callstack: Crash Inspector walks the stack from the dump itself with its own x64 unwinder, for the crashing thread and every other thread. On the test set it matched the engine&#39;s own callstack on 1424 of 1424 frames."
+  },
+  {
+   "h": "Crashes grouped into bugs",
+   "p": "Crashes with the same top frames of your code are the same bug, whatever the build, configuration or engine version (64 test crashes from 2 engine versions and 2 build configurations: exactly 10 bugs, one per real bug). See how often each bug happened, in which builds, first and last seen."
+  },
+  {
+   "h": "Track what you fixed",
+   "p": "Mark a bug New, Investigating, Fixed or Ignored, note the version the fix ships in, and add notes for the team. When a crash from that version or later comes in, the bug is flagged as <b>regressed</b>."
+  },
+  {
+   "h": "Everything around the crash",
+   "p": "The error message, the log tail with an errors-only filter, other threads, and the machine: CPU, GPU, Windows version, cores and memory, build, engine version and time since start."
+  },
+  {
+   "h": "Crashes, asserts, ensures, out of memory, GPU crashes and stalls",
+   "p": "With filters per type, a build filter and search across functions, messages and builds."
+  },
+  {
+   "h": "Never lose a build&#39;s symbols again",
+   "p": "After you package, the game&#39;s PDB and executable are copied into a local symbol store automatically (the layout Visual Studio and WinDbg also read), and each build gets a label like &quot;1.0.4 Shipping&quot;. An <b>Archive Symbols</b> button does the same for any packaged build folder."
+  },
+  {
+   "h": "Says what to do when it can&#39;t",
+   "p": "A frame without names tells you why and how to fix it: archive this build, install the engine&#39;s editor symbols, add another engine&#39;s folder, or a plugin&#39;s binaries. With buttons for each."
+  },
+  {
+   "h": "Big inboxes stay smooth",
+   "p": "Crashes are read and symbolicated on a background thread with progress and cancel. 640 crash reports load in under 10 seconds, and the editor never stops responding."
+  },
+  {
+   "h": "Share with your team",
+   "p": "Point the watched folder at a shared drive or synced folder: new crashes appear by themselves, and bug states and notes are shared with everyone who watches it."
+  },
+  {
+   "h": "Export for your bug tracker",
+   "p": "Copy a crash or a bug as Markdown, or save every crash as CSV. Logins, account and machine ids, user names in paths and the command line are left out by default."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe with files from strangers",
+   "items": [
+    "Crash files come from players&#39; PCs and can be damaged. Crash Inspector reads the XML and the minidump with its own bounds-checked code and is tested against more than 1,000 truncated and corrupted crash files and zips with harmful paths: a bad file gives a message, never an editor crash.",
+    "The player&#39;s dump never reaches Microsoft&#39;s debugging libraries; they only read your own PDBs, through a private copy so the engine&#39;s own crash handling is untouched.",
+    "100% local. The only optional network use is Microsoft&#39;s public symbol server for Windows&#39; own DLLs, off by default, and it sends only Windows module names and ids."
+   ]
+  }
+ ],
+ "setup": "<b>No setup.</b> Enable the plugin and open Tools &gt; Crash Reports &gt; Crash Inspector: this project&#39;s own crashes are already there. Drop in the folders your players send.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>CrashInspector</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "23"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64)"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A (editor-only, nothing is added to packaged games). Reads crash reports from Windows x64 games and editors."
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Symbolication needs the PDB of the exact build that crashed: keep automatic archiving on (default) or use Archive Symbols for every build you release. Crash reports from Mac, Linux and consoles open with their message, log and system info, but their callstacks are not symbolicated. Shipping builds write no log. Engine frames from launcher engines have function names but no line numbers (Epic&#39;s precompiled engine has no line info); editor crashes need &quot;Editor symbols for debugging&quot; installed for engine names. No other plugins required."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; Crash Reports &gt; Crash Inspector. Settings are in Edit &gt; Project Settings &gt; Plugins &gt; Crash Inspector."
+  ],
+  [
+   "Where are my players&#39; crash reports?",
+   "On the player&#39;s PC in <code>%LOCALAPPDATA%\\&lt;YourProject&gt;\\Saved\\Crashes</code> for Shipping builds, or <code>&lt;GameFolder&gt;\\&lt;YourProject&gt;\\Saved\\Crashes</code> for Development builds. Each crash is a folder; ask players to zip it and send it, then drop the folder or zip on the tab."
+  ],
+  [
+   "Do I need the Crash Reporter in my packaged game?",
+   "No. The game writes the crash folder itself, with or without the crash reporter. Include the crash reporter only if you want players to send reports to your own crash server."
+  ],
+  [
+   "Why do some frames show only a module and an address?",
+   "Crash Inspector needs the PDB of the exact build that crashed, and it tells you which one is missing and how to get it. Turn on automatic archiving (on by default) so every build you package keeps its symbols; for older builds, use Archive Symbols on the packaged folder if you still have it."
+  ],
+  [
+   "Will it show the wrong function if I have symbols from another build?",
+   "No. When the crash has a minidump, a PDB is only used if its id matches the crashed build. Without a minidump the newest matching PDB is used and marked &quot;best guess&quot;."
+  ],
+  [
+   "Does anything leave my PC?",
+   "No. Crash reports, symbols and notes stay on your machine. The only network option is Microsoft&#39;s public symbol server for Windows&#39; own DLLs, off by default; it sends only Windows module names and ids, nothing about your game."
+  ],
+  [
+   "Can I use it with my team?",
+   "Yes. Set a watched folder on a shared drive or a synced folder (Dropbox, OneDrive, Google Drive). New crashes appear by themselves, and bug states and notes are saved in that folder for everyone."
+  ],
+  [
+   "How many crashes can it handle?",
+   "Tested with 640 crash reports in one inbox: loaded and symbolicated in under 10 seconds on a background thread, with the editor staying responsive."
+  ],
+  [
+   "Can it read crashes from Mac, Linux or console builds?",
+   "They open with their error message, log, system info and grouping, but only Windows x64 callstacks are symbolicated in this version. Linux server support is planned."
+  ],
+  [
+   "Is anything added to my project or packaged game?",
+   "No. It&#39;s an editor-only plugin with no content. It writes only its settings (DefaultEditor.ini), the symbol store and the bug notes under Saved/CrashInspector, unless you choose other folders."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source, like every Fab code plugin."
+  ],
+  [
+   "How do I get help or report a bug?",
+   "Email uedondev@gmail.com with your engine version and, if you can, the crash folder (use Copy as Markdown with redaction on if you&#39;d rather not send the files)."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "The real callstack, with file and line",
+   "sub": "Symbols checked against the build that crashed. Double-click a frame to open it in your IDE"
+  },
+  {
+   "file": "02_bugs.webp",
+   "title": "See which bugs came back",
+   "sub": "Crashes grouped by callstack, with states, notes, fixed-in version and a regression flag"
+  },
+  {
+   "file": "03_symbols.webp",
+   "title": "From hex addresses to function names",
+   "sub": "PDBs from other builds are refused, and you're told how to get the right one"
+  },
+  {
+   "file": "04_minidump.webp",
+   "title": "Even a lone .dmp gets a callstack",
+   "sub": "Walked from the minidump itself by Crash Inspector's own x64 unwinder, every thread"
+  },
+  {
+   "file": "05_system.webp",
+   "title": "Know the player's machine",
+   "sub": "CPU, GPU, Windows, memory, build and engine for every crash"
+  },
+  {
+   "file": "06_inbox.webp",
+   "title": "640 crashes, 10 bugs",
+   "sub": "Read and symbolicated on a background thread while you keep working"
+  },
+  {
+   "file": "07_settings.webp",
+   "title": "Set it up once for the whole team",
+   "sub": "Project Settings > Plugins > Crash Inspector, shared through DefaultEditor.ini"
+  }
+ ],
+ "guideIntro": "<p>Crash Inspector reads the crash reports your Unreal game and editor write, right in the editor. Open a crash folder,\na zip, a <code>.dmp</code> minidump or a folder of many crashes, and you get the callstack with function, file and line,\nthe error message, the log, other threads and the player's hardware. Crashes with the same callstack are grouped into\nbugs that you can mark as fixed, and you are told when a fixed bug comes back. There is no crash server and no account:\neverything is read on your PC.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Crash Inspector</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Crash Inspector</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin is editor-only: it adds no content to your project and is never included in packaged games. It needs no\nother plugins. It runs on Windows (Win64) editors.</p>",
+   "headings": [],
+   "summary": "The plugin is editor-only: it adds no content to your project and is never included in packaged games. It needs no other plugins. It runs on Windows (Win64) editors."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Open <b>Tools &gt; Crash Reports &gt; Crash Inspector</b>. This project's own crashes (from <code>Saved/Crashes</code>\n      and from packaged builds of this project on this PC) are already listed.</li>\n  <li>Drag a crash folder, a <code>.zip</code> or a <code>.dmp</code> file onto the tab, or click <b>Open</b> (files) or\n      <b>Open Folder</b> (a crash folder or a folder holding many).</li>\n  <li>Click a crash in the <b>Crashes</b> list. The right side shows the summary, the callstack, the log and the system.</li>\n  <li>Double-click a frame of your code to open that line in your IDE.</li>\n  <li>Switch to <b>Bugs</b> to see the crashes grouped by callstack, how often each happened, and to add notes.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> keep <b>Archive symbols automatically after packaging</b> on (it is on by default). Each build\nyou package then keeps its symbols, so crashes from that build stay readable months later. See section 4.</p>",
+   "headings": [],
+   "summary": "Tip: keep Archive symbols automatically after packaging on (it is on by default). Each build you package then keeps its symbols, so crashes from that build stay readable months later. See section 4."
+  },
+  {
+   "id": "getting-crash-reports-from-players",
+   "title": "Getting crash reports from players",
+   "html": "<h3 id=\"where-crash-reports-are\">Where crash reports are</h3>\n<p>When an Unreal game crashes on Windows it writes a folder named after the crash\n(<code>UECC-Windows-...</code> or a GUID) holding <code>CrashContext.runtime-xml</code>, a minidump\n(<code>UEMinidump.dmp</code>) and, except in Shipping builds, the log.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Build</th><th>Crash folders are in</th></tr>\n  <tr><td>Packaged Shipping</td><td><code>%LOCALAPPDATA%\\&lt;YourProject&gt;\\Saved\\Crashes</code> on the player's PC\n      (paste that path in File Explorer's address bar)</td></tr>\n  <tr><td>Packaged Development / DebugGame</td><td><code>&lt;GameFolder&gt;\\&lt;YourProject&gt;\\Saved\\Crashes</code>, next to the game</td></tr>\n  <tr><td>Editor</td><td><code>&lt;YourProject&gt;\\Saved\\Crashes</code></td></tr>\n</table></div>\n<p>Ask players to zip the newest folder and send it to you. Crash Inspector opens the zip directly; a zip with many\ncrash folders opens all of them.</p>\n\n<h3 id=\"do-i-need-the-crash-reporter\">Do I need the Crash Reporter?</h3>\n<p>No. The game writes the crash folder itself, before it looks for the Crash Reporter. Without the Crash Reporter\n(<b>Project Settings &gt; Packaging &gt; Include Crash Reporter</b> off) the folder is still written; the player just\ndoesn't see a crash dialog. Include the Crash Reporter only if you run your own crash server and want players to send\nreports to it.</p>\n<p class=\"note\"><b>Privacy note:</b> if you ship the Crash Reporter, check where it sends reports. In launcher-engine\nbuilds started with <code>-unattended</code> (dedicated servers, automated runs), it can send reports without asking\nunless <code>bSendUnattendedBugReports</code> is turned off.</p>\n\n<h3 id=\"shipping-builds\">Shipping builds</h3>\n<p>Shipping builds write no log, so their crashes show the callstack, error message and system info but no log tail.\n<code>check()</code>, <code>ensure()</code> and array bounds checks are compiled out of Shipping builds, so some bugs\nshow up there as an access violation further on instead of an assert.</p>",
+   "headings": [
+    {
+     "id": "where-crash-reports-are",
+     "text": "Where crash reports are"
+    },
+    {
+     "id": "do-i-need-the-crash-reporter",
+     "text": "Do I need the Crash Reporter?"
+    },
+    {
+     "id": "shipping-builds",
+     "text": "Shipping builds"
+    }
+   ],
+   "summary": "When an Unreal game crashes on Windows it writes a folder named after the crash (UECC-Windows-... or a GUID) holding CrashContext.runtime-xml, a minidump (UEMinidump.dmp) and, except in Shipping builds, the log."
+  },
+  {
+   "id": "symbols-keep-every-build-readable",
+   "title": "Symbols: keep every build readable",
+   "html": "<p>A crash report only records where the game was in memory (a module and an address). To turn that into a function,\nfile and line, Crash Inspector needs the <b>PDB of the exact build that crashed</b>. A PDB from another build, even one\nmade a minute later from the same code, gives wrong names, so Crash Inspector checks each PDB's id against the crash's\nminidump and refuses PDBs that don't match.</p>\n\n<h3 id=\"automatic-archiving-recommended\">Automatic archiving (recommended)</h3>\n<p>With <b>Archive symbols automatically after packaging</b> on (default), every time you package the game, its\nexecutable and PDB are copied into the <b>symbol store</b> (default <code>Saved/CrashInspector/SymbolStore</code>). The\nstore uses the same layout as Visual Studio and WinDbg (<code>&lt;store&gt;/&lt;name&gt;.pdb/&lt;id&gt;/&lt;name&gt;.pdb</code>),\nso you can also point those tools at it. Each archived build is labelled with its project version and configuration,\nfor example <i>1.0.4 Shipping</i>, and that label is shown on its crashes.</p>\n<p>Each build takes about as much space as its PDB (100&#8211;400 MB). Put the store on a large or shared drive in the\nsettings if you release often.</p>\n\n<h3 id=\"archive-symbols-for-a-build-folder\">Archive Symbols for a build folder</h3>\n<p>For a build made elsewhere (a build server, another PC), click <b>Archive Symbols</b> and pick the packaged build's\nfolder (or its <code>Binaries</code> folder or <code>.exe</code>). Its executables and matching PDBs are copied into the\nstore. The PDBs are found by the id recorded in each executable, so it doesn't matter where in the folder they are.</p>\n\n<h3 id=\"symbol-folders\">Symbol folders</h3>\n<p>If you already keep each release's symbols somewhere, add those folders to <b>Symbol Folders</b> in the settings.\nSubfolders are searched too, and listing many builds is safe because only the matching PDB is ever used.</p>\n\n<h3 id=\"what-the-symbols-column-means\">What the Symbols column means</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Shown</th><th>Meaning</th></tr>\n  <tr><td>verified</td><td>The PDB is proven to be from the crashed build (its id matches the minidump).</td></tr>\n  <tr><td>best guess</td><td>The crash has no minidump to check against, so the newest PDB with that name was used.</td></tr>\n  <tr><td>wrong PDB</td><td>Only other builds' PDBs were found. Their names would be wrong, so frames stay as module + address.</td></tr>\n  <tr><td>none</td><td>No PDB found. The crash view says why and what to do.</td></tr>\n</table></div>\n\n<h3 id=\"when-frames-have-no-names\">When frames have no names</h3>\n<p>The crash view lists each module without symbols with a plain explanation and buttons\n(<b>Archive Symbols...</b>, <b>Symbol Settings</b>, <b>Reload</b>):</p>\n<ul>\n  <li><b>Your game</b>: archive the build that crashed (or add the folder where its PDB is), then click <b>Reload</b>.</li>\n  <li><b>Engine, same engine as this editor</b>: in the Epic Games Launcher, open your engine's <b>Options</b> and\n      install <b>Editor symbols for debugging</b>. Needed for engine names in editor crashes.</li>\n  <li><b>Engine from another engine version</b>: add that engine's <code>Engine/Binaries/Win64</code> to Symbol Folders.</li>\n  <li><b>A plugin</b>: add the plugin's <code>Binaries</code> folder.</li>\n  <li><b>Windows' own DLLs</b> (ntdll, kernel32, ...): turn on <b>Use Microsoft Symbol Server for Windows frames</b>, or\n      leave them; your own frames are what matter.</li>\n</ul>\n<p>Packaged games built with the launcher engine get engine function names but no engine line numbers: Epic's\nprecompiled engine libraries don't carry line information. Your own code always gets file and line.</p>",
+   "headings": [
+    {
+     "id": "automatic-archiving-recommended",
+     "text": "Automatic archiving (recommended)"
+    },
+    {
+     "id": "archive-symbols-for-a-build-folder",
+     "text": "Archive Symbols for a build folder"
+    },
+    {
+     "id": "symbol-folders",
+     "text": "Symbol folders"
+    },
+    {
+     "id": "what-the-symbols-column-means",
+     "text": "What the Symbols column means"
+    },
+    {
+     "id": "when-frames-have-no-names",
+     "text": "When frames have no names"
+    }
+   ],
+   "summary": "A crash report only records where the game was in memory (a module and an address). To turn that into a function, file and line, Crash Inspector needs the PDB of the exact build that crashed. A PDB from another build, even one made a minute later from the same code, gives wrong names, so Crash Inspector checks each PDB's id against the crash's minidump and refuses PDBs that don't match."
+  },
+  {
+   "id": "reading-a-crash",
+   "title": "Reading a crash",
+   "html": "<h3 id=\"summary\">Summary</h3>\n<p>The top of the crash view shows the crash type (crash, assert, ensure, out of memory, GPU crash, stall), the error\nmessage, the build, engine version, time since the game started, and how many other crashes are the same bug. Buttons:\n<b>Copy as Markdown</b>, <b>Open Folder</b> (in Explorer), <b>Open Log</b> (in your text editor).</p>\n\n<h3 id=\"callstack\">Callstack</h3>\n<ul>\n  <li>Frames of <b>your code</b> are white, <b>plugins</b> blue, <b>engine</b> grey.</li>\n  <li><b>Double-click</b> a frame to open that file and line in your IDE (the one set in Editor Preferences &gt; Source\n      Code). If the build was made on another machine, add a <b>Path Remap</b> (section 9) so the file is found here.</li>\n  <li>Right-click a frame: <b>Open Source</b>, <b>Copy Function</b>, <b>Copy File:Line</b>, <b>Copy Callstack</b>.</li>\n  <li>The engine's own crash-handling frames are hidden; tick <b>Show crash handler frames</b> to see them.</li>\n  <li>A frame marked <b>~</b> was found by scanning the stack instead of by unwind information (only for minidumps\n      without a crash context whose executable isn't available). It may be a stale return address; trust the frames\n      around it more.</li>\n</ul>\n\n<h3 id=\"minidumps-on-their-own\">Minidumps on their own</h3>\n<p>A <code>.dmp</code> file without its crash folder still gets a callstack: Crash Inspector walks the crashing thread\nand every other thread from the dump itself. For an exact walk it needs the crashed build's <code>.exe</code> (or\n<code>.dll</code>): keep <b>Archive executables</b> on, and it is found in the symbol store. Windows' own DLLs are found\nin System32 when the dump comes from the same Windows build, or from Microsoft's symbol server if you turned it on.</p>\n\n<h3 id=\"log-other-threads-system\">Log, other threads, system</h3>\n<ul>\n  <li><b>Log</b>: the last lines of the crashed session's log (300 by default), with line and error counts. Tick\n      <b>Errors only</b> to see the error and fatal lines from the whole log (the last 200), not just its end.</li>\n  <li><b>Other threads</b>: every other thread's callstack, when the engine recorded them (it doesn't for ensures).</li>\n  <li><b>System</b>: CPU, GPU, Windows version, logical cores and memory of the player's PC.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "summary",
+     "text": "Summary"
+    },
+    {
+     "id": "callstack",
+     "text": "Callstack"
+    },
+    {
+     "id": "minidumps-on-their-own",
+     "text": "Minidumps on their own"
+    },
+    {
+     "id": "log-other-threads-system",
+     "text": "Log, other threads, system"
+    }
+   ],
+   "summary": "The top of the crash view shows the crash type (crash, assert, ensure, out of memory, GPU crash, stall), the error message, the build, engine version, time since the game started, and how many other crashes are the same bug. Buttons: Copy as Markdown, Open Folder (in Explorer), Open Log (in your text editor)."
+  },
+  {
+   "id": "bugs-grouping-states-and-regressions",
+   "title": "Bugs: grouping, states and regressions",
+   "html": "<p>Two crashes are the same bug when their crash type and the top frames of your code match, whatever the build,\nconfiguration or engine version. The <b>Bugs</b> view lists each bug with how many crashes it has, the builds it\nhappened in, and when it was last seen. Select a bug to see its crashes and notes.</p>\n<ul>\n  <li><b>State</b>: New, Investigating, Fixed or Ignored.</li>\n  <li><b>Fixed in</b>: the version the fix ships in (for example <code>1.0.5</code>). A crash from that version or later\n      marks the bug as <b>regressed</b>. Without a version, any crash after you marked it fixed does.</li>\n  <li><b>Notes</b>: the cause, a ticket link, who's on it. Saved when you click outside the box.</li>\n</ul>\n<p>How many of your code's frames decide a match is set by <b>Grouping Frames</b> (default 4). Fewer frames merge more\ncrashes into one bug; more frames split them.</p>",
+   "headings": [],
+   "summary": "Two crashes are the same bug when their crash type and the top frames of your code match, whatever the build, configuration or engine version. The Bugs view lists each bug with how many crashes it has, the builds it happened in, and when it was last seen. Select a bug to see its crashes and notes."
+  },
+  {
+   "id": "team-inbox-watched-folder",
+   "title": "Team inbox (watched folder)",
+   "html": "<p>Set <b>Watched Folder</b> to a folder everyone can reach: a network share or a synced folder (Dropbox, OneDrive,\nGoogle Drive). Testers, players' support emails or your own upload script drop crash folders and zips there, and\nthey appear in everyone's inbox by themselves (the folder is checked every 30 seconds). Bug states and notes are saved\nin that folder (<code>CrashInspectorGroups.json</code>), so the whole team sees the same states. Without a watched\nfolder they are saved in <code>Saved/CrashInspector/Groups.json</code> for you alone.</p>",
+   "headings": [],
+   "summary": "Set Watched Folder to a folder everyone can reach: a network share or a synced folder (Dropbox, OneDrive, Google Drive). Testers, players' support emails or your own upload script drop crash folders and zips there, and they appear in everyone's inbox by themselves (the folder is checked every 30 seconds). Bug states and notes are saved in that folder (CrashInspectorGroups.json), so the whole team sees the same states. Without a watched folder they are saved in Saved/CrashInspector/Groups.json for you alone."
+  },
+  {
+   "id": "exporting-and-privacy",
+   "title": "Exporting and privacy",
+   "html": "<ul>\n  <li><b>Copy as Markdown</b> (crash or bug): summary, callstack and log tail, ready to paste into a bug tracker,\n      Discord or a pull request.</li>\n  <li><b>Export &gt; Save Crashes as CSV...</b>: one row per crash shown (filters apply), for a spreadsheet.</li>\n  <li><b>Redact Personal Data</b> (on by default): login, account and machine ids, user names in paths and the command\n      line are left out of every export.</li>\n</ul>\n<p>Crash Inspector never sends anything anywhere. The one network option, the Microsoft symbol server, is off by\ndefault; when on, it downloads symbols for Windows' own DLLs and sends only their names and ids\n(to <code>msdl.microsoft.com</code>), nothing about your game or the crash. The player's minidump is read by Crash\nInspector's own bounds-checked code; damaged or malicious crash files give an error message, never an editor crash.</p>",
+   "headings": [],
+   "summary": "Crash Inspector never sends anything anywhere. The one network option, the Microsoft symbol server, is off by default; when on, it downloads symbols for Windows' own DLLs and sends only their names and ids (to msdl.microsoft.com), nothing about your game or the crash. The player's minidump is read by Crash Inspector's own bounds-checked code; damaged or malicious crash files give an error message, never an editor crash."
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; Crash Inspector</b>. Saved in <code>Config/DefaultEditor.ini</code>, so a\nteam shares them through source control.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Symbol Folders</td><td>Folders (with subfolders) searched for PDBs and executables. Only files matching the crashed build are used.</td><td>empty</td></tr>\n  <tr><td>Symbol Store</td><td>Where archived builds are kept (Visual Studio / WinDbg layout).</td><td><code>Saved/CrashInspector/SymbolStore</code></td></tr>\n  <tr><td>Search Project and Engine Binaries</td><td>Also look in this project's and the engine's Binaries folders (for this project's editor crashes).</td><td>on</td></tr>\n  <tr><td>Use Microsoft Symbol Server for Windows frames</td><td>Download symbols for Windows' DLLs from Microsoft so OS frames get names.</td><td>off</td></tr>\n  <tr><td>Archive symbols automatically after packaging</td><td>Copy the game's executable and PDB to the store whenever you package.</td><td>on</td></tr>\n  <tr><td>Archive Executables</td><td>Also keep executables next to their PDBs (needed to walk bare minidumps exactly, and by Visual Studio / WinDbg).</td><td>on</td></tr>\n  <tr><td>Watched Folder</td><td>A shared folder where crash folders and zips are dropped; also holds the team's bug states and notes.</td><td>empty</td></tr>\n  <tr><td>Load Project Crashes</td><td>Open this project's own crashes with the tab.</td><td>on</td></tr>\n  <tr><td>Redact Exports</td><td>Leave personal data out of exports.</td><td>on</td></tr>\n  <tr><td>Path Remaps</td><td>A source path recorded on a build machine (<b>From</b>, e.g. <code>C:\\Jenkins\\workspace\\MyGame\\</code>) and the same folder here (<b>To</b>).</td><td>empty</td></tr>\n  <tr><td>Grouping Frames</td><td>How many top frames decide that two crashes are the same bug (1&#8211;20).</td><td>4</td></tr>\n  <tr><td>Log Tail Lines</td><td>Lines shown from the end of each crash's log (20&#8211;5000).</td><td>300</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > Crash Inspector. Saved in Config/DefaultEditor.ini, so a team shares them through source control."
+  },
+  {
+   "id": "reference",
+   "title": "Reference",
+   "html": "<h3 id=\"crash-types\">Crash types</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Type</th><th>What happened</th></tr>\n  <tr><td>Crash</td><td>An access violation or other hardware exception.</td></tr>\n  <tr><td>Assert</td><td>A failed <code>check</code>/<code>checkf</code>, an array index out of bounds, or <code>UE_LOG(..., Fatal, ...)</code>.</td></tr>\n  <tr><td>Ensure</td><td>A failed <code>ensure</code>: reported, but the game went on.</td></tr>\n  <tr><td>Out of memory</td><td>An allocation failed.</td></tr>\n  <tr><td>GPU crash</td><td>The GPU driver reported a crash or device removal.</td></tr>\n  <tr><td>Stall</td><td>A hang or stall detected by the engine.</td></tr>\n</table></div>\n<h3 id=\"console-commands\">Console commands</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Command</th><th>What it does</th></tr>\n  <tr><td><code>CrashInspector.Open [paths]</code></td><td>Open the tab, and open crash folders, zips or dumps.</td></tr>\n  <tr><td><code>CrashInspector.Search &lt;text&gt;</code></td><td>Filter the list by function, message or build.</td></tr>\n  <tr><td><code>CrashInspector.Select Crashes|Bugs &lt;n&gt;</code></td><td>Select the n-th row of the Crashes or Bugs list.</td></tr>\n</table></div>",
+   "headings": [
+    {
+     "id": "crash-types",
+     "text": "Crash types"
+    },
+    {
+     "id": "console-commands",
+     "text": "Console commands"
+    }
+   ],
+   "summary": ""
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"i-don-t-see-crash-inspector-in-the-tools-menu\">I don't see Crash Inspector in the Tools menu.</h3>\n<p>Check that it is enabled in Edit &gt; Plugins and restart the editor. It is a Windows editor plugin; it doesn't load on Mac or Linux editors.</p>\n<h3 id=\"my-game-s-frames-show-only-a-module-and-an-address\">My game's frames show only a module and an address.</h3>\n<p>The PDB of that exact build isn't available. Archive the build (section 4) or add the folder where its PDB is, then\nclick <b>Reload</b>. A PDB from a rebuild of the same version does not match; that's why archiving every build you\nrelease matters.</p>\n<h3 id=\"engine-frames-have-names-but-no-line-numbers\">Engine frames have names but no line numbers.</h3>\n<p>Expected with the launcher engine: Epic's precompiled engine has function names but no line information. Your\nown code has lines. A source-built engine has lines everywhere.</p>\n<h3 id=\"double-clicking-a-frame-doesn-t-open-anything\">Double-clicking a frame doesn't open anything.</h3>\n<p>The file recorded in the PDB isn't on this PC (the frame's tooltip says so). Add a Path Remap from the build\nmachine's folder to yours. Engine frames open only if the engine source is installed.</p>\n<h3 id=\"the-crash-came-from-a-mac-linux-or-console-build\">The crash came from a Mac, Linux or console build.</h3>\n<p>It opens with its message, log, system info and grouping, but callstacks are only symbolicated for Windows x64\nbuilds in this version. If the crashing process named its own frames (Linux and Mac crash handlers can), those names\nare shown.</p>\n<h3 id=\"a-crash-has-no-log\">A crash has no log.</h3>\n<p>Shipping builds don't write a log. Development builds do.</p>\n<h3 id=\"it-s-slow-the-first-time\">It's slow the first time.</h3>\n<p>The first crash of each build loads that build's PDB (hundreds of MB for a packaged game). Later crashes of the same\nbuild are fast. Crashes are read on a background thread with progress and <b>Cancel</b>, so you can keep working.</p>",
+   "headings": [
+    {
+     "id": "i-don-t-see-crash-inspector-in-the-tools-menu",
+     "text": "I don't see Crash Inspector in the Tools menu."
+    },
+    {
+     "id": "my-game-s-frames-show-only-a-module-and-an-address",
+     "text": "My game's frames show only a module and an address."
+    },
+    {
+     "id": "engine-frames-have-names-but-no-line-numbers",
+     "text": "Engine frames have names but no line numbers."
+    },
+    {
+     "id": "double-clicking-a-frame-doesn-t-open-anything",
+     "text": "Double-clicking a frame doesn't open anything."
+    },
+    {
+     "id": "the-crash-came-from-a-mac-linux-or-console-build",
+     "text": "The crash came from a Mac, Linux or console build."
+    },
+    {
+     "id": "a-crash-has-no-log",
+     "text": "A crash has no log."
+    },
+    {
+     "id": "it-s-slow-the-first-time",
+     "text": "It's slow the first time."
+    }
+   ],
+   "summary": "Check that it is enabled in Edit > Plugins and restart the editor. It is a Windows editor plugin; it doesn't load on Mac or Linux editors."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, what you did and what happened. A crash copied with <b>Copy as Markdown</b>\n(redaction on) helps; send the crash folder only if you're happy to share it.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: crash folders, zips and minidumps; verified symbolication; own x64 stack walker for bare\n      minidumps; grouping into bugs with states, notes and regressions; watched folder; symbol archiving; Markdown and\n      CSV export with redaction.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8 (Win64).</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: crash folders, zips and minidumps; verified symbolication; own x64 stack walker for bare\n      minidumps; grouping into bugs with states, notes and regressions; watched folder; symbol archiving; Markdown and\n      CSV export with redaction.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8 (Win64).</li>\n</ul>",
+   "date": "2026-11-26"
+  }
+ ],
+ "source": "CrashInspector"
+}

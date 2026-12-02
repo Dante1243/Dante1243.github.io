@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don Dev Site Mockup</title>
+<meta name="theme-color" content="#0e1012">
+<script>
+/* Dark for everyone unless the visitor picked light. Runs before paint, so no flash. */
+try{if(localStorage.getItem('dd-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE an indie tool maker's storefront, calm and technical
+   IDEA the Unreal editor viewport: dark panels, fine grid, blueprint-blue wires; each plugin keeps its Fab colour
+   COLOUR graphite ground, blueprint blue lead, mint for "in sync", per-plugin accent as thin bars only
+   TYPE Space Grotesk 700 + Inter (self-hosted on the real site)
+   LAYOUT one page per top bar link (hash routes mirror the real URLs); phone: everything stacks, menu button */
+:root{color-scheme:dark;--bg:#0e1012;--panel:#16191d;--panel2:#1c2025;--edge:#262b31;--ink:#e9ecef;--mute:#9aa4ae;--acc:#5b8cff;--acc-ink:#0b0d10;--sync:#6fe0a6;--warn:#ffc46b;--inst:#2c3440;--grid:#15181c;--code:#0a0c0e;--shade:rgba(0,0,0,.72)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f7f9;--panel:#ffffff;--panel2:#f0f2f5;--edge:#dde1e6;--ink:#12151a;--mute:#5a6470;--acc:#2457e6;--acc-ink:#ffffff;--sync:#11895a;--warn:#9a5b00;--inst:#c9d3e2;--grid:#e8ebef;--code:#eef1f5;--shade:rgba(18,21,26,.6)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+code{font:.9em ui-monospace,Consolas,monospace;background:var(--code);border:1px solid var(--edge);border-radius:5px;padding:0 4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--acc);color:var(--acc-ink);padding:10px 14px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band.tight{padding-top:8px}
+.ann{display:flex;align-items:center;gap:12px;background:var(--panel2);border-bottom:1px solid var(--edge);font-size:14px;padding:8px max(5vw,16px)}
+.ann .wrap{flex:1}
+.ann a{color:var(--acc);font-weight:600}
+.ann button{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;width:32px;height:32px;border-radius:6px}
+.ann button:hover{color:var(--ink);background:var(--panel)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--edge);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;white-space:nowrap}
+.logo svg{width:28px;height:28px;flex:none}
+#nav{display:flex;gap:4px;flex:1}
+#nav a{padding:8px 12px;border-radius:8px;color:var(--mute);font-weight:500;white-space:nowrap}
+#nav a:hover,#nav a:focus-visible{color:var(--ink);background:var(--panel)}
+#nav a.on{color:var(--ink);background:var(--panel);box-shadow:inset 0 -2px 0 var(--acc)}
+.tools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--edge);border-radius:8px;height:38px;padding:0 10px;color:var(--mute);background:var(--panel);font:14px Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.search:hover{color:var(--ink)}
+kbd{font:12px Inter,sans-serif;border:1px solid var(--edge);border-radius:4px;padding:0 5px;color:var(--mute)}
+.ib{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:8px;border:1px solid var(--edge);background:var(--panel);color:var(--mute);cursor:pointer}
+.ib:hover{color:var(--ink)}
+.ib svg{width:18px;height:18px}
+#menuBtn{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;border:1px solid var(--edge);background:var(--panel);white-space:nowrap;cursor:pointer;font-size:15px;color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn:hover{filter:brightness(1.08)}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,60px)}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:14px 0 0}
+.hero .btns{justify-content:flex-end}
+.stats{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:18px;color:var(--mute);font-size:14px}
+.stats b{color:var(--ink);font-weight:600}
+.fig{position:relative;height:clamp(300px,34vw,420px);margin-top:28px;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--panel)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:10px}
+.cap a b{color:var(--ink);font-weight:600}
+.cap a:hover b{color:var(--acc)}
+.ph{border-bottom:1px solid var(--edge)}
+.ph h1{font-size:clamp(34px,4.4vw,52px)}
+.phg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-bottom:16px}
+.crumbs a:hover{color:var(--acc)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:20px}
+.sec h2{font-size:clamp(24px,2.8vw,32px)}
+.sec>a{color:var(--acc);font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--edge);background:var(--panel);color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip small{margin-left:6px;opacity:.7}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.card::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--pc,var(--acc))}
+a.card:hover{border-color:var(--pc,var(--acc))}
+.thumb{aspect-ratio:16/9;width:100%;object-fit:cover;background:#26262a}
+.card .in{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-size:14px;color:var(--mute)}
+.meta .go{color:var(--acc);font-weight:600;white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:2px 8px;border-radius:6px;border:1px solid var(--edge);color:var(--mute);white-space:nowrap}
+.tag.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc,var(--acc))}
+.tag.new{color:var(--sync);border-color:color-mix(in srgb,var(--sync) 45%,transparent)}
+.tag.wait{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--edge)}
+.probs a{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--edge)}
+.probs a::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--pc)}
+.probs a span{font-weight:500}
+.probs a em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+.probs a:hover span{color:var(--acc)}
+.soon{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.soon .box{display:flex;flex-direction:column;gap:8px}
+.soon .box h3{font-size:18px;margin:0}
+.soon .box p{margin:0;font-size:14px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start}
+.posts{border-top:1px solid var(--edge)}
+.post{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:18px;padding:18px 0;border-bottom:1px solid var(--edge);align-items:start}
+.post:hover h3{color:var(--acc)}
+.post time{color:var(--mute);font-size:14px;white-space:nowrap;padding-top:3px}
+.post h3{font-size:20px;margin-bottom:6px}
+.post p{margin:0;color:var(--mute);font-size:15px}
+.post .tags{justify-content:flex-end}
+.side{display:flex;flex-direction:column;gap:20px}
+.sticky{position:sticky;top:90px}
+.box{background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:22px}
+.box h3{font-size:20px;margin-bottom:8px}
+.box p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.res{list-style:none;margin:0;padding:0}
+.res li{border-top:1px solid var(--edge)}
+.res a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:15px}
+.res a:hover{color:var(--acc)}
+.res span{color:var(--mute);white-space:nowrap}
+form.nl{display:flex;gap:8px;flex-wrap:wrap}
+input,select{min-height:44px;font:16px Inter,sans-serif;padding:0 12px;border-radius:10px;border:1px solid var(--edge);background:var(--bg);color:var(--ink)}
+form.nl input{flex:1 1 180px}
+input:focus,select:focus{outline:2px solid var(--acc);border-color:var(--acc)}
+.ok{color:var(--sync);font-size:14px;margin:10px 0 0}
+.prodtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.prodtop h1{font-size:clamp(36px,4.6vw,56px);margin:12px 0 0}
+.prodtop .lead code{font-size:.85em}
+.fine{color:var(--mute);font-size:13px;margin:12px 0 0}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#26262a;cursor:zoom-in}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.intro{max-width:72ch;margin-bottom:28px}
+.intro p{margin:0 0 12px;font-size:17px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px}
+.feat div{border-top:2px solid var(--pc,var(--acc));padding-top:14px}
+.feat h3{font-size:19px;margin-bottom:6px}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+.grp{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:32px;align-items:start}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:8px 0 8px 28px;border-top:1px solid var(--edge);color:var(--mute);font-size:15px}
+.checks li:first-child{border-top:0}
+.checks li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:7px;border-left:2px solid var(--sync);border-bottom:2px solid var(--sync);transform:rotate(-45deg)}
+.callout{border-left:3px solid var(--pc,var(--acc))}
+.callout p{margin:0;color:var(--ink)}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(440px,82%);margin:0;scroll-snap-align:start}
+.gal figcaption{font-size:14px;margin-top:8px}
+.gal figcaption b{display:block;font-weight:600}
+.gal figcaption span{color:var(--mute)}
+details{border-top:1px solid var(--edge);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details>p,details>div{color:var(--mute);margin:8px 0 0}
+.kv{width:100%;border-collapse:collapse;font-size:14px}
+.kv th,.kv td{text-align:left;padding:9px 0;border-top:1px solid var(--edge);vertical-align:top}
+.kv th{color:var(--mute);font-weight:500;width:42%;padding-right:12px}
+.log{list-style:none;margin:0;padding:0}
+.log li{border-top:1px solid var(--edge);padding:12px 0}
+.log b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.log li div{color:var(--mute);font-size:15px}
+.log li div p{margin:6px 0}
+.log li div ul{margin:6px 0;padding-left:20px}
+.fabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--edge);transform:translateY(110%);transition:transform .25s}
+.fabbar.show{transform:none}
+.fabbar img{width:36px;height:36px;border-radius:8px}
+@media(max-width:480px){.fabbar .btn:not(.pri){display:none}}
+.fabbar b{flex:1;font-family:"Space Grotesk",sans-serif;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{max-width:70ch}
+.art h1{font-size:clamp(32px,4vw,48px);margin:12px 0 10px}
+.art h2{font-size:26px;margin:34px 0 10px}
+.art p{font-size:17px}
+.art .dt{color:var(--mute);font-size:14px;margin:0 0 22px}
+.art .shot{margin:8px 0 18px}
+.ph-note{color:var(--warn);font-size:13px;margin:0 0 10px}
+pre{position:relative;overflow-x:auto;background:var(--code);border:1px solid var(--edge);border-radius:10px;padding:16px;font:14px/1.6 ui-monospace,Consolas,monospace;margin:18px 0}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.copy{position:absolute;top:8px;right:8px;font:500 12px Inter,sans-serif;padding:4px 8px;border-radius:6px;border:1px solid var(--edge);background:var(--panel);color:var(--mute);cursor:pointer}
+.copy:hover{color:var(--ink)}
+.docs{display:grid;grid-template-columns:240px minmax(0,1fr) 200px;gap:40px;align-items:start}
+.docs.notoc{grid-template-columns:240px minmax(0,1fr)}
+.dnav{font-size:15px;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}
+.dnav select{width:100%;margin-bottom:14px;font-size:15px;min-height:40px}
+.dnav summary{display:none}
+.dnav a{display:block;padding:6px 10px;border-left:2px solid var(--edge);color:var(--mute)}
+.dnav a:hover{color:var(--ink)}
+.dnav a.on{border-color:var(--pc,var(--acc));color:var(--ink);font-weight:600}
+.toc{position:sticky;top:90px;font-size:14px}
+.toc h4{margin:0 0 8px;font:600 13px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.toc a{display:block;padding:4px 0;color:var(--mute)}
+.toc a:hover{color:var(--acc)}
+.doc{max-width:76ch}
+.doc .eyebrow{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:14px;margin-bottom:10px}
+.doc h1{font-size:clamp(30px,3.6vw,42px);margin-bottom:10px}
+.doc h2{font-size:24px;margin:30px 0 10px}
+.doc h3{font-size:20px;margin:28px 0 8px;scroll-margin-top:90px}
+.doc ol,.doc ul{padding-left:22px}
+.doc li{margin-bottom:6px}
+.doc .muted{color:var(--mute)}
+.doc .note{background:color-mix(in srgb,var(--warn) 10%,var(--panel));border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:10px 14px}
+.hl{position:relative}
+.anchor{margin-left:8px;opacity:0;color:var(--mute);font:500 .8em Inter,sans-serif;background:none;border:0;cursor:pointer;padding:0 4px}
+.hl:hover .anchor,.anchor:focus-visible{opacity:1}
+.anchor:hover{color:var(--acc)}
+.dmeta{color:var(--mute);font-size:14px;margin:0 0 20px;display:flex;gap:6px 14px;flex-wrap:wrap}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;border-top:1px solid var(--edge);padding-top:16px}
+.pn a{color:var(--acc);font-weight:600}
+.scroll{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.doc table th,.doc table td,.ctab th,.ctab td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--edge);vertical-align:top}
+.doc table th,.ctab th{color:var(--mute);font-weight:600}
+.ctab td.y{color:var(--sync);font-weight:600}
+.ctab td.n{color:var(--mute)}
+.ctab td:first-child{font-weight:600;white-space:nowrap}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dl .box{position:relative;overflow:hidden}
+.dl .box::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--pc)}
+.dl .hd{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.dl .hd img{width:44px;height:44px;border-radius:10px}
+.dl .hd h3{margin:0;font-size:19px}
+.dl .hd h3 a:hover{color:var(--acc)}
+.dl .hd p{margin:2px 0 0;font-size:13px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rgrid .box{display:flex;flex-direction:column;gap:10px}
+.rgrid .box p{margin:0}
+.wn{display:grid;gap:16px}
+.wn .box{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}
+.wn .box img{width:56px;height:56px;border-radius:12px}
+.wn .box h3{font-size:20px;margin:0 0 4px}
+.wn .box h3 a:hover{color:var(--acc)}
+.wn .box .body{color:var(--mute);font-size:15px}
+.wn .box .body ul{padding-left:20px;margin:6px 0}
+.wn .box .body p{margin:6px 0}
+footer{border-top:1px solid var(--edge);color:var(--mute);font-size:14px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:24px}
+.foot h4{color:var(--ink);margin:0 0 8px;font:600 15px Inter,sans-serif}
+.foot a{display:block;padding:3px 0}
+.foot a:hover{color:var(--ink)}
+.foot .mail{color:var(--acc)}
+.fnote{margin-top:28px;padding-top:16px;border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ann[hidden]{display:none}
+.totop{position:fixed;right:max(16px,3vw);bottom:24px;z-index:16;opacity:0;pointer-events:none;transition:opacity .2s,bottom .25s}
+.totop.show{opacity:1;pointer-events:auto}
+body.hasbar .totop{bottom:84px}
+.sx{position:fixed;inset:0;z-index:40;background:var(--shade);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px}
+.sx[hidden],.lb[hidden]{display:none}
+.sxbox{width:min(680px,100%);max-height:76vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--edge);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.sxin{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--edge)}
+.sxin input{flex:1;border:0;background:none;min-height:40px;padding:0;outline:none}
+.sxin input:focus{outline:none}
+.sxr{overflow:auto;padding:8px}
+.sxr h5{margin:10px 8px 4px;font:600 12px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.sxr a{display:block;padding:10px;border-radius:8px}
+.sxr a:hover,.sxr a:focus{background:var(--panel2);outline:none}
+.sxr a b{display:block;font-weight:600}
+.sxr a small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.sxr mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;border-radius:3px}
+.sxr .empty{padding:14px 10px;color:var(--mute);font-size:14px}
+.lb{position:fixed;inset:0;z-index:45;background:rgba(5,6,8,.92);display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px;padding:16px}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lb img{max-height:80vh;width:auto;border-radius:10px}
+.lb figcaption{color:#e9ecef;text-align:center;font-size:15px;max-width:80ch}
+.lb figcaption span{color:#9aa4ae;display:block;font-size:14px}
+.lb button{width:48px;height:48px;border-radius:50%;border:1px solid #333a42;background:#16191d;color:#e9ecef;font-size:26px;cursor:pointer}
+.lb .lbx{position:absolute;top:16px;right:16px;font-size:22px}
+.nf{text-align:center;padding-block:80px}
+.nf h1{font-size:clamp(40px,6vw,72px)}
+.nf .btns{justify-content:center;margin-top:24px}
+@media(max-width:1200px){.docs{grid-template-columns:240px minmax(0,1fr)}.toc{display:none}}
+@media(max-width:960px){.prods,.rgrid,.dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two,.prodtop,.grp{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sticky{position:static}.probs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){#menuBtn{display:inline-grid}#nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--edge);padding:8px max(5vw,16px) 14px}#nav.open{display:flex}#nav a{padding:12px}.search span,.search kbd{display:none}.search{width:38px;justify-content:center;padding:0}}
+@media(max-width:760px){.hero,.phg,.docs,.docs.notoc{grid-template-columns:minmax(0,1fr)}.hero .btns{justify-content:flex-start}.dnav{position:static;max-height:none;border:1px solid var(--edge);border-radius:12px;padding:12px;background:var(--panel)}.dnav summary{display:block}.dnav .links{margin-top:10px}.dnav details{border:0;padding:0}}
+@media(max-width:600px){.prods,.rgrid,.dl,.feat{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:minmax(0,1fr);gap:6px}.post .tags{justify-content:flex-start}.fig{height:440px}.lb{grid-template-columns:minmax(0,1fr);}.lb .lbp,.lb .lbn{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0!important;padding:3px 0!important;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.probs a em{display:none}.wn .box{grid-template-columns:minmax(0,1fr)}.wn .box img{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.pk,.fabbar,.totop{transition:none!important}}
+@media print{header,footer,.ann,.dnav,.toc,.fabbar,.totop,.pn,.copy,.anchor{display:none!important}.docs{display:block}body{background:#fff;color:#000}a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ann" id="ann" hidden><div class="wrap"><b>Coming soon:</b> Streaming Preloader is waiting for Fab approval. <a href="#/products/">See what's next →</a></div><button type="button" id="annX" aria-label="Dismiss announcement">×</button></div>
+<header>
+  <div class="bar">
+    <a class="logo" href="#/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="var(--acc)"/><path d="M8 8h5.5a6 6 0 0 1 0 12H8z" fill="none" stroke="var(--acc-ink)" stroke-width="2.6"/><circle cx="20.5" cy="8" r="2" fill="var(--acc-ink)"/></svg>Don Dev</a>
+    <nav id="nav" aria-label="Main"><a href="#/products/" data-r="products">Products</a><a href="#/docs/" data-r="docs">Docs</a><a href="#/blog/" data-r="blog">Blog</a><a href="#/resources/" data-r="resources">Resources</a><a href="#/about/" data-r="about">About</a></nav>
+    <div class="tools">
+      <button class="search" type="button" id="sxBtn" aria-label="Search"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+      <button class="ib" type="button" id="themeBtn"></button>
+      <button class="ib" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#/">Don Dev</a><p style="margin:8px 0 0;max-width:36ch">Plugins and tutorials for Unreal Engine.</p><p style="margin:8px 0 0">Support: <a class="mail" id="footMail" style="display:inline" href="#"></a></p></div>
+      <div><h4>Products</h4><a href="#/products/">All plugins</a><a href="#/compatibility/">Compatibility</a><a href="#/changelog/">What's new</a><a id="footSeller" href="#" target="_blank" rel="noopener">Fab seller page ↗</a></div>
+      <div><h4>Learn</h4><a href="#/docs/">Docs</a><a href="#/blog/">Blog</a><a href="#/resources/">Resources</a><a href="#/blog/">RSS feed</a></div>
+      <div><h4>Help</h4><a href="#/support/">Support</a><a href="#/support/">Report a bug</a><a href="#/about/">About</a><a href="#/privacy/">Privacy</a></div>
+    </div>
+    <div class="fnote"><span>© 2026 Don Dev. Unreal Engine is a trademark of Epic Games. Don Dev is not affiliated with Epic Games.</span><span id="mockNote"></span></div>
+  </div>
+</footer>
+
+<button class="ib totop" type="button" id="toTop" aria-label="Back to top"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 11l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<div class="fabbar" id="fabbar" aria-hidden="true"></div>
+
+<div class="sx" id="sx" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="sxbox">
+    <div class="sxin"><svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5L13 13" stroke="currentColor" stroke-width="1.6"/></svg><input id="sxq" type="search" placeholder="Search plugins, docs and posts" autocomplete="off" aria-label="Search plugins, docs and posts" aria-controls="sxr"><kbd>Esc</kbd></div>
+    <div class="sxr" id="sxr" role="listbox"></div>
+  </div>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lbp" type="button" aria-label="Previous screenshot">‹</button>
+  <figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure>
+  <button class="lbn" type="button" aria-label="Next screenshot">›</button>
+  <button class="lbx" type="button" aria-label="Close">×</button>
+</div>
+
+<script src="data.js"></script>
+<script>
+{
+const D=window.DD,P=D.plugins,LIVE=P.filter(p=>p.status==='live');
+const byS=s=>LIVE.find(p=>p.s===s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const KIND={editor:'Editor',runtime:'Runtime',both:'Editor + Runtime'};
+const range=p=>p.engines.length?`UE ${p.engines[0]} to ${p.engines[p.engines.length-1]}`:'';
+const im=(p,f)=>`img/${p.s}/${f}`;
+const CATS=['Multiplayer','Debugging','Editor','Performance'];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const ext='target="_blank" rel="noopener"';
+const mailto=(p,kind)=>{const subj=p?`[${p.n} ${p.v}] ${kind||'Bug'}: `:'Support: ';
+ const body=p?`Plugin: ${p.n} ${p.v}\nEngine version: \nPlatform: \n\nWhat I did:\n\nWhat I expected:\n\nWhat happened:\n\nOutput Log (attach or paste):\n`:'';
+ return `mailto:${D.support}?subject=${encodeURIComponent(subj)}${body?'&body='+encodeURIComponent(body):''}`};
+
+/* Placeholder content: posts and resources are not written yet. */
+const PROBS=[
+ ['My multiplayer game uses too much bandwidth','replication-debugger'],['Instanced meshes I add on the server never reach clients','replicated-ism'],
+ ['Clients and server disagree on the time','precise-net-clock'],['My Steam or EOS sessions don\'t show up','online-session-doctor'],
+ ['Players send crash reports I can\'t read','crash-inspector'],['A player\'s save file won\'t load','save-game-inspector'],
+ ['Some Blueprints are broken and I don\'t know which','blueprint-status-scanner'],['My level is slow to render','level-heatmap'],
+ ['Git keeps fighting our binary assets','team-git'],['I need to change a setting on hundreds of assets','bulk-asset-actions']];
+const B=[
+ {s:'replicated-ism-ue5',d:'28 Nov 2026',m:7,n:'Replicated instanced static meshes in UE5',sum:"Why ISM instances don't replicate, what the DIY approach costs you, and a cleaner way.",t:['C++','Multiplayer'],pr:'replicated-ism',body:[
+  ['p','Instanced static meshes are how you draw thousands of rocks, trees or crates cheaply. In a multiplayer game they hit a wall: the instances you add on the server never show up on clients.'],
+  ['h','Why instances don\'t replicate'],['p','An Instanced Static Mesh component keeps its instances in its own local list. The component can replicate, but that list is not a replicated property, so adding, removing or moving an instance is invisible to the network.'],
+  ['h','The DIY approaches and their costs'],['p','One replicated actor per mesh works, but it throws away the reason you used instancing. A multicast RPC per change works until a player joins late and misses everything sent before they arrived.'],
+  ['h','How Replicated ISMs does it'],['p','The plugin sends only what changed, applies the change on each client, and gives late joiners the current set. From your side it is one component and a few calls on the server.'],
+  ['c','// Server only\nif (HasAuthority())\n{\n    Instances->AddInstanceReplicated(FTransform(SpawnLocation));\n}']]},
+ {s:'server-time-off-by-half-your-ping',d:'21 Nov 2026',m:8,n:'Why server time in Unreal is off by half your ping',sum:'What Get Server World Time Seconds really returns on a client, and how to measure the error yourself.',t:['Multiplayer','C++'],pr:'precise-net-clock',body:[
+  ['p','The engine copies the server\'s time to clients without correcting for the time the copy takes to arrive, so a client reads behind by about half its ping.'],['h','Measuring it'],['p','Placeholder: method, test setup and measured numbers go here.']]},
+ {s:'steam-sessions-not-showing-up',d:'14 Nov 2026',m:9,n:'Why your Steam sessions don\'t show up in Unreal',sum:'The silent config mistakes behind "no sessions found", and how to find which one you hit.',t:['Multiplayer'],pr:'online-session-doctor',body:[
+  ['p','"My sessions don\'t show up" almost never comes with an error. The engine falls back to the Null subsystem or drops lobbies from another build id, and says so only in a Verbose log line.'],['h','The usual causes'],['p','Placeholder: the checklist goes here.']]},
+ {s:'read-unreal-crash-reports',d:'6 Nov 2026',m:6,n:'Reading Unreal crash reports without a crash server',sum:'Where crash reports live, why the callstack is hex, and how to get file and line back.',t:['Debugging','C++'],pr:'crash-inspector',body:[
+  ['p','A player sends you a crash folder, and all you can read is a hex address. The fix is the PDB from the exact build that crashed.'],['h','Keep your symbols'],['p','Placeholder: symbol archiving walkthrough goes here.']]},
+ {s:'replicated-ism-blueprints',d:'2 Nov 2026',m:5,n:'Getting started with Replicated ISMs in Blueprints',sum:'Add, remove and move instances from Blueprint, with a click-to-place example.',t:['Blueprint','Multiplayer'],pr:'replicated-ism',body:[
+  ['p','This walk-through builds a small placement system in Blueprint: click to place a crate, right-click to remove it, and every player sees the change.'],['h','Run it on the server'],['p','Input happens on the client, so send a Server RPC from your player controller, then call the replicated add node there.']]}];
+const TAGS=['C++','Blueprint','Multiplayer','Debugging','Editor'];
+const R=[
+ ['Example projects','Replicated ISMs example map','A small listen-server map that adds, removes and moves instances.','GitHub'],
+ ['Cheat sheets','Instancing in multiplayer','One page: ISM vs HISM vs actors, what replicates, and the usual pitfalls.','PDF'],
+ ['Cheat sheets','Steam and EOS session checklist','The config settings behind sessions that don\'t show up.','PDF'],
+ ['Benchmarks','Server clock accuracy data','The raw numbers behind the Precise Net Clock benchmark.','CSV'],
+ ['Free tools','Symbol archive script','Copy a packaged build\'s PDBs into a symbol store from the command line.','GitHub']];
+const RCATS=['Example projects','Cheat sheets','Free tools','Benchmarks'];
+const st={pf:'All',rf:'All'};
+const main=document.getElementById('main');
+
+/* ---------- pieces ---------- */
+const crumbs=a=>`<nav class="crumbs" aria-label="Breadcrumb">${a.map(([t,h])=>h?`<a href="${h}">${esc(t)}</a>`:`<span aria-current="page">${esc(t)}</span>`).join('<span aria-hidden="true">/</span>')}</nav>`;
+const head=(cr,t,lead,extra='')=>`<section class="band ph"><div class="wrap">${crumbs(cr)}<div class="phg"><div><h1>${t}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>${extra}</div></div></section>`;
+const card=p=>`<a class="card" href="#/products/${p.s}/" style="--pc:${p.color}"><img class="thumb" src="${im(p,'thumb.jpg')}" alt="" loading="lazy" width="960" height="540"><div class="in"><h3>${esc(p.n)}</h3><p>${esc(p.pitch)}</p><div class="meta"><span>${range(p)} · ${KIND[p.kind]}</span><span class="go">View →</span></div></div></a>`;
+const row=b=>`<a class="post" href="#/blog/${b.s}/"><time>${b.d}</time><div><h3>${esc(b.n)}</h3><p>${esc(b.sum)}</p></div><div class="tags">${b.t.map(x=>`<span class="tag">${x}</span>`).join('')}</div></a>`;
+const nl=(id,h='Get new plugins and updates',p='One email when a plugin ships or gets a big update. No spam, unsubscribe any time.')=>`<div class="box"><h3>${h}</h3><p>${p}</p><form class="nl"><input id="${id}" type="email" placeholder="you@studio.com" aria-label="Email address" required><button class="btn pri" type="submit">Subscribe</button></form><p class="ok" hidden>Mockup only: nothing was sent. On the real site this goes to Buttondown.</p></div>`;
+const fabBtn=(p,label='Get it on Fab')=>`<a class="btn pri" href="${p.fab}" ${ext}>${label} ↗</a>`;
+const chips=(list,cur,key,counts)=>`<div class="chips" role="group" aria-label="Filter">${list.map(x=>`<button type="button" class="chip${x===cur?' on':''}" data-k="${key}" data-v="${x}" aria-pressed="${x===cur}">${x}${counts?`<small>${counts(x)}</small>`:''}</button>`).join('')}</div>`;
+const shot=(p,i,cls='shot')=>{const g=p.gal[i];return g?`<button type="button" class="${cls}" data-lb="${p.s}" data-i="${i}" aria-label="Open screenshot: ${esc(g[1]||p.n)}"><img src="${im(p,g[0])}" alt="${esc(g[1]?g[1]+'. '+g[2]:p.n+' screenshot')}" loading="lazy" width="1280" height="720"></button>`:''};
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>`<section class="band"><div class="wrap"><div class="hero"><div><h1>Unreal Engine plugins that solve one hard problem well</h1><p class="lead">C++ plugins for multiplayer, debugging and editor workflows. Every plugin has full docs here and is sold on Fab.</p><div class="stats"><span><b>${LIVE.length}</b> plugins on Fab</span><span><b>UE 5.4 to 5.8</b></span><span><b>Blueprint and C++</b></span></div></div><div class="btns"><a class="btn pri" href="#/products/">Browse plugins</a><a class="btn" href="#/docs/">Read the docs</a></div></div>
+ <div class="fig" id="demo" role="img" aria-label="Animation: an instance removed on the server is removed on the client a moment later"></div>
+ <div class="cap"><a href="#/products/replicated-ism/"><b>Replicated ISMs</b>: instance changes on the server reach every client, late joiners included</a><span>Drawn animation, no video needed</span></div></div></section>
+ <section class="band tight"><div class="wrap"><div class="sec"><h2>What are you stuck on?</h2><a href="#/products/">All plugins →</a></div><div class="probs">${PROBS.map(([t,s])=>{const p=byS(s);return p?`<a href="#/products/${s}/" style="--pc:${p.color}"><span>${esc(t)}</span><em>${esc(p.n)} →</em></a>`:''}).join('')}</div></div></section>
+ <section class="band tight"><div class="wrap"><div class="sec"><h2>Plugins on Fab</h2><a href="#/products/">All ${LIVE.length} plugins →</a></div><div class="prods">${LIVE.slice(0,6).map(card).join('')}</div></div></section>
+ <section class="band tight"><div class="wrap two"><div><div class="sec"><h2>Recent posts</h2><a href="#/blog/">All posts →</a></div><div class="posts">${B.slice(0,4).map(row).join('')}</div></div>
+ <aside class="side"><div class="box"><h3>Free resources</h3><p>Extras that aren't on Fab: example projects, cheat sheets and small utilities.</p><ul class="res">${R.slice(0,3).map(r=>`<li><a href="#/resources/">${esc(r[1])}<span>${r[3]}</span></a></li>`).join('')}</ul></div>${nl('nl-home')}</aside></div></section>`;
+
+V.products=()=>{const l=LIVE.filter(p=>st.pf==='All'||p.cats.includes(st.pf));const soon=P.filter(p=>p.status!=='live');
+ return head([['Home','#/'],['Products']],'Plugins','Every plugin is sold on Fab, with full docs, a changelog and support here.',`<a class="btn" href="${D.seller}" ${ext}>Fab seller page ↗</a>`)+
+ `<section class="band"><div class="wrap">${chips(['All',...CATS],st.pf,'pf',x=>x==='All'?LIVE.length:LIVE.filter(p=>p.cats.includes(x)).length)}<div class="prods">${l.map(card).join('')}</div></div></section>
+ <section class="band tight"><div class="wrap"><div class="sec"><h2>Coming soon</h2></div><div class="soon">${soon.map(p=>`<div class="box" style="--pc:${p.color}"><span class="tag wait" style="align-self:flex-start">Waiting for Fab approval</span><h3>${esc(p.n)}</h3><p>${esc(p.pitch)}</p></div>`).join('')}${D.soon.map(s=>`<div class="box"><span class="tag" style="align-self:flex-start">In development</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p></div>`).join('')}</div>
+ <div style="margin-top:20px;max-width:560px">${nl('nl-soon','Hear when they launch','One email when each of these is on Fab.')}</div></div></section>`};
+
+V.product=p=>{const posts=B.filter(b=>b.pr===p.s);const rel=p.rel.map(byS).filter(Boolean);
+ const req=[['Version',p.v],['Engine versions',p.engines.join(', ')],['Platforms',p.plats.join(', ').replace('Win64','Windows')],['Type',KIND[p.kind]],...p.tech.filter(t=>!/^Supported (engine versions|development platforms)/.test(t[0]))];
+ return `<div style="--pc:${p.color}"><section class="band ph"><div class="wrap">${crumbs([['Home','#/'],['Products','#/products/'],[p.n]])}<div class="prodtop"><div><div class="tags">${p.cats.map(c=>`<span class="tag dot">${c}</span>`).join('')}<span class="tag">${KIND[p.kind]}</span><span class="tag">${range(p)}</span><span class="tag">v${esc(p.v)}</span></div><h1>${esc(p.n)}</h1><p class="lead">${md(p.short)}</p><div class="btns" id="heroBtns" style="margin-top:22px">${fabBtn(p)}<a class="btn" href="#/docs/${p.s}/">Read the docs</a></div><p class="fine">Sold on Fab with Personal and Professional licences. Buying, licences and refunds are handled by Fab.</p></div>${shot(p,0)}</div></div></section>
+ <section class="band"><div class="wrap"><div class="sec"><h2>What it does</h2></div><div class="intro">${p.intro.map(x=>`<p>${x}</p>`).join('')}</div><div class="feat">${p.features.map(f=>`<div>${f.h?`<h3>${f.h}</h3>`:''}<p>${f.p}</p></div>`).join('')}</div>
+ ${p.groups.length||p.setup?`<div class="grp">${p.groups.map(g=>`<div class="box"><h3>${g.h}</h3><ul class="checks">${g.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}${p.setup?`<div class="box callout"><h3>Getting started</h3><p>${p.setup}</p><p style="margin-top:12px"><a href="#/docs/${p.s}/${(p.docs.find(d=>d.id==='quick-start')||p.docs[1]||p.docs[0]).id}/" style="color:var(--acc);font-weight:600">Quick start →</a></p></div>`:''}</div>`:''}</div></section>
+ <section class="band tight"><div class="wrap"><div class="sec"><h2>Screenshots</h2><span style="color:var(--mute);font-size:14px">${p.gal.length} images · click to enlarge</span></div><div class="gal">${p.gal.map((g,i)=>`<figure>${shot(p,i)}<figcaption>${g[1]?`<b>${esc(g[1])}</b><span>${esc(g[2])}</span>`:''}</figcaption></figure>`).join('')}</div></div></section>
+ <section class="band tight"><div class="wrap two"><div><div class="sec"><h2>FAQ</h2><a href="#/docs/${p.s}/troubleshooting-and-faq/">Troubleshooting →</a></div>${p.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>
+ <aside class="side"><div class="box"><h3>Requirements</h3><table class="kv">${req.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>
+ <div class="box"><h3>Changelog</h3><ul class="log">${p.log.slice(0,3).map(l=>`<li><b>${esc(l[0])}</b><div>${l[1]}</div></li>`).join('')}</ul>${p.log.length>3?`<p style="margin:10px 0 0"><a href="#/docs/${p.s}/changelog/" style="color:var(--acc);font-weight:600">Full changelog →</a></p>`:''}</div>
+ <div class="box"><h3>Need help?</h3><p>Check the troubleshooting page first. Still stuck? Email with your plugin and engine version.</p><a class="btn" href="${mailto(p)}">Email support</a></div></aside></div></section>
+ ${posts.length?`<section class="band tight"><div class="wrap"><div class="sec"><h2>Posts about ${esc(p.n)}</h2><a href="#/blog/">All posts →</a></div><div class="posts">${posts.map(row).join('')}</div></div></section>`:''}
+ ${rel.length?`<section class="band tight"><div class="wrap"><div class="sec"><h2>Works well with</h2></div><div class="prods">${rel.map(card).join('')}</div></div></section>`:''}</div>`};
+
+V.docs=()=>head([['Home','#/'],['Docs']],'Documentation','Install steps, a quick start, the full reference and fixes for common problems, for every plugin. The Fab listings link here.')+
+ `<section class="band"><div class="wrap dl">${LIVE.map(p=>`<div class="box" style="--pc:${p.color}"><div class="hd"><img src="${im(p,'icon.png')}" alt="" width="44" height="44" loading="lazy"><div><h3><a href="#/docs/${p.s}/">${esc(p.n)}</a></h3><p>v${esc(p.v)} · ${range(p)}</p></div></div><ul class="res">${p.docs.filter(d=>/^(installation|quick-start|troubleshooting)/.test(d.id)).map(d=>`<li><a href="#/docs/${p.s}/${d.id}/">${d.t}<span>→</span></a></li>`).join('')}<li><a href="#/docs/${p.s}/">All ${p.docs.length} sections<span>→</span></a></li></ul></div>`).join('')}</div></section>`;
+
+const docNav=(p,cur)=>`<nav class="dnav" aria-label="${esc(p.n)} docs"><select aria-label="Choose a plugin" data-switch>${LIVE.map(q=>`<option value="${q.s}"${q===p?' selected':''}>${esc(q.n)}</option>`).join('')}</select><details${matchMedia('(min-width:761px)').matches?' open':''}><summary class="btn" style="width:100%;justify-content:space-between">Sections <span aria-hidden="true">▾</span></summary><div class="links"><a href="#/docs/${p.s}/" class="${cur?'':'on'}">Overview</a>${p.docs.map(d=>`<a href="#/docs/${p.s}/${d.id}/" class="${cur===d.id?'on':''}">${d.t}</a>`).join('')}</div></details></nav>`;
+V.docHome=p=>`<section class="band" style="--pc:${p.color}"><div class="wrap">${crumbs([['Home','#/'],['Docs','#/docs/'],[p.n]])}<div class="docs notoc">${docNav(p,'')}
+ <article class="doc"><div class="eyebrow"><img src="${im(p,'icon.png')}" alt="" width="24" height="24" style="border-radius:6px">${esc(p.n)} docs</div><h1>${esc(p.n)}</h1><p class="dmeta"><span>Version ${esc(p.v)}</span><span>${range(p)}</span><span>${p.plats.join(', ').replace('Win64','Windows')}</span><span>${KIND[p.kind]}</span></p>${p.guideIntro}
+ <h2>Sections</h2><ul class="res">${p.docs.map((d,i)=>`<li><a href="#/docs/${p.s}/${d.id}/">${i+1}. ${d.t}<span>→</span></a></li>`).join('')}</ul>
+ <div class="btns" style="margin-top:24px">${fabBtn(p)}<a class="btn" href="#/products/${p.s}/">Product page</a></div></article></div></div></section>`;
+V.doc=(p,d)=>{const i=p.docs.indexOf(d),prev=p.docs[i-1],next=p.docs[i+1];
+ return `<section class="band" style="--pc:${p.color}"><div class="wrap">${crumbs([['Home','#/'],['Docs','#/docs/'],[p.n,`#/docs/${p.s}/`],[d.t.replace(/&amp;/g,'&')]])}<div class="docs" id="docGrid">${docNav(p,d.id)}
+ <article class="doc" id="docArt"><div class="eyebrow"><img src="${im(p,'icon.png')}" alt="" width="24" height="24" style="border-radius:6px">${esc(p.n)}</div><h1>${d.t}</h1><p class="dmeta"><span>Applies to version ${esc(p.v)}</span><span>${range(p)}</span></p>${d.html}
+ <p class="fine" style="margin-top:28px">Something wrong or unclear on this page? <a href="${mailto(p,'Docs')}" style="color:var(--acc)">Tell me</a>.</p>
+ <div class="pn">${prev?`<a href="#/docs/${p.s}/${prev.id}/">← ${prev.t}</a>`:`<a href="#/docs/${p.s}/">← Overview</a>`}${next?`<a href="#/docs/${p.s}/${next.id}/">${next.t} →</a>`:`<a href="#/products/${p.s}/">${esc(p.n)} product page →</a>`}</div></article>
+ <aside class="toc" id="toc"></aside></div></div></section>`};
+
+V.blog=tag=>{const l=B.filter(b=>!tag||b.t.includes(tag));
+ return head([['Home','#/'],['Blog',tag?'#/blog/':''],...(tag?[[tag]]:[])],tag?`Posts tagged ${esc(tag)}`:'Blog','How-tos and deep dives on multiplayer, debugging and editor tools in Unreal Engine.',`<a class="btn" href="#/blog/">RSS feed</a>`)+
+ `<section class="band"><div class="wrap two"><div><div class="chips">${['All',...TAGS].map(x=>`<a class="chip${(x==='All'&&!tag)||x===tag?' on':''}" href="#/blog/${x==='All'?'':'tags/'+encodeURIComponent(x)+'/'}">${x}</a>`).join('')}</div><div class="posts">${l.map(row).join('')||'<p style="color:var(--mute)">No posts with this tag yet.</p>'}</div></div>
+ <aside class="side sticky"><div class="box"><h3>Posts by plugin</h3><ul class="res">${LIVE.filter(p=>B.some(b=>b.pr===p.s)).map(p=>`<li><a href="#/products/${p.s}/">${esc(p.n)}<span>${B.filter(b=>b.pr===p.s).length}</span></a></li>`).join('')}</ul></div>${nl('nl-blog')}</aside></div></section>`};
+
+V.post=b=>{const p=byS(b.pr);
+ return `<section class="band"><div class="wrap two"><article class="art doc" id="docArt">${crumbs([['Home','#/'],['Blog','#/blog/'],[b.n]])}<p class="ph-note">Placeholder post: not written yet.</p><div class="tags">${b.t.map(x=>`<a class="tag" href="#/blog/tags/${encodeURIComponent(x)}/">${x}</a>`).join('')}</div><h1>${esc(b.n)}</h1><p class="dt">${b.d} · ${b.m} min read · by Don Dev</p>${shot(p,0)}
+ ${b.body.map(x=>x[0]==='h'?`<h2>${esc(x[1])}</h2>`:x[0]==='c'?`<pre><code>${esc(x[1])}</code></pre>`:`<p>${esc(x[1])}</p>`).join('')}
+ <p>Want this without building it yourself? <a href="#/products/${p.s}/" style="color:var(--acc);font-weight:600">${esc(p.n)}</a> does it for you, <a href="${p.fab}" ${ext} style="color:var(--acc);font-weight:600">on Fab ↗</a>.</p>
+ <div style="margin-top:32px">${nl('nl-post','Liked this post?','Get the next one, plus new plugins, by email.')}</div>
+ <div class="sec" style="margin-top:36px"><h2 style="font-size:24px">More posts</h2></div><div class="posts">${B.filter(x=>x!==b).slice(0,3).map(row).join('')}</div></article>
+ <aside class="side sticky">${card(p)}</aside></div></section>`};
+
+V.resources=()=>{const l=R.filter(r=>st.rf==='All'||r[0]===st.rf);
+ return head([['Home','#/'],['Resources']],'Free resources',"Extras that aren't on Fab: example projects, cheat sheets, small tools and benchmark data. Free to use in your projects.")+
+ `<section class="band"><div class="wrap"><p class="ph-note">Placeholder list: Resources goes live once there are two or three real items.</p>${chips(['All',...RCATS],st.rf,'rf')}<div class="rgrid">${l.map(r=>`<div class="box"><span class="tag" style="align-self:flex-start">${r[0]}</span><h3>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="meta"><span>${r[3]}</span><a class="go" href="#/resources/">Download →</a></div></div>`).join('')}</div></div></section>`};
+
+V.changelog=()=>head([['Home','#/'],["What's new"]],"What's new",'Every release of every plugin. Update from your Fab library in the Epic Games Launcher.',`<a class="btn" href="#/changelog/">RSS feed</a>`)+
+ `<section class="band"><div class="wrap"><p class="ph-note">The guides have no release dates yet; the real page lists releases newest first by date.</p><div class="wn">${LIVE.filter(p=>p.log.length).map(p=>`<div class="box" style="--pc:${p.color}"><img src="${im(p,'icon.png')}" alt="" width="56" height="56" loading="lazy"><div><h3><a href="#/products/${p.s}/">${esc(p.n)} ${esc(p.log[0][0])}</a></h3><div class="body">${p.log[0][1]}</div>${p.log.length>1?`<details><summary>Earlier versions (${p.log.length-1})</summary><div class="body">${p.log.slice(1).map(l=>`<p><b style="color:var(--ink)">${esc(l[0])}</b></p>${l[1]}`).join('')}</div></details>`:''}</div></div>`).join('')}</div></div></section>`;
+
+V.compat=()=>{const ev=['5.4','5.5','5.6','5.7','5.8'],pl=[['Win64','Windows'],['Mac','Mac'],['Linux','Linux']];
+ return head([['Home','#/'],['Compatibility']],'Compatibility','Which engine versions and platforms each plugin supports. Editor plugins are not added to your packaged game.')+
+ `<section class="band"><div class="wrap"><div class="scroll"><table class="ctab stack"><thead><tr><th>Plugin</th>${ev.map(e=>`<th>UE ${e}</th>`).join('')}${pl.map(x=>`<th>${x[1]}</th>`).join('')}<th>Type</th></tr></thead><tbody>${LIVE.map(p=>`<tr><td data-l="Plugin"><a href="#/products/${p.s}/">${esc(p.n)}</a></td>${ev.map(e=>p.engines.includes(e)?`<td class="y" data-l="UE ${e}">✓</td>`:`<td class="n" data-l="UE ${e}">–</td>`).join('')}${pl.map(x=>p.plats.includes(x[0])?`<td class="y" data-l="${x[1]}">✓</td>`:`<td class="n" data-l="${x[1]}">–</td>`).join('')}<td data-l="Type">${KIND[p.kind]}</td></tr>`).join('')}</tbody></table></div></div></section>`};
+
+V.about=()=>head([['Home','#/'],['About']],'About Don Dev','I make Unreal Engine plugins that each solve one specific problem, and write up how they work so you can learn from them even if you never buy one.')+
+ `<section class="band"><div class="wrap two"><div class="art"><h2 style="margin-top:0">How I build plugins</h2><p>Every plugin ships for UE 5.4 to 5.8, with automated tests, a full user guide and a changelog. Claims about the engine are checked against the engine source, and numbers on the store pages are measured.</p><h2>Find Don Dev elsewhere</h2><ul class="res"><li><a href="${D.seller}" ${ext}>Fab seller page<span>fab.com ↗</span></a></li><li><a href="#/about/">Example projects<span>GitHub</span></a></li></ul><h2>Support</h2><p>Email <a href="mailto:${D.support}" style="color:var(--acc)">${D.support}</a>, or see the <a href="#/support/" style="color:var(--acc)">Support page</a> for what to include.</p></div><aside class="side">${nl('nl-about')}</aside></div></section>`;
+
+V.support=()=>head([['Home','#/'],['Support']],'Support','Email support for every plugin. Most fixes are faster with the right details, so here is what to send.')+
+ `<section class="band"><div class="wrap two"><div class="art doc"><h2 style="margin-top:0">Before you email</h2><p>Each plugin's docs have a Troubleshooting &amp; FAQ page with the common fixes.</p><h2>Email support</h2><p>Pick the plugin and the email opens with the details filled in.</p><div class="btns" style="align-items:center"><select id="supSel" aria-label="Plugin">${LIVE.map(p=>`<option value="${p.s}">${esc(p.n)}</option>`).join('')}</select><a class="btn pri" id="supMail" href="${mailto(LIVE[0])}">Email support</a></div><p class="fine">${D.support} · I usually reply within two working days.</p>
+ <h2>What to include</h2><ol><li>The plugin and its version (Edit &gt; Plugins)</li><li>Your engine version and platform</li><li>What you did, what you expected and what happened</li><li>The Output Log from the moment it went wrong (Saved/Logs in your project)</li></ol>
+ <h2>Licences and refunds</h2><details><summary>Which licence do I need?</summary><p>Fab sells each plugin with a Personal and a Professional licence. Fab's licence terms say which one fits you.</p></details><details><summary>Can I get a refund?</summary><p>Fab handles payments and refunds under its own refund policy. Ask Fab support from your order.</p></details><details><summary>Can I use a plugin in more than one project?</summary><p>Fab's licence terms cover this. Link to Fab's licence page goes here.</p></details><details><summary>Is the source code included?</summary><p>Yes. Fab code plugins include their C++ source.</p></details></div>
+ <aside class="side"><div class="box"><h3>Troubleshooting pages</h3><ul class="res">${LIVE.map(p=>{const t=p.docs.find(d=>d.id.startsWith('troubleshooting'));return t?`<li><a href="#/docs/${p.s}/${t.id}/">${esc(p.n)}<span>→</span></a></li>`:''}).join('')}</ul></div></aside></div></section>`;
+
+V.privacy=()=>head([['Home','#/'],['Privacy']],'Privacy','Short version: no cookies, no tracking across sites, and your email is only used for the newsletter you asked for.')+
+ `<section class="band"><div class="wrap"><div class="art"><h2 style="margin-top:0">Analytics</h2><p>Page views and clicks on "Get it on Fab" are counted with a cookieless analytics service. It stores no cookies and no personal data.</p><h2>Newsletter</h2><p>If you subscribe, your email address is stored by the newsletter service and used only to send Don Dev updates. Every email has an unsubscribe link.</p><h2>Videos</h2><p>YouTube videos load only when you press play.</p><h2>Support email</h2><p>Emails you send are kept only to answer you.</p></div></div></section>`;
+
+V.nf=()=>`<section class="band nf"><div class="wrap"><p style="color:var(--mute);margin:0 0 10px">404</p><h1>That page isn't here</h1><p class="lead" style="margin-inline:auto">It may have moved. Try searching, or start from the plugins or the docs.</p><div class="btns"><button class="btn pri" type="button" data-open-search>Search the site</button><a class="btn" href="#/products/">Products</a><a class="btn" href="#/docs/">Docs</a></div></div></section>`;
+
+/* ---------- router ---------- */
+let ro=null,timer=null,io=null;
+function route(){
+ const raw=decodeURIComponent(location.hash.replace(/^#/,''));const [path,anchor]=raw.split('@');
+ const seg=path.split('/').filter(Boolean);let html,top='',title='',bar=null;
+ if(ro){ro.disconnect();ro=null}if(timer){clearInterval(timer);timer=null}if(io){io.disconnect();io=null}
+ const a=seg[0]||'';
+ if(!a){html=V.home();title=''}
+ else if(a==='products'&&!seg[1]){html=V.products();top='products';title='Plugins'}
+ else if(a==='products'&&byS(seg[1])){const p=byS(seg[1]);html=V.product(p);top='products';title=p.n;bar=p}
+ else if(a==='docs'&&!seg[1]){html=V.docs();top='docs';title='Docs'}
+ else if(a==='docs'&&byS(seg[1])&&!seg[2]){const p=byS(seg[1]);html=V.docHome(p);top='docs';title=p.n+' docs'}
+ else if(a==='docs'&&byS(seg[1])&&byS(seg[1]).docs.find(d=>d.id===seg[2])){const p=byS(seg[1]),d=p.docs.find(d=>d.id===seg[2]);html=V.doc(p,d);top='docs';title=d.t.replace(/&amp;/g,'&')+' · '+p.n}
+ else if(a==='blog'&&!seg[1]){html=V.blog();top='blog';title='Blog'}
+ else if(a==='blog'&&seg[1]==='tags'&&TAGS.includes(seg[2])){html=V.blog(seg[2]);top='blog';title=seg[2]+' posts'}
+ else if(a==='blog'&&B.find(b=>b.s===seg[1])){const b=B.find(b=>b.s===seg[1]);html=V.post(b);top='blog';title=b.n}
+ else if(a==='resources'){html=V.resources();top='resources';title='Resources'}
+ else if(a==='changelog'){html=V.changelog();title="What's new"}
+ else if(a==='compatibility'){html=V.compat();title='Compatibility'}
+ else if(a==='about'){html=V.about();top='about';title='About'}
+ else if(a==='support'){html=V.support();title='Support'}
+ else if(a==='privacy'){html=V.privacy();title='Privacy'}
+ else{html=V.nf();title='Page not found'}
+ main.innerHTML=html;
+ document.querySelectorAll('#nav a').forEach(x=>{const on=x.dataset.r===top;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
+ document.title=title?`${title} · Don Dev`:'Don Dev · Plugins and tutorials for Unreal Engine';
+ closeMenu();enhance();setBar(bar);
+ if(!a&&document.getElementById('demo'))initDemo();
+ return anchor;
+}
+function go(keepScroll){const y=scrollY;const anchor=route();
+ if(anchor){const el=document.getElementById(anchor);if(el){el.scrollIntoView();return}}
+ if(keepScroll)scrollTo(0,y);else{scrollTo(0,0);main.focus({preventScroll:true})}}
+addEventListener('hashchange',()=>go(false));
+
+/* ---------- after render: tables, headings, code, toc ---------- */
+function enhance(){
+ const art=document.getElementById('docArt');
+ main.querySelectorAll('.doc table').forEach(t=>{if(!t.parentElement.classList.contains('scroll')){const w=document.createElement('div');w.className='scroll';t.before(w);w.append(t)}});
+ main.querySelectorAll('pre').forEach(pre=>{if(pre.querySelector('.copy'))return;const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const t=pre.innerText.replace(/Copy(ed)?$/,'').trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}).catch(()=>{b.textContent='Select and copy';})};pre.append(b)});
+ if(!art)return;
+ const base=location.hash.split('@')[0];const hs=[...art.querySelectorAll('h2,h3')].filter(h=>!h.closest('.sec,.box'));const used={};
+ hs.forEach(h=>{let id=h.textContent.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';if(used[id])id+='-'+(++used[id]);else used[id]=1;h.id=id;h.classList.add('hl');
+  const b=document.createElement('button');b.type='button';b.className='anchor';b.textContent='#';b.setAttribute('aria-label','Copy link to '+h.textContent);
+  b.onclick=()=>{const url=location.href.split('#')[0]+base+'@'+id;history.replaceState(null,'',base+'@'+id);navigator.clipboard&&navigator.clipboard.writeText(url).catch(()=>{});b.textContent='Copied';setTimeout(()=>b.textContent='#',1400)};h.append(b)});
+ const toc=document.getElementById('toc'),grid=document.getElementById('docGrid');
+ if(toc){const sub=hs.filter(h=>h.tagName==='H3');if(sub.length>=3){toc.innerHTML=`<h4>On this page</h4>${sub.map(h=>`<a href="${base}@${h.id}" data-to="${h.id}">${esc(h.firstChild.textContent)}</a>`).join('')}`}else{toc.remove();grid.classList.add('notoc')}}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-to]');if(t){e.preventDefault();const el=document.getElementById(t.dataset.to);if(el){history.replaceState(null,'',t.getAttribute('href'));el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}});
+
+/* ---------- filters, forms, small controls ---------- */
+document.addEventListener('click',e=>{const c=e.target.closest('button.chip');if(c){st[c.dataset.k]=c.dataset.v;go(true)}
+ if(e.target.closest('[data-open-search]'))openSearch()});
+document.addEventListener('change',e=>{if(e.target.matches('[data-switch]')){location.hash=`#/docs/${e.target.value}/`}
+ if(e.target.id==='supSel'){document.getElementById('supMail').href=mailto(byS(e.target.value))}});
+document.addEventListener('submit',e=>{if(e.target.matches('form.nl')){e.preventDefault();e.target.nextElementSibling.hidden=false}});
+
+/* theme */
+const themeBtn=document.getElementById('themeBtn'),metaTC=document.querySelector('meta[name=theme-color]');
+const SUN='<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const MOON='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14.5 11.2A6.2 6.2 0 0 1 6.8 3.5a6.2 6.2 0 1 0 7.7 7.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function paintTheme(){const light=document.documentElement.dataset.theme==='light';themeBtn.innerHTML=light?MOON:SUN;themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeBtn.title=themeBtn.getAttribute('aria-label');metaTC.content=light?'#f6f7f9':'#0e1012'}
+themeBtn.onclick=()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';store.set('dd-theme',light?'light':'dark');paintTheme()};
+paintTheme();
+
+/* phone menu */
+const nav=document.getElementById('nav'),menuBtn=document.getElementById('menuBtn');
+function closeMenu(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}
+menuBtn.onclick=()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);menuBtn.setAttribute('aria-expanded',String(o))};
+
+/* announcement */
+const ann=document.getElementById('ann');if(store.get('dd-ann')!=='sp-pending')ann.hidden=false;
+document.getElementById('annX').onclick=()=>{ann.hidden=true;store.set('dd-ann','sp-pending')};
+
+/* footer facts */
+const fm=document.getElementById('footMail');fm.textContent=D.support;fm.href='mailto:'+D.support;document.getElementById('footSeller').href=D.seller;
+document.getElementById('mockNote').textContent=`Mockup built from the plugin repos on ${D.generated}. Posts, resources and the newsletter are placeholders.`;
+
+/* back to top */
+const toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>900),{passive:true});
+toTop.onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});main.focus({preventScroll:true})};
+
+/* sticky Get it on Fab bar */
+const fabbar=document.getElementById('fabbar');
+function setBar(p){fabbar.classList.remove('show');document.body.classList.remove('hasbar');fabbar.setAttribute('aria-hidden','true');if(!p){fabbar.innerHTML='';return}
+ fabbar.innerHTML=`<img src="${im(p,'icon.png')}" alt=""><b>${esc(p.n)}</b><a class="btn" href="#/docs/${p.s}/" tabindex="-1">Docs</a>${fabBtn(p).replace('<a ','<a tabindex="-1" ')}`;
+ const hb=document.getElementById('heroBtns');if(!hb)return;
+ io=new IntersectionObserver(([en])=>{const show=!en.isIntersecting&&en.boundingClientRect.top<0;fabbar.classList.toggle('show',show);document.body.classList.toggle('hasbar',show);fabbar.setAttribute('aria-hidden',String(!show));fabbar.querySelectorAll('a').forEach(a=>show?a.removeAttribute('tabindex'):a.setAttribute('tabindex','-1'))});io.observe(hb)}
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');let lbP=null,lbI=0,lbFrom=null;
+function lbShow(){const g=lbP.gal[lbI];lbi.src=im(lbP,g[0]);lbi.alt=g[1]||lbP.n;lbc.innerHTML=`${g[1]?esc(g[1]):''}<span>${esc(g[2]||'')} · ${lbI+1} of ${lbP.gal.length}</span>`}
+function lbOpen(p,i,from){lbP=p;lbI=i;lbFrom=from;lbShow();lb.hidden=false;lb.querySelector('.lbx').focus()}
+function lbClose(){lb.hidden=true;lbi.src='';lbFrom&&lbFrom.focus()}
+const lbStep=d=>{lbI=(lbI+d+lbP.gal.length)%lbP.gal.length;lbShow()};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-lb]');if(s)lbOpen(P.find(p=>p.s===s.dataset.lb),+s.dataset.i,s)});
+lb.querySelector('.lbx').onclick=lbClose;lb.querySelector('.lbp').onclick=()=>lbStep(-1);lb.querySelector('.lbn').onclick=()=>lbStep(1);
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)lbStep(dx<0?1:-1);tx=null});
+
+/* ---------- search ---------- */
+const sx=document.getElementById('sx'),sxq=document.getElementById('sxq'),sxr=document.getElementById('sxr');let IDX=null,sxFrom=null;
+function buildIndex(){const tmp=document.createElement('div');const text=h=>{tmp.innerHTML=h;return tmp.textContent.replace(/\s+/g,' ').trim()};IDX=[];
+ LIVE.forEach(p=>{IDX.push({g:'Plugins',t:p.n,s:p.pitch,x:[p.n,p.pitch,p.short,p.cats.join(' '),p.features.map(f=>text(f.h+' '+f.p)).join(' ')].join(' '),u:`#/products/${p.s}/`});
+  p.docs.forEach(d=>IDX.push({g:'Docs',t:text(d.t),s:p.n,x:text(d.html),u:`#/docs/${p.s}/${d.id}/`}))});
+ B.forEach(b=>IDX.push({g:'Posts',t:b.n,s:b.sum,x:b.t.join(' ')+' '+b.body.map(x=>x[1]).join(' '),u:`#/blog/${b.s}/`}))}
+function snippet(x,w){const i=x.toLowerCase().indexOf(w);if(i<0)return '';const a=Math.max(0,i-50);return (a?'…':'')+x.slice(a,i+90)+'…'}
+const hi=(s,ws)=>{let h=esc(s);ws.forEach(w=>{if(w.length>1)h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return h};
+function search(){const q=sxq.value.trim().toLowerCase();
+ if(!q){sxr.innerHTML=`<p class="empty">Try <b>late join</b>, <b>Steam AppID</b>, <b>PDB</b>, <b>LFS lock</b> or <b>teleport</b>.</p>`;return}
+ if(!IDX)buildIndex();const ws=q.split(/\s+/);
+ const hits=IDX.map(r=>{const T=r.t.toLowerCase(),X=r.x.toLowerCase();if(!ws.every(w=>T.includes(w)||X.includes(w)))return null;
+  return {...r,sc:ws.reduce((a,w)=>a+(T.includes(w)?10:0)+(T.startsWith(w)?5:0)+Math.min(5,X.split(w).length-1),0)+(ws.length>1?(T.includes(q)?40:0)+(X.includes(q)?20:0):0)}}).filter(Boolean).sort((a,b)=>b.sc-a.sc);
+ if(!hits.length){sxr.innerHTML=`<p class="empty">Nothing found for "${esc(q)}". Try fewer words, or <a href="#/support/" style="color:var(--acc);display:inline;padding:0">ask support</a>.</p>`;return}
+ sxr.innerHTML=['Plugins','Docs','Posts'].map(g=>{const l=hits.filter(h=>h.g===g).slice(0,g==='Docs'?8:4);if(!l.length)return '';
+  return `<h5>${g}</h5>`+l.map(h=>{const sn=g==='Docs'?(snippet(h.x,ws.find(w=>h.x.toLowerCase().includes(w))||ws[0])||h.s):h.s;return `<a href="${h.u}" role="option"><b>${hi(h.t,ws)}</b><small>${g==='Docs'?esc(h.s)+' · ':''}${hi(sn,ws)}</small></a>`}).join('')}).join('')}
+function openSearch(){sxFrom=document.activeElement;sx.hidden=false;sxq.value='';search();sxq.focus()}
+function closeSearch(){sx.hidden=true;sxFrom&&sxFrom.focus&&sxFrom.focus()}
+document.getElementById('sxBtn').onclick=openSearch;sxq.oninput=search;
+sx.addEventListener('click',e=>{if(e.target===sx)closeSearch();if(e.target.closest('.sxr a'))sx.hidden=true});
+sx.addEventListener('keydown',e=>{const items=[...sxr.querySelectorAll('a')];const i=items.indexOf(document.activeElement);
+ if(e.key==='ArrowDown'){e.preventDefault();(items[i+1]||items[0])?.focus()}
+ else if(e.key==='ArrowUp'){e.preventDefault();i<=0?sxq.focus():items[i-1].focus()}
+ else if(e.key==='Enter'&&document.activeElement===sxq&&items[0]){e.preventDefault();items[0].click()}});
+
+/* keyboard */
+document.addEventListener('keydown',e=>{
+ if(!lb.hidden){if(e.key==='Escape')lbClose();else if(e.key==='ArrowRight')lbStep(1);else if(e.key==='ArrowLeft')lbStep(-1);return}
+ if(!sx.hidden){if(e.key==='Escape')closeSearch();return}
+ const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+ if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!typing)){e.preventDefault();openSearch()}
+ if(e.key==='Escape')closeMenu()});
+if(/Mac|iPhone|iPad/.test(navigator.platform))document.querySelector('#sxBtn kbd').textContent='⌘ K';
+
+/* ---------- home demo (drawn, no video) ---------- */
+function initDemo(){
+ const box=document.getElementById('demo');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const removed=new Set(),client=new Set();let cells=[],ends=[0,0,0,0];
+ function draw(){
+  const W=box.clientWidth,H=box.clientHeight,stack=W<560,gap=stack?44:90,pad=16;
+  const pw=stack?W-pad*2:(W-pad*2-gap)/2,ph=stack?(H-pad*2-gap)/2:H-pad*2;
+  const panes=[{x:pad,y:pad,l:'Server'},{x:stack?pad:pad+pw+gap,y:stack?pad+ph+gap:pad,l:'Client'}];
+  const cell=stack?22:Math.max(22,Math.min(30,pw/14)),top=40;
+  const cols=Math.floor((pw-24)/cell),rows=Math.max(2,Math.floor((ph-top-14)/cell)),ox=(pw-cols*cell)/2;
+  cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([ox+c*cell,top+r*cell]);
+  let s=`<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="var(--grid)"/></pattern></defs><rect width="${W}" height="${H}" fill="url(#g)"/>`;
+  panes.forEach((p,pi)=>{
+   s+=`<g transform="translate(${p.x},${p.y})"><rect width="${pw}" height="${ph}" rx="10" fill="var(--bg)" stroke="var(--edge)"/><text x="14" y="25" fill="var(--ink)" font-size="14" font-weight="600" font-family="Inter,sans-serif">${p.l}</text><text x="${pw-14}" y="25" fill="var(--sync)" font-size="13" text-anchor="end" font-family="Inter,sans-serif">${pi?'in sync':'authority'}</text>`;
+   cells.forEach(([x,y],i)=>{const gone=(pi?client:removed).has(i);s+=`<rect id="c${pi}-${i}" x="${x+3}" y="${y+3}" width="${cell-6}" height="${cell-6}" rx="3" fill="${gone?'none':'var(--inst)'}" stroke="${gone?'var(--edge)':'none'}" stroke-dasharray="3 3" opacity="${gone?1:.75+((i*7)%5)*.06}"/>`});
+   s+='</g>'});
+  const a=panes[0],b=panes[1];
+  ends=[stack?W/2:a.x+pw,stack?a.y+ph:H/2,stack?W/2:b.x,stack?b.y:H/2];
+  s+=`<line x1="${ends[0]}" y1="${ends[1]}" x2="${ends[2]}" y2="${ends[3]}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/><g class="pk" id="pk" style="transition:transform .9s ease-in-out;transform:translate(${ends[0]}px,${ends[1]}px)" opacity="0"><circle r="7" fill="var(--acc)"/><circle r="13" fill="none" stroke="var(--acc)" opacity=".4"/></g>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+ }
+ function step(){
+  if(!box.isConnected)return;
+  const free=cells.map((_,i)=>i).filter(i=>!removed.has(i));
+  if(free.length<cells.length*.7){removed.clear();client.clear();draw();return}
+  const i=free[Math.floor(Math.random()*free.length)];removed.add(i);
+  const el=document.getElementById('c0-'+i);if(el)el.setAttribute('fill','var(--acc)');
+  setTimeout(()=>{if(!box.isConnected)return;draw();const pk=document.getElementById('pk');if(!pk)return;pk.setAttribute('opacity','1');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{pk.style.transform=`translate(${ends[2]}px,${ends[3]}px)`}));
+   setTimeout(()=>{if(!box.isConnected)return;client.add(i);draw()},950)},500);
+ }
+ ro=new ResizeObserver(draw);ro.observe(box);draw();
+ for(let k=0;k<4;k++){const i=(k*37+11)%Math.max(cells.length,1);removed.add(i);client.add(i)}draw();
+ if(!still)timer=setInterval(step,2600);
+}
+
+const first=route();if(first){const el=document.getElementById(first);el&&el.scrollIntoView()}
+}
+</script>
+</body>
+</html>

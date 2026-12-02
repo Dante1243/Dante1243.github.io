@@ -1,0 +1,349 @@
+{
+ "order": 10,
+ "slug": "streaming-preloader",
+ "status": "pending",
+ "cats": [
+  "World Partition"
+ ],
+ "rel": [
+  "level-heatmap",
+  "precise-net-clock"
+ ],
+ "problem": "Players fall through the world after a teleport",
+ "name": "Streaming Preloader",
+ "version": "1.0.0",
+ "fab": "https://www.fab.com/listings/6655bf03-2080-4594-b33d-4b37e0030c6a",
+ "color": "#3DDC97",
+ "kind": "runtime",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Teleport, respawn and fast travel in World Partition without falling through the world: it loads the destination first, holds the player, then drops them on the floor, in single player, listen and dedicated servers.",
+ "storeTitle": "Streaming Preloader - Load World Partition Before Teleports, Respawns & Fast Travel (Single Player, Listen & Dedicated Servers)",
+ "short": "Teleport players into unloaded World Partition areas without them falling through the world. One Blueprint node loads the destination on the server and on the player's machine, holds the player, then stands them on the floor.",
+ "shortHtml": "Teleport players into unloaded World Partition areas without them falling through the world. One Blueprint node loads the destination on the server and on the player&#39;s machine, holds the player, then stands them on the floor.",
+ "intro": [
+  "Teleporting into an area that isn&#39;t loaded yet drops the player through the world, or leaves a client floating in an empty level while the server thinks everything is fine. Streaming Preloader loads the destination first, then moves the player.",
+  "<b>Streaming Preloader</b> adds a world subsystem and two async Blueprint nodes, Preload And Teleport and Preload Location:"
+ ],
+ "features": [
+  {
+   "h": "Preload And Teleport",
+   "p": "Loads the World Partition cells around the destination, holds the pawn while they load (frozen, frozen and hidden, or still playing where it is), traces down for the floor, stands the pawn on it with the rotation you give, and releases it. Outputs: On Ready, On Timed Out, On Failed, and a Cancel function."
+  },
+  {
+   "h": "Multiplayer",
+   "p": "On a listen or dedicated server the destination loads on the server and on the owning client, and the server moves the player only once both have it. The player&#39;s client snaps to the final position, so there is no correction pop. Nothing to add to your player controller: the plugin adds a small component to remote players itself."
+  },
+  {
+   "h": "First spawn",
+   "p": "New player pawns are held until the cells around them are loaded on the server and on their client (needed when the server streams, <code>wp.Runtime.EnableServerStreaming</code>). Optional: hold AI pawns spawned over unloaded ground too."
+  },
+  {
+   "h": "Preload Location",
+   "p": "Warm a destination early (a fast-travel menu, a death camera, a loading screen) and keep it loaded for a set time, for this machine and for a player&#39;s client. The teleport afterwards completes at once."
+  },
+  {
+   "h": "Loading bars and fades",
+   "p": "Get Preload Progress, Get Pawn Preload Progress (also on the owning client) and Get Location Load Progress return 0 to 1 from the cells around the destination. On Local Preload Started and On Local Preload Finished fire on the machine where the player is controlled, for a fade or a loading screen."
+  },
+  {
+   "h": "Debug view",
+   "p": "<code>StreamingPreloader.Debug 1</code> draws a sphere around each destination with its state and time, and a line from each held pawn; <code>StreamingPreloader.Debug 2</code> also colours the cells (not loaded, loaded, active). An on-screen list shows what&#39;s loading and what ended. <code>StreamingPreloader.Status</code> writes the same to the log, for dedicated servers. Left out of Shipping builds."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Edge cases it handles",
+   "items": [
+    "Every hold has a timeout. When it runs out the player is moved and released anyway, and the log says which side was late.",
+    "Respawning, cancelling or sending the player somewhere else during a teleport, and a player leaving mid-hold, are handled: the right pawn is released, the new pawn is left alone.",
+    "Active Data Layers at the destination are waited for, on the server and on the client.",
+    "Seamless travel keeps working: the next world picks the players up again.",
+    "Callbacks and events always run on a later frame, so you can start or cancel teleports from them.",
+    "Without World Partition streaming the nodes still work: they complete at once and still find the floor."
+   ]
+  }
+ ],
+ "setup": "<b>Enable the plugin and replace your teleport with Preload And Teleport.</b> Defaults are in Project Settings &gt; Plugins &gt; Streaming Preloader.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>StreamingPreloader</code> (Runtime)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "5 (UCLASS), plus 3 structs and 3 enums"
+  ],
+  [
+   "Network replicated",
+   "Yes (a player component with client and server RPCs)"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "needs a World Partition map with streaming enabled to do any loading (other maps complete at"
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Enable Streaming Preloader in Edit &gt; Plugins and restart. In any Blueprint, search for Preload And Teleport or Preload Location. Settings are in Project Settings &gt; Plugins &gt; Streaming Preloader."
+  ],
+  [
+   "Do I need to change my player controller or game mode?",
+   "No. On a server the plugin adds its own component to every remote player controller at runtime. You can also add &quot;Streaming Preloader Player&quot; to a controller Blueprint yourself; the plugin then uses that one."
+  ],
+  [
+   "Where do I call it?",
+   "On the server (or in a single-player game), wherever you&#39;d call Teleport or Set Actor Location: fast travel, portals, respawn points. Calling it on a client fails on purpose, with a message in the log."
+  ],
+  [
+   "How do I use it for respawns?",
+   "Start Preload Location at the respawn point when the player dies (For Player: their controller), spawn or teleport the pawn there when the death camera ends, and the teleport completes at once because the area is already loaded."
+  ],
+  [
+   "What happens when the timeout runs out?",
+   "The player is moved and released anyway, On Timed Out fires, and the log has a warning that says whether the server or the client was late. Nobody stays frozen. The default is 30 s per machine, plus 15 s extra on the server for remote players."
+  ],
+  [
+   "Does it work on dedicated servers?",
+   "Yes. With server streaming off (the engine default) the server already has every cell, so it only waits for the player&#39;s client. With server streaming on, it loads the destination on the server too."
+  ],
+  [
+   "Can I show a loading screen or a progress bar?",
+   "Bind On Local Preload Started / Finished on the Streaming Preloader Subsystem: they fire on the player&#39;s own machine. Get Pawn Preload Progress gives 0 to 1 for a bar, on the client too."
+  ],
+  [
+   "What does it cost while nothing is loading?",
+   "One tick of a world subsystem that scans the player controllers. While a preload runs, it adds one streaming source per request on each machine involved, which World Partition loads like any other."
+  ],
+  [
+   "Does it work with Data Layers?",
+   "Yes. Cells of active Data Layers at the destination are waited for; layers that are off are skipped, as the engine does."
+  ],
+  [
+   "Does it work without World Partition?",
+   "The nodes complete at once (there is nothing to stream) and still stand the pawn on the floor, so the same Blueprint works on every map."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source, as with every Fab code plugin."
+  ],
+  [
+   "How do I get help or report a bug?",
+   "Email uedondev@gmail.com with your engine version, the net mode (single player, listen, dedicated) and the LogStreamingPreloader lines from the log. <code>StreamingPreloader.Status</code> prints what&#39;s running."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_concept.webp",
+   "title": "",
+   "sub": ""
+  },
+  {
+   "file": "02_flow.webp",
+   "title": "",
+   "sub": ""
+  },
+  {
+   "file": "03_debug.webp",
+   "title": "The debug view",
+   "sub": "StreamingPreloader.Debug 1: the player is frozen while the destination 1 km away loads"
+  },
+  {
+   "file": "04_nodes.webp",
+   "title": "One node instead of a teleport",
+   "sub": "Preload And Teleport and Preload Location, with Ready, Timed Out and Failed outputs"
+  },
+  {
+   "file": "05_functions.webp",
+   "title": "Progress for loading bars and fades",
+   "sub": "Load progress, is-loaded checks, cancel, and local started and finished events"
+  },
+  {
+   "file": "06_settings.webp",
+   "title": "Your defaults, per project",
+   "sub": "Hold mode, timeouts, radius, first-spawn holds and the floor trace"
+  }
+ ],
+ "guideIntro": "<p>Streaming Preloader loads the World Partition cells around a destination <b>before</b> a teleport, respawn or fast\ntravel, holds the player while they load, then stands them on the floor and releases them. It works in single player,\non listen servers and on dedicated servers: in multiplayer the destination loads on the server and on the player's own\nmachine, and the server moves the player only once both have it. You use it from Blueprint (two async nodes and a world\nsubsystem) or from C++.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Streaming Preloader</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Streaming Preloader</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin has a runtime module, so it is included in your packaged game. It adds no content and needs no other\nplugins. Your maps need World Partition with streaming enabled for it to load anything; on other maps the nodes\ncomplete at once (see section 12).</p>",
+   "headings": [],
+   "summary": "The plugin has a runtime module, so it is included in your packaged game. It adds no content and needs no other plugins. Your maps need World Partition with streaming enabled for it to load anything; on other maps the nodes complete at once (see section 12)."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Find the place in your game that teleports the player (a portal, a fast-travel menu, a respawn): something that\n      calls <b>Teleport</b> or <b>Set Actor Location</b> on the player's pawn, <b>on the server</b>.</li>\n  <li>Replace that call with <b>Preload And Teleport</b>. Connect the pawn, the destination location and the rotation.</li>\n  <li>Use <b>On Ready</b> for whatever happens after arrival. <b>On Timed Out</b> also means the pawn was moved (late);\n      <b>On Failed</b> means nothing was moved.</li>\n  <li>Play. In the console, type <code>StreamingPreloader.Debug 2</code> to watch the destination load.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> aim the destination a little above the ground. The node traces down from 2 m above the\nlocation to find the floor and stands the pawn on it, so a rough height is enough.</p>",
+   "headings": [],
+   "summary": "Tip: aim the destination a little above the ground. The node traces down from 2 m above the location to find the floor and stands the pawn on it, so a rough height is enough."
+  },
+  {
+   "id": "how-a-teleport-works",
+   "title": "How a teleport works",
+   "html": "<ol>\n  <li>The plugin adds a streaming source at the destination (a sphere of the given radius, or the grid's own loading\n      range) on the server and, for a remote player, on the player's client.</li>\n  <li>The pawn is held where it is. <b>Freeze</b> (default): it can't move, and gravity is off.\n      <b>Freeze And Hide</b>: also hidden. <b>Keep Playing</b>: it plays on where it is.</li>\n  <li>Every frame the plugin asks World Partition whether the cells there are loaded and active (Data Layers that are\n      active count too). For a remote player it also waits for the client's \"loaded\" report.</li>\n  <li>When both sides are ready (or a timeout runs out), it traces down for the floor with the pawn's own capsule,\n      moves the pawn there with the rotation you gave, and releases it. The player's client snaps to the same spot.</li>\n  <li>The destination stays loaded for 2 more seconds while the player's own streaming takes over, then the source goes.</li>\n</ol>\n<p>A newer Preload And Teleport for the same pawn replaces the running one (the old one ends with On Failed). Cancel\non the node, or <b>Cancel Preload</b> on the subsystem, releases the pawn where it is.</p>",
+   "headings": [],
+   "summary": "A newer Preload And Teleport for the same pawn replaces the running one (the old one ends with On Failed). Cancel on the node, or Cancel Preload on the subsystem, releases the pawn where it is."
+  },
+  {
+   "id": "respawns-and-fast-travel",
+   "title": "Respawns and fast travel",
+   "html": "<p><b>Respawn.</b> Start loading the respawn point while the player is dead, so the respawn itself is instant:</p>\n<ol>\n  <li>When the player dies (on the server), call <b>Preload Location</b> with the respawn point and <b>For Player</b> set\n      to the player's controller. Both the server and that player's client start loading it.</li>\n  <li>When the death camera or timer ends, spawn the new pawn there (for example Restart Player), or call Preload And\n      Teleport on the existing pawn. The area is already loaded, so it completes at once.</li>\n  <li>Call <b>Cancel</b> on the Preload Location node (or Cancel Preload with its handle) once the player is back, or let\n      it expire (Keep Loaded Seconds, 60 s by default).</li>\n</ol>\n<p>If the game gives the player a new pawn while a teleport is still holding the old one, the old pawn still goes where\nit was sent, the player's client lets go of it, and the new pawn is left alone (it gets its own first-spawn hold if its\narea isn't loaded).</p>\n<p><b>Fast travel.</b> Call Preload Location when the player opens the map or picks a destination, then Preload And\nTeleport when they confirm.</p>",
+   "headings": [],
+   "summary": "Respawn. Start loading the respawn point while the player is dead, so the respawn itself is instant:"
+  },
+  {
+   "id": "multiplayer-and-dedicated-servers",
+   "title": "Multiplayer and dedicated servers",
+   "html": "<ul>\n  <li>Call Preload And Teleport and Preload Location <b>on the server</b>. On a client they fail at once with a message in the log.</li>\n  <li>The plugin adds a small component (<i>Streaming Preloader Player</i>) to every remote player's controller at\n      runtime. You don't need a special controller class. You can add the component to a controller Blueprint yourself;\n      the plugin then uses that one.</li>\n  <li><b>Server streaming off</b> (the engine default, <code>wp.Runtime.EnableServerStreaming 0</code>): the server has\n      every cell loaded already, so a teleport waits only for the player's client.</li>\n  <li><b>Server streaming on</b>: the server loads the destination too, and new players are held at their first spawn\n      until their area is loaded (section 6). Without this, a pawn spawned or teleported over unloaded cells on such a\n      server falls through.</li>\n  <li>A dedicated server ticks more slowly than a client, so it can take longer to load. For a remote player the server\n      waits the timeout plus <b>Server Extra Wait Seconds</b> (15 s) plus twice the player's ping.</li>\n  <li>A player who leaves during a hold: the request ends quietly. Seamless travel: the next world picks the players up\n      again (first-spawn holds included).</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "first-spawn-players-and-ai",
+   "title": "First spawn (players and AI)",
+   "html": "<p><b>Hold New Player Pawns</b> (on by default) holds every new player pawn until the cells around it are loaded on the\nserver and on its client. When the cells are already there, as on most servers without server streaming, it costs\nnothing. <b>New Player Hold Mode</b>: Freeze or Freeze And Hide.</p>\n<p><b>Hold New AI Pawns</b> (off by default) does the same for pawns spawned at runtime that no player controls, on the\nserver only, loading a small area around each (<b>New AI Pawn Radius</b>, 32 m). Turn it on when AI spawns away from the\nplayers on a streaming server, or out of the player's range in single player.</p>",
+   "headings": [],
+   "summary": "Hold New Player Pawns (on by default) holds every new player pawn until the cells around it are loaded on the server and on its client. When the cells are already there, as on most servers without server streaming, it costs nothing. New Player Hold Mode: Freeze or Freeze And Hide."
+  },
+  {
+   "id": "loading-screens-and-progress-bars",
+   "title": "Loading screens and progress bars",
+   "html": "<ul>\n  <li><b>On Local Preload Started</b> and <b>On Local Preload Finished</b> (events on the Streaming Preloader Subsystem)\n      fire on the machine where the player is controlled: the owning client, a listen server's host, or a single-player\n      game. Bind them to fade out and back in, or to show a loading screen. Finished has <i>Moved</i>: whether the pawn was moved.</li>\n  <li><b>Get Pawn Preload Progress</b> (0 to 1) for a progress bar between those two events. It works on the owning client.</li>\n  <li><b>Get Preload Progress</b> (by handle) and <b>Get Location Load Progress</b> (any location) on the machine you call them on.</li>\n</ul>\n<p>Progress counts cells (an active cell fully, a loaded one half), not bytes. A preload shows at most 0.99 until it is\nreally ready.</p>\n<p class=\"note\"><b>Note:</b> the Started event also fires when the destination is already loaded (the teleport then\nends on the next frame). If you show a loading screen, show it after a short delay, or only while Get Pawn Preload\nProgress is below 1.</p>",
+   "headings": [],
+   "summary": "Progress counts cells (an active cell fully, a loaded one half), not bytes. A preload shows at most 0.99 until it is really ready."
+  },
+  {
+   "id": "timeouts",
+   "title": "Timeouts",
+   "html": "<p>Every hold has a timeout, so a player is never stuck:</p>\n<ul>\n  <li><b>Default Timeout Seconds</b> (30 s): the longest wait on each machine. When it runs out, the pawn is moved to the\n      destination and released anyway, <b>On Timed Out</b> fires, and the log has a warning that says which side was late.</li>\n  <li>For a remote player the server waits the timeout plus <b>Server Extra Wait Seconds</b> (15 s) plus twice the\n      ping. If the client never answers (it left, or is broken), the server releases the pawn at that point.</li>\n  <li>The client releases its own pawn by itself 10 s after that, if the server never ends the request.</li>\n</ul>\n<p><b>When to raise them:</b> if your logs show \"timed out\" warnings for destinations that do load a little later, for\nexample very heavy cells, slow storage, or a busy dedicated server with server streaming. Each request can also set its\nown timeout (the node's Timeout Seconds). A smaller <b>Radius</b> loads faster: only the area right around the\ndestination is waited for, and the rest streams in after arrival.</p>",
+   "headings": [],
+   "summary": "Every hold has a timeout, so a player is never stuck:"
+  },
+  {
+   "id": "debug-view",
+   "title": "Debug view",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Console</th><th>What it shows</th></tr>\n  <tr><td><code>StreamingPreloader.Debug 1</code></td><td>A sphere around each destination with its state, time and percentage, a line from each held pawn to its destination, and a list on screen of what's loading and the last ones that ended. Colours: orange loading, yellow waiting for the other side, green arrived, red timed out.</td></tr>\n  <tr><td><code>StreamingPreloader.Debug 2</code></td><td>Also the World Partition cells in each area: red not loaded, yellow loaded, green active.</td></tr>\n  <tr><td><code>StreamingPreloader.Debug 0</code></td><td>Off.</td></tr>\n  <tr><td><code>StreamingPreloader.Status</code></td><td>Writes the same list to the log. Use it on a dedicated server, which draws nothing.</td></tr>\n</table></div>\n<p>The debug view is left out of Shipping builds. For more detail in the log: <code>Log LogStreamingPreloader Verbose</code>.</p>",
+   "headings": [],
+   "summary": "The debug view is left out of Shipping builds. For more detail in the log: Log LogStreamingPreloader Verbose."
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; Streaming Preloader</b> (saved in DefaultGame.ini). Each request can\noverride the radius, hold mode and timeout.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Hold &gt; Default Hold Mode</td><td>What a pawn does while its destination loads, when a request uses Project Default (the node's default).</td><td>Freeze</td></tr>\n  <tr><td>Timeouts &gt; Default Timeout Seconds</td><td>Longest wait on each machine (section 8).</td><td>30 s</td></tr>\n  <tr><td>Timeouts &gt; Server Extra Wait Seconds</td><td>Extra wait on the server for a remote player (plus twice the ping).</td><td>15 s</td></tr>\n  <tr><td>Loading &gt; Default Radius</td><td>Radius loaded around a destination. 0: the World Partition grid's own loading range (nothing pops in after arrival).</td><td>0</td></tr>\n  <tr><td>Loading &gt; Keep Loaded After Arrival Seconds</td><td>How long the destination stays loaded after arrival, while the player's own streaming takes over.</td><td>2 s</td></tr>\n  <tr><td>Loading &gt; Default Keep Loaded Seconds</td><td>Preload Location: how long a destination stays loaded once ready.</td><td>60 s</td></tr>\n  <tr><td>First Spawn &gt; Hold New Player Pawns</td><td>Hold each new player pawn until its cells are loaded (section 6).</td><td>On</td></tr>\n  <tr><td>First Spawn &gt; New Player Hold Mode</td><td>Freeze, or Freeze And Hide.</td><td>Freeze</td></tr>\n  <tr><td>First Spawn &gt; Hold New AI Pawns</td><td>Also hold AI pawns spawned over unloaded cells (server only).</td><td>Off</td></tr>\n  <tr><td>First Spawn &gt; New AI Pawn Radius</td><td>Radius loaded around a new AI pawn.</td><td>3200 cm</td></tr>\n  <tr><td>Floor &gt; Floor Trace Up</td><td>The floor trace starts this far above the destination.</td><td>200 cm</td></tr>\n  <tr><td>Floor &gt; Floor Trace Down</td><td>The floor trace looks this far below the destination.</td><td>10000 cm</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > Streaming Preloader (saved in DefaultGame.ini). Each request can override the radius, hold mode and timeout."
+  },
+  {
+   "id": "reference-blueprint-and-c",
+   "title": "Reference (Blueprint and C++)",
+   "html": "<h3 id=\"async-nodes\">Async nodes</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Node</th><th>Inputs (advanced)</th><th>Outputs</th></tr>\n  <tr><td><b>Preload And Teleport</b></td><td>Pawn, Location, Rotation (Radius, Hold Mode, Find Floor, Set Rotation, Timeout Seconds)</td><td>On Ready, On Timed Out, On Failed, each with a Result (Outcome, Location, Rotation, Seconds, Found Floor). Cancel on the node.</td></tr>\n  <tr><td><b>Preload Location</b></td><td>Location, For Player (Radius, Keep Loaded Seconds, Timeout Seconds)</td><td>On Ready, On Timed Out, On Failed. Cancel and Get Handle on the node.</td></tr>\n</table></div>\n<h3 id=\"streaming-preloader-subsystem-get-world-subsystem\">Streaming Preloader Subsystem (Get World Subsystem)</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Function / event</th><th>What it does</th></tr>\n  <tr><td>Cancel Preload (Handle)</td><td>Stops a preload; a held pawn is released where it is.</td></tr>\n  <tr><td>Is Preload Active (Handle)</td><td>Still loading, holding, or (Preload Location) keeping its cells loaded.</td></tr>\n  <tr><td>Is Pawn Held (Pawn)</td><td>A teleport or first-spawn hold is holding the pawn on this machine.</td></tr>\n  <tr><td>Is Location Loaded (Location, Radius)</td><td>The cells around the location are loaded and active here.</td></tr>\n  <tr><td>Get Location Load Progress, Get Preload Progress, Get Pawn Preload Progress</td><td>0 to 1 (section 7).</td></tr>\n  <tr><td>On Local Preload Started (Pawn, Destination), On Local Preload Finished (Pawn, Moved)</td><td>For fades and loading screens (section 7).</td></tr>\n</table></div>\n<h3 id=\"c\">C++</h3>\n<pre>#include \"StreamingPreloaderSubsystem.h\"\n\nif (UStreamingPreloaderSubsystem* Preloader = UStreamingPreloaderSubsystem::Get(this))\n{\n    FStreamingPreloadOptions Options;          // zero values use the project settings\n    Options.TimeoutSeconds = 45.f;\n    Preloader-&gt;PreloadAndTeleport(Pawn, Destination, Rotation, Options,\n        FOnStreamingPreloadFinished::CreateWeakLambda(this, [](const FStreamingPreloadResult&amp; Result)\n        {\n            // Result.Outcome: Ready, TimedOut, Failed or Cancelled\n        }));\n}</pre>\n<p>Add <code>\"StreamingPreloader\"</code> to your module's dependencies in its Build.cs.</p>",
+   "headings": [
+    {
+     "id": "async-nodes",
+     "text": "Async nodes"
+    },
+    {
+     "id": "streaming-preloader-subsystem-get-world-subsystem",
+     "text": "Streaming Preloader Subsystem (Get World Subsystem)"
+    },
+    {
+     "id": "c",
+     "text": "C++"
+    }
+   ],
+   "summary": "Add \"StreamingPreloader\" to your module's dependencies in its Build.cs."
+  },
+  {
+   "id": "limits",
+   "title": "Limits",
+   "html": "<ul>\n  <li><b>World Partition only.</b> Without World Partition streaming there is nothing to wait for: the nodes complete at\n      once and still stand the pawn on the floor, so the same Blueprint works on every map.</li>\n  <li><b>Runtime PCG</b> and other content generated at runtime is not waited for, only World Partition cells.</li>\n  <li><b>Data Layers</b>: active layers are waited for. Layers that are off aren't loaded (if the floor is in a layer that\n      is off, the floor trace finds nothing and the log says so).</li>\n  <li>Timeouts count real time, not game time: pausing or slow motion doesn't make a hold longer.</li>\n  <li>An installed engine can't build a dedicated server target; dedicated servers were tested uncooked and in Play In Editor.</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"the-player-still-falls-through-after-the-teleport\">The player still falls through after the teleport.</h3>\n<p>Check the log for LogStreamingPreloader. \"timed out\" means the destination wasn't loaded in time: raise the timeout\n(section 8). \"no floor found\" means the trace found nothing under the location: the floor may be more than 2 m above or\n100 m below it (Floor settings), or in a Data Layer that is off.</p>\n<h3 id=\"on-failed-fires-right-away\">On Failed fires right away.</h3>\n<p>The node was called on a client, the pawn was empty, or a newer teleport for the same pawn replaced it. The log says which.</p>\n<h3 id=\"the-client-sees-an-empty-world-after-arriving\">The client sees an empty world after arriving.</h3>\n<p>That happens when only the server loads the destination. Call the node on the server with the player's own pawn, so\nthe plugin also loads it on that player's client.</p>\n<h3 id=\"does-it-change-anything-when-i-don-t-call-it\">Does it change anything when I don't call it?</h3>\n<p>Only the first-spawn hold, which holds a new player pawn while its area isn't loaded (it does nothing when the area is\nloaded). Turn it off with Hold New Player Pawns.</p>\n<h3 id=\"what-does-it-cost\">What does it cost?</h3>\n<p>While nothing is loading, one world-subsystem tick that checks the player controllers. While a preload runs, one\nstreaming source per request on each machine involved.</p>",
+   "headings": [
+    {
+     "id": "the-player-still-falls-through-after-the-teleport",
+     "text": "The player still falls through after the teleport."
+    },
+    {
+     "id": "on-failed-fires-right-away",
+     "text": "On Failed fires right away."
+    },
+    {
+     "id": "the-client-sees-an-empty-world-after-arriving",
+     "text": "The client sees an empty world after arriving."
+    },
+    {
+     "id": "does-it-change-anything-when-i-don-t-call-it",
+     "text": "Does it change anything when I don't call it?"
+    },
+    {
+     "id": "what-does-it-cost",
+     "text": "What does it cost?"
+    }
+   ],
+   "summary": "Check the log for LogStreamingPreloader. \"timed out\" means the destination wasn't loaded in time: raise the timeout (section 8). \"no floor found\" means the trace found nothing under the location: the floor may be more than 2 m above or 100 m below it (Floor settings), or in a Data Layer that is off."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, the net mode (single player, listen server, dedicated server), what you did, what\nhappened, and the LogStreamingPreloader lines from the Output Log. <code>StreamingPreloader.Status</code> prints what is running.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0\">1.0</h3>\n<ul>\n  <li>First release: Preload And Teleport and Preload Location, first-spawn holds for players and AI, load progress,\n      local events, debug view, project settings. Single player, listen and dedicated servers.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0",
+     "text": "1.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0",
+   "html": "<ul>\n  <li>First release: Preload And Teleport and Preload Location, first-spawn holds for players and AI, load progress,\n      local events, debug view, project settings. Single player, listen and dedicated servers.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "date": "2026-11-27"
+  }
+ ],
+ "source": "StreamingPreloader"
+}

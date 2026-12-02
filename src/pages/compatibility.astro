@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { LIVE, KIND } from '../lib/plugins';
+const crumbs: [string, string?][] = [['Home', '/'], ['Compatibility', '/compatibility/']];
+const engines = [...new Set(LIVE.flatMap((p) => p.engines))].sort();
+const plats: [string, string][] = [['Win64', 'Windows'], ['Mac', 'Mac'], ['Linux', 'Linux']];
+---
+<Base title="Engine and platform compatibility" description="Which Unreal Engine versions and platforms each Don Dev plugin supports." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Compatibility" lead="Which engine versions and platforms each plugin supports. Editor plugins are not added to your packaged game." />
+  <section class="band">
+    <div class="wrap">
+      <div class="scroll">
+        <table class="ctab stack">
+          <thead><tr><th scope="col">Plugin</th>{engines.map((e) => <th scope="col">UE {e}</th>)}{plats.map(([, n]) => <th scope="col">{n}</th>)}<th scope="col">Type</th></tr></thead>
+          <tbody>
+            {LIVE.map((p) => (
+              <tr>
+                <td data-l="Plugin"><a href={`/products/${p.slug}/`}>{p.name}</a></td>
+                {engines.map((e) => p.engines.includes(e) ? <td class="y" data-l={`UE ${e}`}>✓<span class="sr-only"> supported</span></td> : <td class="n" data-l={`UE ${e}`}>–<span class="sr-only"> not supported</span></td>)}
+                {plats.map(([k, n]) => p.plats.includes(k) ? <td class="y" data-l={n}>✓<span class="sr-only"> supported</span></td> : <td class="n" data-l={n}>–<span class="sr-only"> not supported</span></td>)}
+                <td data-l="Type">{KIND[p.kind]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="fine">Platforms are the development platforms the editor runs on. Runtime plugins also ship in your packaged game on those platforms.</p>
+    </div>
+  </section>
+</Base>

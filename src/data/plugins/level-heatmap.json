@@ -1,0 +1,390 @@
+{
+ "order": 7,
+ "slug": "level-heatmap",
+ "status": "live",
+ "cats": [
+  "Performance"
+ ],
+ "rel": [
+  "bulk-asset-actions",
+  "replication-debugger"
+ ],
+ "problem": "My level is slow to render",
+ "name": "Level Performance Heatmap",
+ "version": "1.0.1",
+ "fab": "https://www.fab.com/listings/23256eb9-7254-48e9-bb1e-7b45aaad8445",
+ "color": "#FF3B3B",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "See where your level is expensive to render: a top-down grid of estimated draws, triangles, shadowed lights and translucency per cell, World Partition aware, with the top offenders and one-click fixes.",
+ "storeTitle": "Level Performance Heatmap - Draw Call, Triangle, Shadow Light and Translucency Cost Map with One-Click Fixes",
+ "short": "See where your level is expensive to render: a top-down grid of estimated draws, triangles, shadow-casting lights and translucency per cell, shown in a panel and painted onto the level, with 17 plain-language checks and one-click fixes. Scans World Partition maps without loading them. Editor-only, no content, no engine changes.",
+ "shortHtml": "See where your level is expensive to render: a top-down grid of estimated draws, triangles, shadow-casting lights and translucency per cell, shown in a panel and painted onto the level, with 17 plain-language checks and one-click fixes. Scans World Partition maps without loading them. Editor-only, no content, no engine changes.",
+ "intro": [
+  "Your level runs slow in one area, but which actors, and why? Level Performance Heatmap shows you where, explains it in plain language, and fixes most of it in one click."
+ ],
+ "features": [
+  {
+   "h": "Cost map",
+   "p": "The level split into a top-down grid, each cell coloured against your budgets by estimated draws, triangles, Nanite triangles, shadow-casting lights, primitives or translucent sections. In the panel, and in the viewport as a flat grid or painted onto the level itself."
+  },
+  {
+   "h": "17 checks, one-click fixes",
+   "p": "Each cell lists its issues ranked by cost (&quot;16 shadow-casting lights overlap here&quot;), with fixes such as Enable Nanite, Generate LODs, Turn off shadows, Set draw distance and Add Cull Distance Volume. Every fix asks first and undoes with Ctrl+Z."
+  },
+  {
+   "h": "Live",
+   "p": "Move, add, delete or edit actors and the heatmap updates without a rescan."
+  },
+  {
+   "h": "World Partition",
+   "p": "Scans the whole world without loading it (3,339 actors in about 0.1 s in our tests)."
+  },
+  {
+   "h": "Measured, not guessed",
+   "p": "The draw estimate is checked against real draw counts on UE 5.4 to 5.8: within about 10 draws for every hotspot type in our test level."
+  },
+  {
+   "h": "Team-friendly",
+   "p": "Filter the list by check and severity; ignore intended issues with a note, saved in a source-controlled file; budgets shared through Project Settings; CSV export."
+  }
+ ],
+ "groups": [],
+ "setup": "<b>No content, no setup:</b> enable the plugin, open a level, click Heatmap on the level toolbar, then Scan. Editor-only, no engine changes, nothing saved into your levels.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>LevelHeatmap</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "1 (UCLASS; the rest is plain C++ and Slate)"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A, editor-only, not included in packaged games"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "No other plugins required. Draws are an estimate of what each cell contains, not a profiler"
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Enable it in Edit &gt; Plugins and restart. Click Heatmap on the level editor toolbar, or choose Tools &gt; Level Heatmap, then click Scan."
+  ],
+  [
+   "The panel is empty.",
+   "Click Scan: nothing is scanned until you ask. On a World Partition map, Scan covers the whole world, loaded or not. If the list looks short, check the Filter button above it."
+  ],
+  [
+   "Are the draw numbers exact?",
+   "They are an estimate built from what is in each cell, measured per engine version and shadow method. In our test level they are within about 10 draws of the real count for every hotspot type. They leave out costs every view pays (sky, post-process), so compare cells with each other, or one cell before and after a change."
+  ],
+  [
+   "What is the budget?",
+   "A per-cell limit for each metric (default 300 estimated draws, 2 million triangles, 4 shadow-casting lights, 1,000 primitives, 50 translucent sections). A cell turns yellow at half the budget and red at or above it, and issue severity is measured against it. Set a budget to 0 to colour against the worst cell instead."
+  ],
+  [
+   "What does &quot;~&quot; mean?",
+   "That number was read from World Partition data without loading the actor, so instance counts and per-actor overrides are unknown. Click Load this cell to load the cell and see the exact numbers."
+  ],
+  [
+   "Does it work with World Partition?",
+   "Yes. On a World Partition map, Scan covers every actor, loaded or not. Hybrid mode (the default) matched a fully loaded scan in our tests and took about 0.1 s for 3,339 actors. Descriptors only is faster and loads nothing; Load everything is exact and slowest."
+  ],
+  [
+   "Does it work with Nanite, Lumen and virtual shadow maps?",
+   "Yes. Nanite meshes are counted as Nanite triangles at about one draw per material, and the shadow cost follows r.Shadow.Virtual.Enable (or the Shadow Method setting). Lumen doesn&#39;t change the draw estimate. If Nanite is turned off or unsupported, a level-wide issue says so and the meshes are counted by their fallback."
+  ],
+  [
+   "Can I undo a fix?",
+   "Yes. Every fix asks first and is one undo step (Ctrl+Z). Enable Nanite and Generate LODs change the mesh asset: save it to keep the change."
+  ],
+  [
+   "An issue is intended. How do I hide it?",
+   "Click Ignore and choose this actor, every copy of the mesh, this level or every level, and add a note if you like. Ignores are saved in Config/LevelHeatmapIgnore.json, so the team shares them. Click Show next to the ignored count to see them again and un-ignore."
+  ],
+  [
+   "How much does it cost in the editor?",
+   "Nothing runs until you scan. A scan takes milliseconds on a normal level (about 5 ms for 344 actors and 20,000 instances), and after that only changed actors are re-read. The panel shows the last scan time."
+  ],
+  [
+   "Does it change my level or add anything to my project?",
+   "Only when you click a fix and confirm it. The plugin has no content and is editor-only. It writes its settings (DefaultEditor.ini), the ignore file (Config/LevelHeatmapIgnore.json) and a scan cache (Saved/LevelHeatmap)."
+  ],
+  [
+   "Do I need to change my code or Blueprints?",
+   "No. There is nothing to place or call. Everything is in the panel, Project Settings or the console."
+  ],
+  [
+   "Can I run it from scripts or a build machine?",
+   "In the editor console: <code>LevelHeatmap.Scan Mode=Hybrid Csv=&lt;path&gt;</code> writes a CSV and LevelHeatmapCell / LevelHeatmapTop / LevelHeatmapIssue lines to the log. <code>LevelHeatmap.Overlay 0|1|2</code> switches the viewport mode."
+  ],
+  [
+   "Does it need other plugins?",
+   "No, it uses engine modules only. If Bulk Asset Actions is installed, the Browse button&#39;s tooltip mentions it for more bulk fixes; it is not required."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source of the plugin."
+  ],
+  [
+   "How do I get help?",
+   "Email uedondev@gmail.com with your engine version, whether the map uses World Partition, a screenshot of the panel, and the Output Log lines that start with LevelHeatmap."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "See where your level is expensive to render",
+   "sub": "Estimated draws, triangles, lights and translucency per cell, painted onto the level"
+  },
+  {
+   "file": "02_panel.webp",
+   "title": "Every cell explains itself",
+   "sub": "The numbers behind each cell and plain-language issues, ranked by cost"
+  },
+  {
+   "file": "03_after.webp",
+   "title": "One click to fix, and the heatmap updates live",
+   "sub": "Shadows off on 11 overlapping street lights: this cell drops from 65 to 32 draws"
+  },
+  {
+   "file": "04_level.webp",
+   "title": "The whole level, ranked",
+   "sub": "Level-wide checks and every cell issue merged, each with a one-click fix"
+  },
+  {
+   "file": "05_grid.webp",
+   "title": "Grid or projected, right in the viewport",
+   "sub": "A flat heat grid over the level, or the heat painted onto floors, walls and props"
+  },
+  {
+   "file": "06_wp.webp",
+   "title": "Scan a whole World Partition map without loading it",
+   "sub": "Hybrid scan: 3,339 actors, 2 loaded by the scan, 357 ms. Load any cell for the full detail"
+  },
+  {
+   "file": "07_settings.webp",
+   "title": "Your budgets, your rules",
+   "sub": "Project Settings > Plugins > Level Performance Heatmap, saved for the whole team"
+  }
+ ],
+ "guideIntro": "<p>Level Performance Heatmap shows where your level is expensive to render. It splits the level into a top-down grid\n(50 m cells by default) and adds up, for each cell, the estimated draws, triangles, Nanite triangles, primitives,\nshadow-casting lights and translucent sections. You see the result in the <b>Level Heatmap</b> tab and in the level\nviewport. Each cell lists its issues in plain language, ranked by cost, with one-click fixes. The plugin runs 17 checks\n(12 per cell, 5 for the whole level) and scans World Partition maps without loading the whole world.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Level Performance Heatmap</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Level Performance Heatmap</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin is editor-only. It adds no content to your project and is never included in packaged games. It needs no\nother plugins. It writes only three things: its settings (<code>Config/DefaultEditor.ini</code>), the ignore list\n(<code>Config/LevelHeatmapIgnore.json</code>) and a scan cache (<code>Saved/LevelHeatmap/</code>).</p>",
+   "headings": [],
+   "summary": "The plugin is editor-only. It adds no content to your project and is never included in packaged games. It needs no other plugins. It writes only three things: its settings (Config/DefaultEditor.ini), the ignore list (Config/LevelHeatmapIgnore.json) and a scan cache (Saved/LevelHeatmap/)."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Open a level.</li>\n  <li>Click <b>Heatmap</b> on the level editor toolbar (or <b>Tools &gt; Level Heatmap</b>).</li>\n  <li>Click <b>Scan</b>. The grid fills in: dark cells are cheap, yellow cells are at half the budget, red cells are at or over it.</li>\n  <li>Click the reddest cell. The <b>This cell</b> tab shows its numbers and its issues, worst first.</li>\n  <li>Read an issue, then click its fix button (for example <b>Turn off shadows</b>). Confirm, and the cell updates at once. Ctrl+Z undoes it.</li>\n  <li>Under <b>In viewport</b>, pick <b>Grid</b> or <b>Projected</b> to see the heat in the level itself.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> Set your own budgets first (<b>Settings</b> link in the panel). The default draw budget is\n300 per cell. A smaller budget makes cheaper cells show colour and raises issue severities.</p>",
+   "headings": [],
+   "summary": "Tip: Set your own budgets first (Settings link in the panel). The default draw budget is 300 per cell. A smaller budget makes cheaper cells show colour and raises issue severities."
+  },
+  {
+   "id": "the-level-heatmap-panel",
+   "title": "The Level Heatmap panel",
+   "html": "<h3 id=\"top-bar\">Top bar</h3>\n<ul>\n  <li><b>Scan</b> scans the level. On a World Partition map it scans the whole world, loaded or not (see section 7). The arrow next to it has <b>Scan loaded actors only</b> and <b>Scan whole world</b>; hover a greyed-out entry to see why it is unavailable.</li>\n  <li><b>Colour by</b> picks the metric the grid is coloured by: Estimated draws, Triangles, Nanite triangles, Shadow-casting lights, Primitives or Translucent sections.</li>\n  <li><b>In viewport</b>: Off, Grid or Projected (see section 4).</li>\n  <li><b>Settings</b> opens the plugin's Project Settings page. <b>Export CSV</b> saves the cells and their top offenders as two CSV files.</li>\n</ul>\n<h3 id=\"the-grid\">The grid</h3>\n<ul>\n  <li>Left-click a cell to select it. Double-click a cell to move the viewport camera over it.</li>\n  <li>Mouse wheel zooms around the cursor. Right- or middle-drag pans. Right-click without dragging fits the whole level again.</li>\n  <li>Hover a cell for a tooltip with its numbers.</li>\n  <li>Very large levels stay fast: past 2048 cells per side, the zoomed-out view shows the worst cell of each block; zoom in for every cell.</li>\n</ul>\n<h3 id=\"this-cell-whole-level\">This cell / Whole level</h3>\n<p><b>This cell</b> shows the selected cell: each metric with the percentage of its budget, then its issue cards.\n<b>Whole level</b> lists the level-wide checks and every cell issue merged by type and mesh, worst first. On the Whole\nlevel tab, <b>Show cell</b> on a card jumps to the worst cell it was found in.</p>\n<h3 id=\"filter\">Filter</h3>\n<p><b>Filter</b> (top right of the issue list) shows only the checks and severities you tick, for example to hide\n\"Many material slots\" or LOW issues while you work on the big costs. The tab counts follow the filter, and a line under\nthe list says how many issues it hides, with <b>Show all</b> to clear it. The filter is your own view setting, saved\nper user: it isn't shared and doesn't change the grid. To hide an issue for the whole team, use <b>Ignore</b>\n(section 6).</p>\n<p>After a scan, the heatmap updates by itself when you add, move, delete or edit loaded actors, and when you undo.\nYou only need to scan again after changing the cell size, or to refresh actors in unloaded World Partition cells.</p>",
+   "headings": [
+    {
+     "id": "top-bar",
+     "text": "Top bar"
+    },
+    {
+     "id": "the-grid",
+     "text": "The grid"
+    },
+    {
+     "id": "this-cell-whole-level",
+     "text": "This cell / Whole level"
+    },
+    {
+     "id": "filter",
+     "text": "Filter"
+    }
+   ],
+   "summary": "This cell shows the selected cell: each metric with the percentage of its budget, then its issue cards. Whole level lists the level-wide checks and every cell issue merged by type and mesh, worst first. On the Whole level tab, Show cell on a card jumps to the worst cell it was found in."
+  },
+  {
+   "id": "heatmap-in-the-viewport",
+   "title": "Heatmap in the viewport",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Mode</th><th>What you see</th></tr>\n  <tr><td><b>Off</b></td><td>Nothing in the level viewport.</td></tr>\n  <tr><td><b>Grid</b></td><td>Coloured cells drawn flat over the level, visible through geometry. Uses a temporary actor that is never saved.</td></tr>\n  <tr><td><b>Projected</b></td><td>The level itself (floors, walls, props) is tinted by its cell, with cell borders. Uses a temporary post-process effect. The first time, it compiles a small shader. Glass and other translucent surfaces aren't tinted.</td></tr>\n</table></div>\n<p>Both use the metric chosen under <b>Colour by</b>. The strength of the tint is <b>Overlay Opacity</b> in Settings.</p>",
+   "headings": [],
+   "summary": "Both use the metric chosen under Colour by. The strength of the tint is Overlay Opacity in Settings."
+  },
+  {
+   "id": "issues-and-fixes",
+   "title": "Issues and fixes",
+   "html": "<p>Each issue card has a severity (<b>HIGH</b>, <b>MEDIUM</b>, <b>LOW</b>), a title, the estimated cost, a short\nexplanation of why it costs, and buttons. Severity is measured against your budgets: an issue that adds at least 25% of\nthe per-cell draw budget is HIGH, at least 5% is MEDIUM (for triangles: 50% and 10% of the triangle budget).</p>\n\n<h3 id=\"per-cell-checks\">Per-cell checks</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Check</th><th>Reported when</th><th>Fix buttons</th></tr>\n  <tr><td>Large shadowed light radius</td><td>A shadow-casting point, spot or rect light has an attenuation radius above <i>Large Light Radius</i> (20 m).</td><td>Set radius to ..., Turn off shadows</td></tr>\n  <tr><td>Overlapping shadow-casting lights</td><td>More shadow-casting lights reach the cell than the <i>Shadow-casting lights</i> budget (4).</td><td>Turn off shadows</td></tr>\n  <tr><td>Light without max draw distance</td><td>Local lights have no Max Draw Distance.</td><td>Set max draw distance...</td></tr>\n  <tr><td>Small props without draw distance</td><td>At least <i>Min Copies</i> (10) meshes smaller than <i>Small Prop Radius</i> (1.5 m) have no max draw distance.</td><td>Set draw distances...</td></tr>\n  <tr><td>Tiny meshes casting shadows</td><td>At least <i>Min Copies</i> meshes smaller than <i>Tiny Shadow Caster Radius</i> (40 cm) cast shadows.</td><td>Turn off Cast Shadow</td></tr>\n  <tr><td>Translucent copies</td><td>Translucent sections in the cell (they never merge into one draw).</td><td>Open material, Convert to one ISM... (when there are many copies)</td></tr>\n  <tr><td>Many copies</td><td>At least <i>Min Copies</i> separate actors use the same mesh.</td><td>Convert to one ISM...</td></tr>\n  <tr><td>High-poly mesh without Nanite</td><td>A non-Nanite mesh has more LOD0 triangles than <i>High Poly Triangles</i> (20,000).</td><td>Enable Nanite, Generate LODs (when it has none)</td></tr>\n  <tr><td>High-poly mesh without LODs</td><td>A non-Nanite mesh has more triangles than <i>No LOD Triangles</i> (5,000) and only one LOD.</td><td>Generate LODs</td></tr>\n  <tr><td>Many material slots</td><td>A mesh has at least <i>Many Material Slots</i> (6) slots: one draw per slot.</td><td>Open mesh</td></tr>\n  <tr><td>Many skinned sections</td><td>More than <i>Skinned Sections</i> (30) skeletal mesh sections in the cell.</td><td>Select, Focus</td></tr>\n  <tr><td>Large HISM</td><td>A HISM component with many instances (about 20 draws per 10,000 instances, against about 2 for ISM).</td><td>Use ISM...</td></tr>\n</table></div>\n\n<h3 id=\"level-wide-checks\">Level-wide checks</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Check</th><th>Reported when</th><th>Fix buttons</th></tr>\n  <tr><td>No Cull Distance Volume</td><td>The level has small props without a draw distance and no Cull Distance Volume.</td><td>Add Cull Distance Volume...</td></tr>\n  <tr><td>Several shadowed suns</td><td>More than one directional light casts shadows.</td><td>Turn off shadows</td></tr>\n  <tr><td>Sun shadow distance</td><td>Shadow maps only: a sun's Dynamic Shadow Distance is longer than <i>Sun Shadow Distance</i> (200 m).</td><td>Select</td></tr>\n  <tr><td>Nanite off</td><td><code>r.Nanite</code> is 0 or the RHI doesn't support Nanite, so Nanite meshes draw their fallback mesh.</td><td>&#8211;</td></tr>\n  <tr><td>No HLODs</td><td>A World Partition map has no HLODs built.</td><td>&#8211;</td></tr>\n</table></div>\n\n<h3 id=\"what-the-fixes-do\">What the fixes do</h3>\n<p>Every fix asks before it changes anything, says what will change, and is one undo step (Ctrl+Z). Fixes change loaded\nactors only; if some copies are in unloaded World Partition cells, the dialog says so.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Button</th><th>What it does</th></tr>\n  <tr><td>Enable Nanite</td><td>Turns on Nanite for the mesh asset(s). Rebuilds the mesh and marks it modified: save it to keep the change.</td></tr>\n  <tr><td>Generate LODs</td><td>Adds 3 reduced LODs (50%, 25%, 12.5% of the triangles) with automatic screen sizes to the mesh asset(s).</td></tr>\n  <tr><td>Turn off shadows</td><td>Turns off Cast Shadows on the light(s) of this issue.</td></tr>\n  <tr><td>Set radius to ...</td><td>Shrinks the attenuation radius of the light(s). You can change the suggested value before it's applied.</td></tr>\n  <tr><td>Set max draw distance...</td><td>Sets Max Draw Distance on the light(s) to a multiple of their radius (at least 20 m), with a 10% fade.</td></tr>\n  <tr><td>Set draw distances...</td><td>Sets a max draw distance on each mesh component from its size (at least 15 m). Instanced components get an instance cull distance.</td></tr>\n  <tr><td>Turn off Cast Shadow</td><td>Turns off Cast Shadow on the mesh components.</td></tr>\n  <tr><td>Add Cull Distance Volume...</td><td>Adds a Cull Distance Volume around the scanned level with a size &#8594; distance table built from your settings. Tune the table on the volume afterwards.</td></tr>\n  <tr><td>Convert to one ISM... / Use ISM...</td><td>Selects the actors and explains how to merge them into one instanced static mesh (Tools &gt; Merge Actors &gt; Batch) or switch to an ISM component.</td></tr>\n  <tr><td>Open material / Open mesh</td><td>Opens the asset in its editor.</td></tr>\n  <tr><td>Select / Focus / Browse</td><td>Selects the actors in the level, moves the camera to them, or shows the asset(s) in the Content Browser.</td></tr>\n</table></div>",
+   "headings": [
+    {
+     "id": "per-cell-checks",
+     "text": "Per-cell checks"
+    },
+    {
+     "id": "level-wide-checks",
+     "text": "Level-wide checks"
+    },
+    {
+     "id": "what-the-fixes-do",
+     "text": "What the fixes do"
+    }
+   ],
+   "summary": "Each issue card has a severity (HIGH, MEDIUM, LOW), a title, the estimated cost, a short explanation of why it costs, and buttons. Severity is measured against your budgets: an issue that adds at least 25% of the per-cell draw budget is HIGH, at least 5% is MEDIUM (for triangles: 50% and 10% of the triangle budget)."
+  },
+  {
+   "id": "ignoring-issues",
+   "title": "Ignoring issues",
+   "html": "<p>Some issues are intended (a hero light that must cast shadows, for example). Click <b>Ignore</b> on the card and pick\nhow wide the ignore is:</p>\n<ul>\n  <li>For this actor (or these actors)</li>\n  <li>For every copy of this mesh</li>\n  <li>This check in this level</li>\n  <li>This check in every level</li>\n</ul>\n<p><b>Note...</b> adds a short reason for your team. Ignores are saved in <code>Config/LevelHeatmapIgnore.json</code>;\ncheck it in to share it. If the file is read-only under source control, it is checked out for you. The panel shows how\nmany issues are ignored: click <b>Show</b> to list them and <b>Un-ignore</b> to bring one back.</p>",
+   "headings": [],
+   "summary": "Some issues are intended (a hero light that must cast shadows, for example). Click Ignore on the card and pick how wide the ignore is:"
+  },
+  {
+   "id": "world-partition",
+   "title": "World Partition",
+   "html": "<p>On a World Partition map, the editor loads only part of the world. <b>Scan</b> (and <b>Scan whole world</b>) covers every actor, loaded or not, using the <i>World Scan Mode</i> from Settings. <b>Scan loaded actors only</b> covers just what is loaded.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Mode</th><th>How it works</th><th>Use it when</th></tr>\n  <tr><td><b>Hybrid (recommended)</b></td><td>Reads plain static mesh, light and skeletal mesh actors from their World Partition descriptors and the asset registry, and briefly loads only the other actors.</td><td>Almost always. It matched a fully loaded scan in our tests (3,339 actors in about 0.1 s).</td></tr>\n  <tr><td>Descriptors only</td><td>No actors are loaded. Instance counts of ISM/HISM and per-component overrides are unknown.</td><td>Very large worlds where you want the fastest overview.</td></tr>\n  <tr><td>Load everything</td><td>Loads every unloaded actor in batches and releases it. Exact but slowest.</td><td>You need every detail and have time.</td></tr>\n  <tr><td>Loaded actors</td><td>Only what the editor has loaded.</td><td>Instant checks of the area you are working in.</td></tr>\n</table></div>\n<ul>\n  <li>Items read from descriptors show a <b>~</b>. Draw distances, light max draw distance and sun shadow settings are only known for loaded actors, so those checks skip descriptor items.</li>\n  <li><b>Load this cell</b> loads the selected cell's actors as a World Partition loaded region and scans again. Unload it in the World Partition window.</li>\n  <li>If a whole-world scan would load more than <i>Confirm Load Above</i> (5,000) actors, it asks first.</li>\n  <li>With <i>Use Scan Cache</i> on, actors the scan had to load are remembered in <code>Saved/LevelHeatmap/</code>. The next scan only reloads actors whose package changed.</li>\n</ul>",
+   "headings": [],
+   "summary": "On a World Partition map, the editor loads only part of the world. Scan (and Scan whole world) covers every actor, loaded or not, using the World Scan Mode from Settings. Scan loaded actors only covers just what is loaded."
+  },
+  {
+   "id": "how-the-numbers-are-estimated",
+   "title": "How the numbers are estimated",
+   "html": "<p>The plugin doesn't render or profile anything. It reads what is in each cell (meshes, sections, materials,\ninstances, lights) and estimates the draws with a model measured against real renderer draw counts on every supported\nengine version:</p>\n<ul>\n  <li>Identical static draws (same mesh, section and material) merge in the GPU Scene, so copies of one mesh cost about one draw per section, not one per copy.</li>\n  <li>Translucent and skinned sections never merge: every copy is its own draw.</li>\n  <li>ISM costs about 2 draws for 10,000 instances; HISM about 20.</li>\n  <li>Nanite meshes cost about one draw per material.</li>\n  <li>Shadow-casting local lights cost depends on the engine version and shadow method. The model follows <code>r.Shadow.Virtual.Enable</code> (or the <i>Shadow Method</i> setting) and <code>r.Nanite</code>. It is calibrated for the deferred renderer: with forward shading the status line says so, and the numbers are best compared between cells.</li>\n</ul>\n<p>In our test levels the estimate is within about 10 draws of the measured count for every hotspot type, on 5.4 to\n5.8. Use it to find and compare expensive areas. To confirm a final number, use <code>stat RHI</code> or Unreal\nInsights in the running game.</p>",
+   "headings": [],
+   "summary": "The plugin doesn't render or profile anything. It reads what is in each cell (meshes, sections, materials, instances, lights) and estimates the draws with a model measured against real renderer draw counts on every supported engine version:"
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; Level Performance Heatmap.</b> Saved to <code>DefaultEditor.ini</code>,\nso the whole team shares them. Changes to budgets and rules apply at once; a new cell size needs a new scan.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td colspan=\"3\"><b>Scan</b></td></tr>\n  <tr><td>Cell Size</td><td>Size of one grid cell.</td><td>50 m</td></tr>\n  <tr><td>World Scan Mode</td><td>How Scan whole world reads unloaded actors (section 7).</td><td>Hybrid</td></tr>\n  <tr><td>Confirm Load Above</td><td>Ask before a whole-world scan loads more actors than this (0 = never ask).</td><td>5,000</td></tr>\n  <tr><td>Use Scan Cache</td><td>Remember actors loaded by a whole-world scan.</td><td>On</td></tr>\n  <tr><td>Live Update</td><td>Update the heatmap when loaded actors change.</td><td>On</td></tr>\n  <tr><td colspan=\"3\"><b>Cost model</b></td></tr>\n  <tr><td>Shadow Method</td><td>Draw model preset: Auto (from <code>r.Shadow.Virtual.Enable</code>), Virtual shadow maps or Shadow maps.</td><td>Auto</td></tr>\n  <tr><td colspan=\"3\"><b>Display</b></td></tr>\n  <tr><td>Default Metric</td><td>Metric the panel and viewport open with.</td><td>Estimated draws</td></tr>\n  <tr><td>Overlay Opacity</td><td>How strongly the viewport is tinted.</td><td>0.5</td></tr>\n  <tr><td>Top Offenders</td><td>Offenders per cell in the CSV export and the log.</td><td>10</td></tr>\n  <tr><td colspan=\"3\"><b>Issue rules</b></td></tr>\n  <tr><td>Large Light Radius</td><td>Shadow-casting local lights with a bigger radius are reported.</td><td>20 m</td></tr>\n  <tr><td>Small Prop Radius</td><td>Meshes with a smaller bounding radius should have a max draw distance.</td><td>1.5 m</td></tr>\n  <tr><td>Draw Distance Per Radius</td><td>Suggested mesh draw distance = this &#215; bounding radius (at least 15 m).</td><td>150</td></tr>\n  <tr><td>Light Draw Distance Per Radius</td><td>Suggested light max draw distance = this &#215; attenuation radius (at least 20 m).</td><td>4</td></tr>\n  <tr><td>Tiny Shadow Caster Radius</td><td>Meshes with a smaller bounding radius shouldn't cast shadows.</td><td>40 cm</td></tr>\n  <tr><td>Min Copies</td><td>Copies of a mesh in one cell before many copies, small props and tiny shadow casters are reported.</td><td>10</td></tr>\n  <tr><td>High Poly Triangles</td><td>Non-Nanite meshes with more LOD0 triangles are Nanite candidates.</td><td>20,000</td></tr>\n  <tr><td>No LOD Triangles</td><td>Non-Nanite meshes with more triangles and no LODs are reported.</td><td>5,000</td></tr>\n  <tr><td>Many Material Slots</td><td>Meshes with at least this many slots are reported.</td><td>6</td></tr>\n  <tr><td>Skinned Sections</td><td>Skinned sections in one cell before they are reported.</td><td>30</td></tr>\n  <tr><td>Sun Shadow Distance</td><td>Shadow maps only: a longer sun Dynamic Shadow Distance is reported.</td><td>200 m</td></tr>\n  <tr><td colspan=\"3\"><b>Budgets per cell</b> (at or above the budget is red, half of it is yellow; 0 = colour against the worst cell)</td></tr>\n  <tr><td>Estimated draws</td><td></td><td>300</td></tr>\n  <tr><td>Triangles (non-Nanite)</td><td></td><td>2,000,000</td></tr>\n  <tr><td>Nanite triangles</td><td></td><td>0 (relative)</td></tr>\n  <tr><td>Shadow-casting lights</td><td></td><td>4</td></tr>\n  <tr><td>Primitives</td><td></td><td>1,000</td></tr>\n  <tr><td>Translucent sections</td><td></td><td>50</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > Level Performance Heatmap. Saved to DefaultEditor.ini, so the whole team shares them. Changes to budgets and rules apply at once; a new cell size needs a new scan."
+  },
+  {
+   "id": "reference",
+   "title": "Reference",
+   "html": "<h3 id=\"console-commands\">Console commands</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Command</th><th>What it does</th><th>Options (defaults)</th></tr>\n  <tr><td><code>LevelHeatmap.Scan</code></td><td>Scans the editor level, logs the cells and top offenders, and shows the result in the panel.</td><td><code>Mode=Loaded|Desc|LoadBatches|Hybrid</code> (Loaded), <code>Cell=&lt;cm&gt;</code> (setting), <code>Csv=&lt;path&gt;</code>, <code>Top=&lt;n&gt;</code> (5), <code>Overlay=0|1</code> (0), <code>Metric=Draws|Tris|NaniteTris|Lights|Primitives|Translucent</code>, <code>Log=0|1</code> (1), <code>Cache=0|1</code> (0)</td></tr>\n  <tr><td><code>LevelHeatmap.Overlay</code></td><td>Viewport display of the last scan.</td><td><code>0</code> off, <code>1</code> grid, <code>2</code> projected; <code>Metric=...</code></td></tr>\n  <tr><td><code>LevelHeatmap.Model.Shadows</code></td><td>Console variable: overrides the shadow model preset.</td><td><code>-1</code> settings (default), <code>0</code> shadow maps, <code>1</code> virtual shadow maps</td></tr>\n</table></div>\n<h3 id=\"log-lines\">Log lines</h3>\n<p>A console scan writes <code>LevelHeatmapCell:</code>, <code>LevelHeatmapTop:</code> and <code>LevelHeatmapIssue:</code>\nlines to the Output Log (level-wide issues have <code>X=- Y=-</code>), handy for build scripts and comparisons.</p>\n<h3 id=\"files\">Files</h3>\n<div class=\"scroll\"><table>\n  <tr><th>File</th><th>What it holds</th><th>Source control</th></tr>\n  <tr><td><code>Config/DefaultEditor.ini</code></td><td>Settings</td><td>Yes</td></tr>\n  <tr><td><code>Config/LevelHeatmapIgnore.json</code></td><td>Ignored issues and notes</td><td>Yes</td></tr>\n  <tr><td><code>Saved/LevelHeatmap/&lt;map&gt;.json</code></td><td>Scan cache</td><td>No</td></tr>\n</table></div>",
+   "headings": [
+    {
+     "id": "console-commands",
+     "text": "Console commands"
+    },
+    {
+     "id": "log-lines",
+     "text": "Log lines"
+    },
+    {
+     "id": "files",
+     "text": "Files"
+    }
+   ],
+   "summary": "A console scan writes LevelHeatmapCell:, LevelHeatmapTop: and LevelHeatmapIssue: lines to the Output Log (level-wide issues have X=- Y=-), handy for build scripts and comparisons."
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"i-don-t-see-the-heatmap-button\">I don't see the Heatmap button.</h3>\n<p>Check the plugin is enabled in Edit &gt; Plugins and restart. The tab is also under Tools &gt; Level Heatmap.</p>\n<h3 id=\"every-cell-is-the-same-colour\">Every cell is the same colour.</h3>\n<p>The budget may be far above or below your level. Lower or raise it in Settings, or set it to 0 to colour against\nthe worst cell.</p>\n<h3 id=\"projected-mode-shows-nothing-at-first\">Projected mode shows nothing at first.</h3>\n<p>The first use compiles a small shader; wait a few seconds. Glass and other translucent surfaces aren't tinted.</p>\n<h3 id=\"a-world-partition-cell-shows-and-fewer-issues\">A World Partition cell shows ~ and fewer issues.</h3>\n<p>Its items were read from descriptors. Click <b>Load this cell</b> for the full detail.</p>\n<h3 id=\"after-a-fix-the-panel-says-some-numbers-are-from-before-the-fix\">After a fix, the panel says some numbers are from before the fix.</h3>\n<p>The fix changed a mesh that unloaded actors also use. Scan again (or Scan whole world) to refresh them.</p>\n<h3 id=\"the-estimate-doesn-t-match-stat-rhi\">The estimate doesn't match stat RHI.</h3>\n<p>The estimate counts what is in a cell, not what a camera sees, and leaves out engine passes that every view pays\n(sky, post-process, base pass setup). Compare cells with each other, or the same cell before and after a change.</p>\n<h3 id=\"does-it-change-my-level\">Does it change my level?</h3>\n<p>Only when you click a fix and confirm it. Scans and overlays never modify or save anything in the level.</p>",
+   "headings": [
+    {
+     "id": "i-don-t-see-the-heatmap-button",
+     "text": "I don't see the Heatmap button."
+    },
+    {
+     "id": "every-cell-is-the-same-colour",
+     "text": "Every cell is the same colour."
+    },
+    {
+     "id": "projected-mode-shows-nothing-at-first",
+     "text": "Projected mode shows nothing at first."
+    },
+    {
+     "id": "a-world-partition-cell-shows-and-fewer-issues",
+     "text": "A World Partition cell shows ~ and fewer issues."
+    },
+    {
+     "id": "after-a-fix-the-panel-says-some-numbers-are-from-before-the-fix",
+     "text": "After a fix, the panel says some numbers are from before the fix."
+    },
+    {
+     "id": "the-estimate-doesn-t-match-stat-rhi",
+     "text": "The estimate doesn't match stat RHI."
+    },
+    {
+     "id": "does-it-change-my-level",
+     "text": "Does it change my level?"
+    }
+   ],
+   "summary": "Check the plugin is enabled in Edit > Plugins and restart. The tab is also under Tools > Level Heatmap."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, what you did, what happened, and the Output Log lines that start with\n<code>LevelHeatmap</code>. A CSV export of the scan helps too.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-1\">1.0.1</h3>\n<p>Bug fixes:</p>\n<ul>\n  <li><b>Live updates</b> now work as soon as the editor opens. Before, adding, moving or deleting actors could leave the heatmap out of date until you scanned again.</li>\n  <li><b>Turn off shadows</b>, <b>Set radius</b> and <b>Set max draw distance</b> now work on Static and Stationary lights. Before, they did nothing on Static lights (and Set radius also on Stationary lights).</li>\n  <li><b>One-click fixes</b> now update the heatmap even when Live updates is off or Play In Editor is running. After a mesh fix, a whole-world scan no longer shows the mesh's old numbers for unloaded actors.</li>\n  <li><b>Cull Distance Volumes</b> you add, delete or undo now update the &quot;No Cull Distance Volume&quot; check straight away.</li>\n  <li><b>Console commands</b> (<code>LevelHeatmap.Scan</code>, <code>LevelHeatmap.Overlay</code>) typed during Play In Editor now work on the editor level instead of the play session.</li>\n  <li><b>Instanced meshes with no instances</b> no longer count as items, and actors placed extremely far from the origin no longer break the grid.</li>\n  <li><b>CSV export and the ignore file</b> are now always saved as UTF-8. Before, a non-English actor name or note saved them as UTF-16, which some tools and diffs read badly.</li>\n  <li><b>Panel:</b> the Ignore menu and the grid's panning are more robust (no stuck panning after a lost mouse capture).</li>\n</ul>\n<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: per-cell cost heatmap (6 metrics), Grid and Projected viewport modes, 17 checks with one-click fixes and undo, ignore list, World Partition whole-world scan with cache, live updates, CSV export.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7, 5.8 on Windows, macOS and Linux.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-1",
+     "text": "1.0.1"
+    },
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": "Bug fixes:"
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.1",
+   "html": "<p>Bug fixes:</p>\n<ul>\n  <li><b>Live updates</b> now work as soon as the editor opens. Before, adding, moving or deleting actors could leave the heatmap out of date until you scanned again.</li>\n  <li><b>Turn off shadows</b>, <b>Set radius</b> and <b>Set max draw distance</b> now work on Static and Stationary lights. Before, they did nothing on Static lights (and Set radius also on Stationary lights).</li>\n  <li><b>One-click fixes</b> now update the heatmap even when Live updates is off or Play In Editor is running. After a mesh fix, a whole-world scan no longer shows the mesh's old numbers for unloaded actors.</li>\n  <li><b>Cull Distance Volumes</b> you add, delete or undo now update the &quot;No Cull Distance Volume&quot; check straight away.</li>\n  <li><b>Console commands</b> (<code>LevelHeatmap.Scan</code>, <code>LevelHeatmap.Overlay</code>) typed during Play In Editor now work on the editor level instead of the play session.</li>\n  <li><b>Instanced meshes with no instances</b> no longer count as items, and actors placed extremely far from the origin no longer break the grid.</li>\n  <li><b>CSV export and the ignore file</b> are now always saved as UTF-8. Before, a non-English actor name or note saved them as UTF-16, which some tools and diffs read badly.</li>\n  <li><b>Panel:</b> the Ignore menu and the grid's panning are more robust (no stuck panning after a lost mouse capture).</li>\n</ul>",
+   "date": "2026-11-26"
+  },
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: per-cell cost heatmap (6 metrics), Grid and Projected viewport modes, 17 checks with one-click fixes and undo, ignore list, World Partition whole-world scan with cache, live updates, CSV export.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7, 5.8 on Windows, macOS and Linux.</li>\n</ul>",
+   "date": "2026-11-26"
+  }
+ ],
+ "source": "LevelHeatmap"
+}

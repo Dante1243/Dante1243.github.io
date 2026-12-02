@@ -1,0 +1,386 @@
+{
+ "order": 9,
+ "slug": "bulk-asset-actions",
+ "status": "live",
+ "cats": [
+  "Editor"
+ ],
+ "rel": [
+  "team-git",
+  "blueprint-status-scanner"
+ ],
+ "problem": "I need to change a setting on hundreds of assets",
+ "name": "Bulk Asset Actions",
+ "version": "1.0.2",
+ "fab": "https://www.fab.com/listings/0548789b-f1d5-4bc4-8a5a-cf4b0c9ff066",
+ "color": "#FF7A00",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Change settings on hundreds of assets at once, straight from the Content Browser right-click menu. 108 actions, full undo, progress and cancel, and a results log that tells you exactly what changed and what was skipped.",
+ "storeTitle": "Bulk Asset Actions – 108 Right-Click Batch Edits for Textures, Meshes, Materials, Audio & Animation",
+ "short": "Change settings on hundreds of assets at once, straight from the Content Browser right-click menu. 108 actions, full undo, progress and cancel, and a results log that tells you exactly what changed and what was skipped.",
+ "shortHtml": "Change settings on hundreds of assets at once, straight from the Content Browser right-click menu. 108 actions, full undo, progress and cancel, and a results log that tells you exactly what changed and what was skipped.",
+ "intro": [
+  "Stop opening assets one by one. Select them in the Content Browser, right-click, and change the setting on all of them at once.",
+  "<b>Bulk Asset Actions</b> adds 108 actions to the Content Browser&#39;s *Scripted Asset Actions* menu, covering the settings you change most often:"
+ ],
+ "features": [
+  {
+   "h": "Textures",
+   "p": "One-click presets (Normal Map, Mask / linear data, UI, Pixel Art), compression, sRGB, texture group, max size, LOD bias, mips, filtering, tiling, flip green channel (DirectX ↔ OpenGL normals), never stream, virtual texturing."
+  },
+  {
+   "h": "Static Meshes",
+   "p": "Nanite on/off, fallback triangles or relative error, preserve area, generate LODs (with streaming), LOD group, convex collision, collision complexity and preset, remove collision, replace materials, set a material slot, remove unused material slots, lightmap resolution and UV generation, distance field resolution, ray tracing, CPU access."
+  },
+  {
+   "h": "Skeletal Meshes",
+   "p": "Physics / shadow physics asset, number of LODs, post-process Anim Blueprint, Control Rig, replace materials, set a material slot."
+  },
+  {
+   "h": "Materials &amp; Material Instances",
+   "p": "Blend mode, domain, shading model, two-sided, physical material, usage flags (avoid missing shader permutations in packaged builds), Nanite tessellation and displacement; instance parent, scalar / vector / texture / static switch parameters, reset all overrides."
+  },
+  {
+   "h": "Animation",
+   "p": "Looping, play rate, root motion, root lock, additive type, interpolation, bone and curve compression; montage blend in/out, auto blend out, sync group; blend space preview pose."
+  },
+  {
+   "h": "Audio",
+   "p": "Sound class, submix, attenuation, source effects, compression type and quality, loading behavior, virtualization, volume, pitch, looping; cue volume / pitch multipliers."
+  },
+  {
+   "h": "Blueprints",
+   "p": "Re-parent (safely), compile and list the ones with errors, refresh all nodes."
+  },
+  {
+   "h": "Any asset",
+   "p": "Apply a naming convention (SM_, T_, M_, MI_, BP_, WBP_…, customizable in Project Settings), add / remove prefix or suffix, find &amp; replace in names."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "<b>Undo</b> every change with Ctrl+Z (renames work like the Content Browser).",
+    "<b>Only changes what needs changing</b>: assets that already have the value are left alone and aren&#39;t checked out of source control.",
+    "<b>Clear results</b>: a summary after every action, plus a message log listing each skipped or failed asset with the reason and a link to it.",
+    "<b>Validates input</b>: incompatible skeletons, missing parameters, wrong asset types and out-of-range values are skipped with an explanation instead of breaking assets.",
+    "<b>Progress bar and cancel</b> for long runs.",
+    "<b>Source control aware</b>: checks out only the files it modifies."
+   ]
+  }
+ ],
+ "setup": "<b>No content, no setup</b>: the plugin is pure C++. Enable it and the actions appear in the right-click menu. Nothing is added to your project&#39;s content.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>UltimateAssetActionLibrary</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0 (source only)"
+  ],
+  [
+   "Number of C++ classes",
+   "17"
+  ],
+  [
+   "Network replicated",
+   "No (editor-only)"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A (editor-only, not included in packaged games)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Requires the engine&#39;s Editor Scripting Utilities and Control Rig plugins (enabled automatically)."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do the actions appear?",
+   "Select one or more assets in the Content Browser, right-click, and open <b>Scripted Asset Actions</b>. Only the actions for the selected asset types are shown."
+  ],
+  [
+   "I don&#39;t see Scripted Asset Actions or the actions are missing.",
+   "Make sure the plugin is enabled in Edit &gt; Plugins and restart the editor. The actions register a moment after the editor finishes loading, so if you opened the menu right at startup, close and reopen it."
+  ],
+  [
+   "Can I undo a bulk edit?",
+   "Yes. Every action except renaming is one Ctrl+Z, no matter how many assets it changed. Renames work like the Content Browser: they fix references, save the assets and can&#39;t be undone; rename back with Find And Replace In Names or Remove Prefix."
+  ],
+  [
+   "What does &quot;skipped&quot; mean?",
+   "The action didn&#39;t apply to that asset and nothing was changed (for example a Nanite setting on a mesh without Nanite). Click &quot;Show details&quot; in the notification, or open Window &gt; Message Log &gt; Bulk Asset Actions, to see the reason for each asset with a link to it."
+  ],
+  [
+   "Does it work with source control (Perforce, Git, Plastic)?",
+   "Yes. Only files that actually change are checked out. Assets that already have the value are left alone."
+  ],
+  [
+   "Is anything added to my project or packaged game?",
+   "No. The plugin is source only with no content, and it&#39;s an editor module, so nothing is included in packaged builds."
+  ],
+  [
+   "Can I change the naming-convention prefixes?",
+   "Yes, in Project Settings &gt; Plugins &gt; Bulk Asset Actions. Add, remove or change the prefix for any asset type."
+  ],
+  [
+   "How many assets can I run it on?",
+   "Hundreds or thousands. Long runs show a progress bar with a Cancel button (500 textures take well under a second)."
+  ],
+  [
+   "Which engine versions and platforms are supported?",
+   "Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8 on Windows, macOS and Linux."
+  ],
+  [
+   "Does it need other plugins?",
+   "Only the engine&#39;s own Editor Scripting Utilities and Control Rig plugins, which are enabled automatically."
+  ],
+  [
+   "Where do I get help or report a bug?",
+   "Email uedondev@gmail.com with the asset type, the action and what happened (and the Bulk Asset Actions message log if it showed something)."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_menu.webp",
+   "title": "108 bulk actions, one right-click",
+   "sub": "Textures, meshes, materials, animation, audio, Blueprints and more"
+  },
+  {
+   "file": "02_normalmaps.webp",
+   "title": "Fix every texture at once",
+   "sub": "Max size, LOD group, compression, mip settings, streaming and presets"
+  },
+  {
+   "file": "03_rename.webp",
+   "title": "Naming convention, done for you",
+   "sub": "T_, SM_, M_, MI_ and 30+ more prefixes; references are fixed automatically"
+  },
+  {
+   "file": "04_dialog.webp",
+   "title": "Set any value across hundreds of assets",
+   "sub": "Every action asks for its settings first"
+  },
+  {
+   "file": "05_results.webp",
+   "title": "Clear results, every time",
+   "sub": "Changed, already set and skipped assets, each with the reason"
+  },
+  {
+   "file": "06_undo.webp",
+   "title": "Undo-safe and source-control aware",
+   "sub": "34 assets changed, 2 undo steps. Files are only checked out if they change"
+  },
+  {
+   "file": "07_settings.webp",
+   "title": "Your prefixes, your rules",
+   "sub": "Project Settings > Plugins > Bulk Asset Actions"
+  }
+ ],
+ "guideIntro": "<p><b>Bulk Asset Actions</b> lets you change settings on many assets at once, straight from the Content Browser. Select the assets, right-click, and pick an action: 108 actions for textures, static and skeletal meshes, materials and material instances, animations, audio, geometry collections and Blueprints, plus bulk renaming for any asset.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Bulk Asset Actions</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Bulk Asset Actions</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>That's it. The plugin is editor-only: it adds nothing to your project's content and is never included in packaged games. It enables the engine's <i>Editor Scripting Utilities</i> and <i>Control Rig</i> plugins automatically if they're off.</p>",
+   "headings": [],
+   "summary": "That's it. The plugin is editor-only: it adds nothing to your project's content and is never included in packaged games. It enables the engine's Editor Scripting Utilities and Control Rig plugins automatically if they're off."
+  },
+  {
+   "id": "using-an-action",
+   "title": "Using an action",
+   "html": "<ol>\n  <li>In the <b>Content Browser</b>, select one or more assets. You can mix asset types: each action only applies to the types it supports.</li>\n  <li>Right-click the selection and open <b>Scripted Asset Actions</b>.</li>\n  <li>Pick an action. If it has options (for example a texture group or a number of LODs), a small window opens. Set the values and press <b>OK</b>.</li>\n  <li>A progress notification appears. You can <b>Cancel</b> long runs; assets already processed keep their changes.</li>\n</ol>\n<p>Actions are grouped by asset type and category (e.g. <i>Nanite</i>, <i>Collision</i>, <i>Presets</i>), so the menu only shows what applies to your selection.</p>",
+   "headings": [],
+   "summary": "Actions are grouped by asset type and category (e.g. Nanite, Collision, Presets), so the menu only shows what applies to your selection."
+  },
+  {
+   "id": "results-skipped-assets-and-the-message-log",
+   "title": "Results, skipped assets and the message log",
+   "html": "<p>When an action finishes, a notification summarises it, for example:</p>\n<p><code>Set Nanite Enabled: 42 changed, 7 already set, 3 skipped</code></p>\n<ul>\n  <li><b>Changed</b>: the asset was modified.</li>\n  <li><b>Already set</b>: the asset already had that value, so it wasn't touched (not modified, not checked out).</li>\n  <li><b>Skipped</b>: the action doesn't apply to that asset. For example a Nanite setting on a mesh without Nanite, a material slot that doesn't exist, or an animation using an incompatible skeleton.</li>\n  <li><b>Failed</b>: something went wrong. For example an invalid value, or a file that couldn't be checked out.</li>\n</ul>\n<p>If anything was skipped or failed, click <b>Show details</b> in the notification (or open <b>Window &gt; Output Log &gt; Message Log</b> and choose <b>Bulk Asset Actions</b>). Every skipped or failed asset is listed with the reason, and clicking its name takes you to it.</p>",
+   "headings": [],
+   "summary": "When an action finishes, a notification summarises it, for example:"
+  },
+  {
+   "id": "undo-and-source-control",
+   "title": "Undo and source control",
+   "html": "<ul>\n  <li><b>Undo:</b> every action is a single undo step. Press <b>Ctrl+Z</b> to restore all affected assets at once.</li>\n  <li><b>Exception, renaming:</b> rename actions work exactly like renaming in the Content Browser. References are fixed up, redirectors are left behind, the renamed assets are saved right away, and they can't be undone with Ctrl+Z.</li>\n  <li><b>Source control:</b> only assets that actually change are checked out. If a file can't be checked out (for example it's locked by someone else), that asset is reported as failed and left untouched.</li>\n  <li>Changed assets are marked as modified. Save them as usual (<b>File &gt; Save All</b>).</li>\n</ul>\n<p class=\"note\"><b>Tip:</b> try an action on a few assets first, check the result, then run it on the whole folder.</p>",
+   "headings": [],
+   "summary": "Tip: try an action on a few assets first, check the result, then run it on the whole folder."
+  },
+  {
+   "id": "naming-convention-settings",
+   "title": "Naming convention settings",
+   "html": "<p><b>Apply Naming Convention</b> gives each selected asset the standard prefix for its type (for example <code>SM_</code> for static meshes, <code>T_</code> for textures, <code>M_</code> for materials, <code>MI_</code> for material instances, <code>BP_</code> for Blueprints, <code>WBP_</code> for Widget Blueprints).</p>\n<ul>\n  <li>Change the prefixes in <b>Edit &gt; Project Settings &gt; Plugins &gt; Bulk Asset Actions</b>. The most specific asset type wins (a Widget Blueprint uses the Widget Blueprint prefix, not the Blueprint one).</li>\n  <li>Blueprint Interfaces, Function Libraries and Macro Libraries have their own prefixes (<code>BPI_</code>, <code>BPFL_</code>, <code>BPML_</code>).</li>\n  <li>With <b>Replace Wrong Prefix</b> on, a different known prefix is swapped out (a material called <code>T_Rock</code> becomes <code>M_Rock</code>). Only whole prefixes are replaced, never part of a word.</li>\n  <li>Asset types with no prefix in the list are left alone.</li>\n  <li>If the new name is already taken in the same folder, that asset is skipped and listed in the message log.</li>\n</ul>",
+   "headings": [],
+   "summary": "Apply Naming Convention gives each selected asset the standard prefix for its type (for example SM_ for static meshes, T_ for textures, M_ for materials, MI_ for material instances, BP_ for Blueprints, WBP_ for Widget Blueprints)."
+  },
+  {
+   "id": "action-reference",
+   "title": "Action reference",
+   "html": "<p>All 108 actions, grouped by asset type. Values in brackets are the defaults shown in the options window.</p>\n<h3 id=\"any-asset-rename-6\">Any asset (rename) (6)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Add Prefix</b></td><td>Rename</td><td>Adds a prefix to the selected assets (skips ones that already start with it).</td><td>Prefix</td></tr>\r\n<tr><td><b>Add Suffix</b></td><td>Rename</td><td>Adds a suffix to the selected assets (skips ones that already end with it).</td><td>Suffix</td></tr>\r\n<tr><td><b>Apply Naming Convention</b></td><td>Rename</td><td>Gives every selected asset its type&#39;s prefix (SM_, T_, M_, MI_, BP_, WBP_...), set in Project Settings &gt; Plugins &gt; Bulk Asset Actions. &quot;Replace Wrong Prefix&quot; swaps a different known prefix for the right one (T_Rock material -&gt; M_Rock). Like renaming in the Content Browser, renamed assets are saved right away and leave redirectors.</td><td>Replace Wrong Prefix (default true)</td></tr>\r\n<tr><td><b>Find And Replace In Names</b></td><td>Rename</td><td>Replaces text in the names of the selected assets.</td><td>Find, Replace With, Case Sensitive (default false)</td></tr>\r\n<tr><td><b>Remove Prefix</b></td><td>Rename</td><td>Removes a prefix from the selected assets that start with it.</td><td>Prefix</td></tr>\r\n<tr><td><b>Remove Suffix</b></td><td>Rename</td><td>Removes a suffix from the selected assets that end with it.</td><td>Suffix</td></tr>\r\n</table></div>\r\n<h3 id=\"textures-15\">Textures (15)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Compression Settings</b></td><td>Compression</td><td>Sets the compression settings (Default, Normal Map, Masks, Grayscale, HDR, UserInterface2D...) on the selected textures.</td><td>Compression Settings</td></tr>\r\n<tr><td><b>Set Flip Green Channel</b></td><td>Compression</td><td>Flips the green channel of the selected textures (convert normal maps between DirectX and OpenGL).</td><td>Flip Green Channel</td></tr>\r\n<tr><td><b>Set sRGB</b></td><td>Compression</td><td>Turns sRGB on or off on the selected textures. Turn it off for data textures such as masks, roughness and normal maps.</td><td>SRGB</td></tr>\r\n<tr><td><b>Set LOD Bias</b></td><td>Level Of Detail</td><td>Sets the LOD bias of the selected textures. Each step drops one mip level (halves the resolution).</td><td>LOD Bias (default 0)</td></tr>\r\n<tr><td><b>Set Max Texture Size</b></td><td>Level Of Detail</td><td>Sets the maximum in-game resolution of the selected textures. 0 means no limit. Source data is not changed.</td><td>Max Texture Size (default 2048)</td></tr>\r\n<tr><td><b>Set Mip Gen Settings</b></td><td>Level Of Detail</td><td>Sets how mips are generated on the selected textures (FromTextureGroup, NoMipmaps, Sharpen, Blur...).</td><td>Mip Gen Settings</td></tr>\r\n<tr><td><b>Set Never Stream</b></td><td>Level Of Detail</td><td>When enabled, the selected textures are always fully loaded and never use mip streaming.</td><td>Never Stream</td></tr>\r\n<tr><td><b>Set Texture Group</b></td><td>Level Of Detail</td><td>Sets the texture group (World, Character, UI, Effects...) on the selected textures.</td><td>Group</td></tr>\r\n<tr><td><b>Configure As Mask (Linear Data)</b></td><td>Presets</td><td>One click: Masks compression, sRGB off. For packed data (ORM/ARM, roughness, metallic, AO, masks).</td><td>-</td></tr>\r\n<tr><td><b>Configure As Normal Map</b></td><td>Presets</td><td>One click: Normal Map compression, sRGB off, World Normal Map texture group.</td><td>-</td></tr>\r\n<tr><td><b>Configure As Pixel Art</b></td><td>Presets</td><td>One click: nearest filtering, no mips, Pixels2D group, UserInterface2D compression (keeps pixels crisp).</td><td>-</td></tr>\r\n<tr><td><b>Configure As UI</b></td><td>Presets</td><td>One click: UserInterface2D compression, UI texture group, no mips, never stream.</td><td>-</td></tr>\r\n<tr><td><b>Set Filter</b></td><td>Texture</td><td>Sets the filtering (Nearest for pixel art, Bilinear, Trilinear, Default from texture group) of the selected textures.</td><td>Filter</td></tr>\r\n<tr><td><b>Set Tiling (Address Mode)</b></td><td>Texture</td><td>Sets the tiling (Wrap, Clamp, Mirror) on X and Y of the selected 2D textures.</td><td>Address X, Address Y</td></tr>\r\n<tr><td><b>Set Virtual Texture Streaming</b></td><td>Virtual Texturing</td><td>Turns virtual texture streaming on or off on the selected 2D textures. Requires virtual texturing to be enabled in the project settings. Materials sampling these textures must use a matching (virtual / non-virtual) sampler type.</td><td>Virtual Texture Streaming</td></tr>\r\n</table></div>\r\n<h3 id=\"static-meshes-21\">Static Meshes (21)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Allow CPU Access</b></td><td>Advanced</td><td>Keeps the geometry of the selected static meshes readable on the CPU in packaged builds (needed for runtime mesh access).</td><td>Allow CPU Access</td></tr>\r\n<tr><td><b>Generate Convex Collision</b></td><td>Collision</td><td>Replaces the simple collision of the selected static meshes with a convex decomposition. Existing simple collision is removed.</td><td>Hull Count (default 4), Max Hull Verts (default 16), Hull Precision (default 100000)</td></tr>\r\n<tr><td><b>Remove Collision</b></td><td>Collision</td><td>Removes all simple collision shapes from the selected static meshes.</td><td>-</td></tr>\r\n<tr><td><b>Set Collision Complexity</b></td><td>Collision</td><td>Sets the collision complexity (Project Default, Simple And Complex, Use Simple As Complex, Use Complex As Simple) on the selected static meshes.</td><td>Collision Complexity</td></tr>\r\n<tr><td><b>Set Collision Preset</b></td><td>Collision</td><td>Sets the default collision preset (e.g. BlockAll, NoCollision, Pawn, OverlapAllDynamic) of the selected static meshes.</td><td>Collision Profile Name (default BlockAll)</td></tr>\r\n<tr><td><b>Set Distance Field Resolution Scale</b></td><td>Lighting</td><td>Sets the distance field resolution scale (LOD 0 build settings) of the selected static meshes and rebuilds them.</td><td>Resolution Scale (default 1.0)</td></tr>\r\n<tr><td><b>Set Generate Lightmap U Vs</b></td><td>Lighting</td><td>Turns &quot;Generate Lightmap UVs&quot; on or off for every LOD of the selected static meshes and rebuilds them.</td><td>Generate Lightmap U Vs</td></tr>\r\n<tr><td><b>Set Lightmap Resolution</b></td><td>Lighting</td><td>Sets the light map resolution of the selected static meshes.</td><td>Lightmap Resolution (default 64)</td></tr>\r\n<tr><td><b>Set Ray Tracing Enabled</b></td><td>Lighting</td><td>Turns ray tracing support on or off on the selected static meshes.</td><td>Enabled</td></tr>\r\n<tr><td><b>Enable LOD Streaming</b></td><td>LODs</td><td>Makes all LODs of the selected static meshes streamable.</td><td>-</td></tr>\r\n<tr><td><b>Generate LODs</b></td><td>LODs</td><td>Generates LODs (LOD 0 + reductions to 50%, 25%, 12.5%...) on the selected static meshes. 1 = LOD 0 only.</td><td>Number Of LO Ds To Generate (default 4)</td></tr>\r\n<tr><td><b>Generate LODs And Enable Streaming</b></td><td>LODs</td><td>Generates LODs on the selected static meshes and makes them all streamable.</td><td>Number Of LO Ds To Generate (default 4)</td></tr>\r\n<tr><td><b>Set LOD Group</b></td><td>LODs</td><td>Sets the LOD group (e.g. LevelArchitecture, SmallProp, LargeProp, Deco, Vista, Foliage, HighDetail) and rebuilds the LODs of the selected static meshes.</td><td>LOD Group (default SmallProp)</td></tr>\r\n<tr><td><b>Remove Unused Material Slots</b></td><td>Materials</td><td>Removes material slots that no section uses from the selected static meshes (fewer draw calls).</td><td>-</td></tr>\r\n<tr><td><b>Replace Material</b></td><td>Materials</td><td>Replaces every use of one material with another on the selected static meshes (all slots). Leave &quot;Material To Replace&quot; empty to fill empty slots.</td><td>Material To Replace, New Material</td></tr>\r\n<tr><td><b>Set Material On Slot</b></td><td>Materials</td><td>Sets the material of one slot (by index, 0 = first) on the selected static meshes. Meshes without that slot are skipped.</td><td>Slot Index, Material</td></tr>\r\n<tr><td><b>Enable Nanite (Keep All Triangles)</b></td><td>Nanite</td><td>Enables Nanite on the selected static meshes, keeping 100% of the triangles in the fallback mesh.</td><td>-</td></tr>\r\n<tr><td><b>Set Fallback Relative Error</b></td><td>Nanite</td><td>Sets the Nanite fallback mesh to use this relative error (higher = fewer triangles) on the selected Nanite meshes.</td><td>Fallback Relative Error (default 0.3)</td></tr>\r\n<tr><td><b>Set Fallback Triangle Amount</b></td><td>Nanite</td><td>Sets the Nanite fallback mesh to (about) this many triangles on the selected Nanite meshes.</td><td>Fallback Triangle Amount (default 2000)</td></tr>\r\n<tr><td><b>Set Nanite Enabled</b></td><td>Nanite</td><td>Turns Nanite on or off on the selected static meshes, keeping all other Nanite settings.</td><td>Enabled</td></tr>\r\n<tr><td><b>Set Preserve Area</b></td><td>Nanite</td><td>Sets &quot;Preserve Area&quot; (shape preservation) on the selected Nanite meshes. Useful for foliage that thins out in the distance.</td><td>Preserve Area</td></tr>\r\n</table></div>\r\n<h3 id=\"skeletal-meshes-7\">Skeletal Meshes (7)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Post Process Anim Blueprint</b></td><td>Animation</td><td>Sets the post process Animation Blueprint of the skeletal mesh. Meshes whose skeleton isn&#39;t compatible with it are skipped.</td><td>Post Process Anim Blueprint</td></tr>\r\n<tr><td><b>Set Control Rig</b></td><td>Control Rig</td><td>Sets the default animating rig (Control Rig used in Sequencer) of the selected skeletal meshes.</td><td>Control Rig</td></tr>\r\n<tr><td><b>Set Shadow Physics Asset</b></td><td>Lighting</td><td>Sets the shadow physics asset (capsule shadows) of the selected skeletal meshes.</td><td>Shadow Physics Asset</td></tr>\r\n<tr><td><b>Set Number Of LODs</b></td><td>LODs</td><td>Regenerates the selected skeletal meshes with the given number of LODs (using their LOD settings / reduction). Imported LODs are kept.</td><td>Number Of LO Ds (default 4)</td></tr>\r\n<tr><td><b>Replace Material</b></td><td>Materials</td><td>Replaces every use of one material with another on the selected skeletal meshes (all slots). Leave &quot;Material To Replace&quot; empty to fill empty slots.</td><td>Material To Replace, New Material</td></tr>\r\n<tr><td><b>Set Material On Slot</b></td><td>Materials</td><td>Sets the material of one slot (by index, 0 = first) on the selected skeletal meshes. Meshes without that slot are skipped.</td><td>Slot Index, Material</td></tr>\r\n<tr><td><b>Set Physics Asset</b></td><td>Physics</td><td>Sets the physics asset of the selected skeletal meshes.</td><td>Physics Asset</td></tr>\r\n</table></div>\r\n<h3 id=\"materials-9\">Materials (9)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Blend Mode</b></td><td>Base Material</td><td>Changes the blend mode (Opaque, Masked, Translucent, Additive...) of the selected materials.</td><td>New Material Blend Mode</td></tr>\r\n<tr><td><b>Set Domain</b></td><td>Base Material</td><td>Changes the material domain (Surface, Deferred Decal, Light Function, Post Process, User Interface...) of the selected materials.</td><td>New Material Domain</td></tr>\r\n<tr><td><b>Set Physical Material</b></td><td>Base Material</td><td>Sets the physical material of the selected materials.</td><td>New Physical Material</td></tr>\r\n<tr><td><b>Set Shading Model</b></td><td>Base Material</td><td>Changes the shading model (Default Lit, Unlit, Subsurface, Clear Coat...) of the selected materials.</td><td>New Material Shading Model</td></tr>\r\n<tr><td><b>Set Two Sided</b></td><td>Base Material</td><td>Sets whether the selected materials are two-sided.</td><td>Two Sided</td></tr>\r\n<tr><td><b>Set Displacement Settings</b></td><td>Nanite</td><td>Sets the Nanite displacement magnitude (world units) and center (0-1) of the selected materials.</td><td>Magnitude (default 4.0), Center (default 0.5)</td></tr>\r\n<tr><td><b>Set Tessellation Enabled</b></td><td>Nanite</td><td>Turns Nanite tessellation on or off on the selected materials.</td><td>Tessellation Enabled</td></tr>\r\n<tr><td><b>Set Ray Traced Shadows</b></td><td>Shadow</td><td>Sets whether the selected materials cast ray traced shadows.</td><td>Ray Traced Shadows</td></tr>\r\n<tr><td><b>Enable Material Usage</b></td><td>Usage</td><td>Turns on a usage flag (Skeletal Mesh, Instanced Static Meshes, Niagara, Nanite...) on the selected materials and recompiles them. Setting the usages up front avoids missing shader permutations (default material) in packaged builds.</td><td>Usage</td></tr>\r\n</table></div>\r\n<h3 id=\"material-instances-7\">Material Instances (7)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Reset All Parameter Overrides</b></td><td>Parameters</td><td>Removes every parameter override from the selected material instances, so they match their parent again.</td><td>-</td></tr>\r\n<tr><td><b>Set Scalar Parameter</b></td><td>Parameters</td><td>Overrides a scalar parameter on the selected material instances. Instances without a parameter of that name are skipped.</td><td>Parameter Name, Value</td></tr>\r\n<tr><td><b>Set Static Switch Parameter</b></td><td>Parameters</td><td>Overrides a static switch parameter on the selected material instances (recompiles their shaders). Instances without a static switch of that name are skipped.</td><td>Parameter Name, Value</td></tr>\r\n<tr><td><b>Set Texture Parameter</b></td><td>Parameters</td><td>Overrides a texture parameter on the selected material instances. Instances without a parameter of that name are skipped.</td><td>Parameter Name, Value</td></tr>\r\n<tr><td><b>Set Vector Parameter</b></td><td>Parameters</td><td>Overrides a vector (color) parameter on the selected material instances. Instances without a parameter of that name are skipped.</td><td>Parameter Name, Value</td></tr>\r\n<tr><td><b>Set Parent Material</b></td><td>Parent</td><td>Re-parents the selected material instances to the provided material or material instance.</td><td>New Parent</td></tr>\r\n<tr><td><b>Set Physical Material</b></td><td>Physical Material</td><td>Sets the physical material of the selected material instances to the provided one.</td><td>Physical Material To Set</td></tr>\r\n</table></div>\r\n<h3 id=\"animation-sequences-9\">Animation Sequences (9)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Additive Type</b></td><td>Additive</td><td>Sets the additive type of the animation sequence.</td><td>Additive Type</td></tr>\r\n<tr><td><b>Set Bone Compression Settings</b></td><td>Compression</td><td>Sets the bone compression settings on the selected sequences and recompresses them. Leave empty to use the project default.</td><td>Compression Settings</td></tr>\r\n<tr><td><b>Set Curve Compression Settings</b></td><td>Compression</td><td>Sets the curve compression settings on the selected sequences and recompresses them. Leave empty to use the project default.</td><td>Compression Settings</td></tr>\r\n<tr><td><b>Set Interpolation</b></td><td>Playback</td><td>Sets how keys are interpolated (Linear or Step) on the selected sequences.</td><td>Interpolation</td></tr>\r\n<tr><td><b>Set Looping</b></td><td>Playback</td><td>Sets whether the animation sequence is looping or not.</td><td>Looping</td></tr>\r\n<tr><td><b>Set Play Rate</b></td><td>Playback</td><td>Sets the play rate of the animation sequence.</td><td>Play Rate (default 1.0)</td></tr>\r\n<tr><td><b>Set Force Root Lock</b></td><td>Root Motion</td><td>Forces the root bone to stay locked even when root motion is not enabled.</td><td>Force Root Lock</td></tr>\r\n<tr><td><b>Set Root Motion Enabled</b></td><td>Root Motion</td><td>Sets whether root motion is enabled or not on the animation sequence.</td><td>Enabled</td></tr>\r\n<tr><td><b>Set Root Motion Root Lock</b></td><td>Root Motion</td><td>Sets where the root is locked to when root motion is extracted (RefPose, AnimFirstFrame, Zero).</td><td>Root Lock</td></tr>\r\n</table></div>\r\n<h3 id=\"animation-montages-8\">Animation Montages (8)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Blend In Time</b></td><td>Blend Times</td><td>Sets the blend in time (seconds) of the selected montages.</td><td>lend In Time (default 0.25)</td></tr>\r\n<tr><td><b>Set Blend Out Time</b></td><td>Blend Times</td><td>Sets the blend out time (seconds) of the selected montages.</td><td>lend Out Time (default 0.25)</td></tr>\r\n<tr><td><b>Set Enable Auto Blend Out</b></td><td>Blend Times</td><td>Turns automatic blend out at the end of the montage on or off.</td><td>Enable Auto Blend Out (default true)</td></tr>\r\n<tr><td><b>Set Looping</b></td><td>Playback</td><td>Sets whether the selected montages loop.</td><td>Looping</td></tr>\r\n<tr><td><b>Set Play Rate</b></td><td>Playback</td><td>Sets the play rate of the selected montages.</td><td>Play Rate (default 1.0)</td></tr>\r\n<tr><td><b>Set Preview Base Pose</b></td><td>Preview Pose</td><td>Sets the preview base pose of the selected montages.</td><td>Preview Base Pose</td></tr>\r\n<tr><td><b>Set Sync Group</b></td><td>Sync</td><td>Sets the sync group of the selected montages.</td><td>Sync Group</td></tr>\r\n<tr><td><b>Set Sync Slot Index</b></td><td>Sync</td><td>Sets the sync slot index of the selected montages.</td><td>Sync Slot Index</td></tr>\r\n</table></div>\r\n<h3 id=\"blend-spaces-1\">Blend Spaces (1)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Preview Base Pose</b></td><td>Preview Pose</td><td>Sets the preview base pose of the blend space.</td><td>Preview Base Pose</td></tr>\r\n</table></div>\r\n<h3 id=\"sound-waves-13\">Sound Waves (13)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Is Ambisonics</b></td><td>Ambisonics</td><td>Sets whether the selected sound waves are ambisonics.</td><td>Is Ambisonics</td></tr>\r\n<tr><td><b>Set Attenuation</b></td><td>Attenuation</td><td>Sets the attenuation settings of the selected sound waves.</td><td>Attenuation</td></tr>\r\n<tr><td><b>Set Compression Quality</b></td><td>Compression</td><td>Sets the compression quality (1 = smallest file, 100 = best quality) of the selected sound waves. Ignored by PCM and ADPCM.</td><td>Compression Quality (default 40)</td></tr>\r\n<tr><td><b>Set Compression Type</b></td><td>Compression</td><td>Sets the compression type (BinkAudio, ADPCM, PCM, Opus...) of the selected sound waves.</td><td>Compression Type</td></tr>\r\n<tr><td><b>Set Group</b></td><td>Group</td><td>Sets the sound group of the selected sound waves.</td><td>Sound Group</td></tr>\r\n<tr><td><b>Set Loading Behavior</b></td><td>Memory</td><td>Sets when the compressed audio of the selected sound waves is loaded (retain, prime, load on demand...).</td><td>Loading Behavior</td></tr>\r\n<tr><td><b>Set Looping</b></td><td>Playback</td><td>Sets whether the selected sound waves loop.</td><td>Is Looping</td></tr>\r\n<tr><td><b>Set Pitch</b></td><td>Playback</td><td>Sets the pitch of the selected sound waves.</td><td>Pitch (default 1.0)</td></tr>\r\n<tr><td><b>Set Volume</b></td><td>Playback</td><td>Sets the volume of the selected sound waves.</td><td>Volume (default 1.0)</td></tr>\r\n<tr><td><b>Set Sound Class</b></td><td>Sound Class</td><td>Sets the sound class of the selected sound waves.</td><td>Sound Class</td></tr>\r\n<tr><td><b>Set Source Effect Chain</b></td><td>Source Effects</td><td>Sets the source effect chain of the selected sound waves.</td><td>Source Effect Chain</td></tr>\r\n<tr><td><b>Set Base Submix</b></td><td>Submix</td><td>Sets the base submix of the selected sound waves.</td><td>Submix</td></tr>\r\n<tr><td><b>Set Virtualization Mode</b></td><td>Voice Management</td><td>Sets what happens to the selected sound waves when they become inaudible (disabled, restart, play when silent).</td><td>Virtualization Mode</td></tr>\r\n</table></div>\r\n<h3 id=\"sound-cues-6\">Sound Cues (6)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Attenuation</b></td><td>Attenuation</td><td>Sets the attenuation settings of the selected sound cues.</td><td>Attenuation</td></tr>\r\n<tr><td><b>Set Pitch Multiplier</b></td><td>Playback</td><td>Sets the pitch multiplier of the selected sound cues.</td><td>Pitch Multiplier (default 1.0)</td></tr>\r\n<tr><td><b>Set Volume Multiplier</b></td><td>Playback</td><td>Sets the volume multiplier of the selected sound cues.</td><td>Volume Multiplier (default 1.0)</td></tr>\r\n<tr><td><b>Set Sound Class</b></td><td>Sound Class</td><td>Sets the sound class of the selected sound cues.</td><td>Sound Class</td></tr>\r\n<tr><td><b>Set Source Effect Chain</b></td><td>Source Effects</td><td>Sets the source effect chain of the selected sound cues.</td><td>Source Effect Chain</td></tr>\r\n<tr><td><b>Set Base Submix</b></td><td>Submix</td><td>Sets the base submix of the selected sound cues.</td><td>ase Submix</td></tr>\r\n</table></div>\r\n<h3 id=\"geometry-collections-3\">Geometry Collections (3)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Set Clustering Enabled</b></td><td>Clustering</td><td>Turns clustering on or off on the selected geometry collections.</td><td>Enabled</td></tr>\r\n<tr><td><b>Apply Balanced Performance Collision</b></td><td>Performance</td><td>Collision preset balancing accuracy and performance (convex / box / capsule / sphere) on the selected geometry collections.</td><td>-</td></tr>\r\n<tr><td><b>Apply Max Performance Collision</b></td><td>Performance</td><td>Collision preset tuned for maximum performance (box / capsule / sphere, heavily reduced) on the selected geometry collections.</td><td>-</td></tr>\r\n</table></div>\r\n<h3 id=\"blueprints-3\">Blueprints (3)</h3>\r\n<div class=\"scroll\"><table><tr><th>Action</th><th>Group</th><th>What it does</th><th>Options</th></tr>\r\n<tr><td><b>Compile Blueprints</b></td><td>Compile</td><td>Compiles the selected Blueprints and lists any with errors in the results log.</td><td>-</td></tr>\r\n<tr><td><b>Refresh All Nodes</b></td><td>Compile</td><td>Refreshes every node in the selected Blueprints (fixes stale pins after C++ changes), then recompiles them.</td><td>-</td></tr>\r\n<tr><td><b>Set Parent Class</b></td><td>Parent Class</td><td>Re-parents the selected Blueprints to the given class, then refreshes and recompiles them. Blueprints that can&#39;t take that parent (different base type, or it would create a loop) are skipped.</td><td>New Parent Class</td></tr>\r\n</table></div>",
+   "headings": [
+    {
+     "id": "any-asset-rename-6",
+     "text": "Any asset (rename) (6)"
+    },
+    {
+     "id": "textures-15",
+     "text": "Textures (15)"
+    },
+    {
+     "id": "static-meshes-21",
+     "text": "Static Meshes (21)"
+    },
+    {
+     "id": "skeletal-meshes-7",
+     "text": "Skeletal Meshes (7)"
+    },
+    {
+     "id": "materials-9",
+     "text": "Materials (9)"
+    },
+    {
+     "id": "material-instances-7",
+     "text": "Material Instances (7)"
+    },
+    {
+     "id": "animation-sequences-9",
+     "text": "Animation Sequences (9)"
+    },
+    {
+     "id": "animation-montages-8",
+     "text": "Animation Montages (8)"
+    },
+    {
+     "id": "blend-spaces-1",
+     "text": "Blend Spaces (1)"
+    },
+    {
+     "id": "sound-waves-13",
+     "text": "Sound Waves (13)"
+    },
+    {
+     "id": "sound-cues-6",
+     "text": "Sound Cues (6)"
+    },
+    {
+     "id": "geometry-collections-3",
+     "text": "Geometry Collections (3)"
+    },
+    {
+     "id": "blueprints-3",
+     "text": "Blueprints (3)"
+    }
+   ],
+   "summary": "All 108 actions, grouped by asset type. Values in brackets are the defaults shown in the options window."
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"i-don-t-see-scripted-asset-actions-or-the-actions-are-missing\">I don't see Scripted Asset Actions, or the actions are missing</h3>\n<ul>\n  <li>Check the plugin is enabled in <b>Edit &gt; Plugins</b>, and restart the editor.</li>\n  <li>Make sure the selected assets are of a supported type. Actions only appear for their own asset types.</li>\n  <li>The actions register a moment after the editor finishes loading. If the menu was opened immediately at startup, close and reopen it.</li>\n</ul>\n<h3 id=\"an-action-said-skipped-what-does-that-mean\">An action said \"skipped\". What does that mean?</h3>\n<p>The action didn't apply to that asset, and nothing was changed. Click <b>Show details</b> in the notification to see the reason for each asset.</p>\n<h3 id=\"nanite-actions-skip-my-meshes\">Nanite actions skip my meshes</h3>\n<p>Fallback triangles, relative error and preserve area only apply to meshes with Nanite enabled. Run <b>Set Nanite Enabled</b> or <b>Enable Nanite (Keep All Triangles)</b> first.</p>\n<h3 id=\"virtual-texture-streaming-broke-a-material\">Virtual texture streaming broke a material</h3>\n<p>Turning virtual texturing on or off changes how materials must sample the texture (Virtual vs. regular sampler). Enable virtual texturing in <b>Project Settings &gt; Rendering</b>, then update the affected Texture Sample nodes (the material editor shows an error on each one).</p>\n<h3 id=\"why-enable-material-usage-flags\">Why enable material usage flags?</h3>\n<p>If a material is used on, for example, skeletal meshes or instanced meshes without the matching usage flag, packaged builds show the default material. <b>Enable Material Usage</b> sets the flag on many materials at once so the right shaders are compiled.</p>\n<h3 id=\"can-i-undo-a-rename\">Can I undo a rename?</h3>\n<p>No, just like renaming in the Content Browser. Rename the assets back with <b>Find And Replace In Names</b> or <b>Remove Prefix</b>, then right-click the folder and use <b>Update Redirector References</b>.</p>\n<h3 id=\"does-it-work-with-source-control-perforce-git-plastic\">Does it work with source control (Perforce, Git, Plastic)?</h3>\n<p>Yes. Only files that change are checked out. Files that can't be checked out are reported and left untouched.</p>\n<h3 id=\"is-anything-added-to-my-packaged-game\">Is anything added to my packaged game?</h3>\n<p>No. The plugin is an editor module only and isn't included in packaged builds.</p>",
+   "headings": [
+    {
+     "id": "i-don-t-see-scripted-asset-actions-or-the-actions-are-missing",
+     "text": "I don't see Scripted Asset Actions, or the actions are missing"
+    },
+    {
+     "id": "an-action-said-skipped-what-does-that-mean",
+     "text": "An action said \"skipped\". What does that mean?"
+    },
+    {
+     "id": "nanite-actions-skip-my-meshes",
+     "text": "Nanite actions skip my meshes"
+    },
+    {
+     "id": "virtual-texture-streaming-broke-a-material",
+     "text": "Virtual texture streaming broke a material"
+    },
+    {
+     "id": "why-enable-material-usage-flags",
+     "text": "Why enable material usage flags?"
+    },
+    {
+     "id": "can-i-undo-a-rename",
+     "text": "Can I undo a rename?"
+    },
+    {
+     "id": "does-it-work-with-source-control-perforce-git-plastic",
+     "text": "Does it work with source control (Perforce, Git, Plastic)?"
+    },
+    {
+     "id": "is-anything-added-to-my-packaged-game",
+     "text": "Is anything added to my packaged game?"
+    }
+   ],
+   "summary": "The action didn't apply to that asset, and nothing was changed. Click Show details in the notification to see the reason for each asset."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want an action added? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, the action, the asset type, and the lines from the <b>Bulk Asset Actions</b> message log if there are any.</p>",
+   "headings": [],
+   "summary": "Found a bug or want an action added? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-2-bug-fixes\">1.0.2 (bug fixes)</h3>\n<ul>\n  <li><b>Cancel</b> in the progress dialog now stops a run cleanly. Before, cancelling a run also put an engine error (\"Ensure condition failed\") in the Output Log.</li>\n</ul>\n<h3 id=\"1-0-1-bug-fixes\">1.0.1 (bug fixes)</h3>\n<ul>\n  <li><b>Remove Unused Material Slots</b> now keeps the right material on every part of the mesh. Before, removing a slot that came before a used slot could make parts of the mesh show the wrong material or the default grey material.</li>\n  <li><b>Rename actions</b> now apply case-only changes. Apply Naming Convention fixes prefixes with the wrong case (for example sm_Rock becomes SM_Rock), and Find And Replace can change just the case of a name. Before, these were reported as \"already set\" and nothing was renamed.</li>\n  <li><b>Source control:</b> actions now work while Play In Editor is running. Before, with source control enabled, every asset failed during Play In Editor with a misleading \"checked out by someone else\" message.</li>\n</ul>\n<h3 id=\"1-0-0-first-release\">1.0.0 (first release)</h3>\n<ul>\n  <li><b>108 actions</b> for textures, static and skeletal meshes, materials, material instances, animation sequences, montages and blend spaces, sound waves and cues, geometry collections, Blueprints and bulk renaming.</li>\n  <li><b>Undo, progress and cancel</b> for every action, with a results notification and message log. Works with source control.</li>\n  <li><b>Naming convention prefixes</b> you can set in Project Settings.</li>\n  <li><b>Unreal Engine</b> 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-2-bug-fixes",
+     "text": "1.0.2 (bug fixes)"
+    },
+    {
+     "id": "1-0-1-bug-fixes",
+     "text": "1.0.1 (bug fixes)"
+    },
+    {
+     "id": "1-0-0-first-release",
+     "text": "1.0.0 (first release)"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.2",
+   "html": "<ul>\n  <li><b>Cancel</b> in the progress dialog now stops a run cleanly. Before, cancelling a run also put an engine error (\"Ensure condition failed\") in the Output Log.</li>\n</ul>",
+   "date": "2026-11-27"
+  },
+  {
+   "v": "1.0.1",
+   "html": "<ul>\n  <li><b>Remove Unused Material Slots</b> now keeps the right material on every part of the mesh. Before, removing a slot that came before a used slot could make parts of the mesh show the wrong material or the default grey material.</li>\n  <li><b>Rename actions</b> now apply case-only changes. Apply Naming Convention fixes prefixes with the wrong case (for example sm_Rock becomes SM_Rock), and Find And Replace can change just the case of a name. Before, these were reported as \"already set\" and nothing was renamed.</li>\n  <li><b>Source control:</b> actions now work while Play In Editor is running. Before, with source control enabled, every asset failed during Play In Editor with a misleading \"checked out by someone else\" message.</li>\n</ul>",
+   "date": "2026-11-26"
+  },
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li><b>108 actions</b> for textures, static and skeletal meshes, materials, material instances, animation sequences, montages and blend spaces, sound waves and cues, geometry collections, Blueprints and bulk renaming.</li>\n  <li><b>Undo, progress and cancel</b> for every action, with a results notification and message log. Works with source control.</li>\n  <li><b>Naming convention prefixes</b> you can set in Project Settings.</li>\n  <li><b>Unreal Engine</b> 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "date": "2026-11-12"
+  }
+ ],
+ "source": "UltimateAssetActionLibrary"
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+# mockup output (rebuild with mockup/build-data.ps1)
+mockup/data.js
+mockup/img/
+.claude/settings.local.json

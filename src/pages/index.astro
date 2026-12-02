@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Demo from '../components/Demo.astro';
+import { getCollection } from 'astro:content';
+import { LIVE, RELEASES, fmtDate } from '../lib/plugins';
+import { SITE } from '../site.config.mjs';
+import resources from '../data/resources.json';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const updates = RELEASES.slice(0, 6);
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: SITE.url,
+  logo: new URL('/apple-touch-icon.png', SITE.url).href, email: SITE.support, sameAs: [SITE.seller, SITE.github],
+};
+---
+<Base jsonld={[org]}>
+  <section class="band">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Unreal Engine plugins that solve one hard problem well</h1>
+          <p class="lead">C++ plugins for multiplayer, debugging and editor workflows. Every plugin has full docs here and is sold on Fab.</p>
+          <div class="stats"><span><b>{LIVE.length}</b> plugins on Fab</span><span><b>UE 5.4 to 5.8</b></span><span><b>Blueprint and C++</b></span></div>
+        </div>
+        <div class="btns"><a class="btn pri" href="/products/">Browse plugins</a><a class="btn" href="/docs/">Read the docs</a></div>
+      </div>
+      <Demo />
+      <div class="cap"><a href="/products/replicated-ism/"><b>Replicated ISMs</b>: instance changes on the server reach every client, late joiners included</a></div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec"><h2>What are you stuck on?</h2><a href="/products/">All plugins →</a></div>
+      <div class="probs">
+        {LIVE.map((p) => <a href={`/products/${p.slug}/`} style={`--pc:${p.color}`}><span>{p.problem}</span><em>{p.name} →</em></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap">
+      <div class="sec"><h2>Plugins on Fab</h2><a href="/products/">All {LIVE.length} plugins →</a></div>
+      <div class="prods">{LIVE.slice(0, 6).map((p) => <ProductCard p={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="band tight">
+    <div class="wrap two">
+      <div>
+        {posts.length > 0 ? (
+          <>
+            <div class="sec"><h2>Recent posts</h2><a href="/blog/">All posts →</a></div>
+            <div class="posts">
+              {posts.slice(0, 4).map((b) => (
+                <a class="post" href={`/blog/${b.id}/`}><time datetime={b.data.date.toISOString()}>{fmtDate(b.data.date)}</time><div><h3>{b.data.title}</h3><p>{b.data.description}</p></div><div class="tags">{b.data.tags.map((t) => <span class="tag">{t}</span>)}</div></a>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <div class="sec"><h2>Recent updates</h2><a href="/changelog/">What's new →</a></div>
+            <ul class="res">
+              {updates.map((u) => <li><a href={`/products/${u.p.slug}/`}>{u.p.name} {u.v}<time datetime={u.date || undefined}>{fmtDate(u.date)}</time></a></li>)}
+            </ul>
+          </>
+        )}
+      </div>
+      <aside class="side">
+        {resources.length > 0 && <div class="box"><h3>Free resources</h3><p>Extras that aren't on Fab.</p><a class="link" href="/resources/">Browse resources →</a></div>}
+        <div class="box">
+          <h3>Docs for every plugin</h3>
+          <p>Install steps, a quick start, the full reference and troubleshooting, the same guides the Fab listings link to.</p>
+          <a class="link" href="/docs/">Open the docs →</a>
+        </div>
+        <Newsletter />
+      </aside>
+    </div>
+  </section>
+</Base>

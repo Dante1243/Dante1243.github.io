@@ -1,0 +1,346 @@
+{
+ "order": 8,
+ "slug": "blueprint-status-scanner",
+ "status": "live",
+ "cats": [
+  "Debugging",
+  "Editor"
+ ],
+ "rel": [
+  "crash-inspector",
+  "bulk-asset-actions"
+ ],
+ "problem": "Some Blueprints are broken and I don't know which",
+ "name": "Blueprint Status Scanner",
+ "version": "2.0",
+ "fab": "https://www.fab.com/listings/fc98859a-4121-435e-b452-400f8f8f2ee0",
+ "color": "#2F8CFF",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Compile every Blueprint in your project in a background copy of the editor and get one list of the ones with errors, warnings or crashes, with the compiler's messages for each. A Blueprint that crashes the compiler can't take your editor down with it.",
+ "storeTitle": "Blueprint Status Scanner – Find Every Broken Blueprint Without Crashing Your Editor",
+ "short": "Compile every Blueprint in your project in a background copy of the editor and get one list of the ones with errors, warnings or crashes, with the compiler's messages for each. A Blueprint that crashes the compiler can't take your editor down with it.",
+ "shortHtml": "Compile every Blueprint in your project in a background copy of the editor and get one list of the ones with errors, warnings or crashes, with the compiler&#39;s messages for each. A Blueprint that crashes the compiler can&#39;t take your editor down with it.",
+ "intro": [
+  "Broken Blueprints hide until someone opens them, cooks the project or hits them at runtime. <b>Blueprint Status Scanner</b> finds them all in one click and tells you exactly what&#39;s wrong, while you keep working."
+ ],
+ "features": [
+  {
+   "h": "One list of every problem",
+   "p": "Each Blueprint with errors or warnings, its folder, and the compiler&#39;s own messages, plus the related load warnings (missing parent classes, missing assets) that explain them."
+  },
+  {
+   "h": "Safe by design",
+   "p": "The scan runs Unreal&#39;s own <code>CompileAllBlueprints</code> in a separate copy of the editor. Your editor never loads or compiles the Blueprints, so a Blueprint that crashes the compiler only crashes the background copy."
+  },
+  {
+   "h": "Recovers from crashes",
+   "p": "If the background engine crashes, the Blueprint it was compiling is flagged <b>Crashed the engine</b> and the scan restarts with the rest."
+  },
+  {
+   "h": "Live progress",
+   "p": "Results appear as they&#39;re found, with a progress bar, time left and Cancel."
+  },
+  {
+   "h": "Choose what to scan",
+   "p": "Project content, project plugins and/or engine content, with Blueprint counts, and folders to skip."
+  },
+  {
+   "h": "Jump straight to the fix",
+   "p": "Double-click to open a Blueprint, show it in the Content Browser, rescan just the ones you fixed, or copy paths and messages."
+  },
+  {
+   "h": "Filter and search",
+   "p": "Errors, warnings, passed and not scanned, plus search across names and messages. Sortable columns."
+  },
+  {
+   "h": "Share the results",
+   "p": "Copy a plain-text report for a bug ticket or chat, save every result to CSV, or open the full log of the background run."
+  },
+  {
+   "h": "Remembers the last scan",
+   "p": "Results are kept between editor sessions."
+  },
+  {
+   "h": "Works with any content",
+   "p": "Actor, Component, Widget and other Blueprint types, and folder or asset names in any language."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "Nothing is loaded, compiled or saved in your editor. The scan reads the Blueprints as saved on disk, and offers to save modified assets first.",
+    "Runs the background copy at low priority on Windows and Linux, so your editor stays responsive.",
+    "The finish notification has a <b>Show results</b> link, so you can start a scan and forget about it."
+   ]
+  }
+ ],
+ "setup": "<b>No content, no setup</b>: the plugin is pure C++ with a native Slate UI. Enable it and open <b>Tools &gt; Blueprint Status Scanner</b>. Nothing is added to your project&#39;s content.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>BlueprintStatusScanner</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0 (source only)"
+  ],
+  [
+   "Number of C++ classes",
+   "7"
+  ],
+  [
+   "Network replicated",
+   "No (editor-only)"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A (editor-only, not included in packaged games)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "No other plugins needed. Uses the engine&#39;s own CompileAllBlueprints commandlet, which ships with every editor install."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it?",
+   "Tools &gt; Blueprint Status Scanner, or type <code>BlueprintStatusScanner</code> in the console."
+  ],
+  [
+   "Does scanning risk my editor or my assets?",
+   "No. The Blueprints are compiled in a separate background copy of the editor. Your editor doesn&#39;t load or compile them, and nothing is saved or changed."
+  ],
+  [
+   "What happens if a Blueprint crashes the compiler?",
+   "Only the background copy crashes. The scanner marks that Blueprint <b>Crashed the engine</b>, restarts, and finishes the rest. Opening that Blueprint in your editor may crash too, so you&#39;re asked first."
+  ],
+  [
+   "Why does it say &quot;Not scanned&quot;?",
+   "The scan was cancelled or stopped before it reached that Blueprint. Click Scan again, or right-click and Rescan."
+  ],
+  [
+   "What are the grey lines under a Blueprint?",
+   "Other engine warnings logged while that Blueprint loaded, such as a missing parent class or a missing asset. They explain the error but don&#39;t change the result."
+  ],
+  [
+   "I fixed a Blueprint but it still shows the error.",
+   "The scan reads Blueprints as saved on disk. Save the Blueprint, then right-click it and choose Rescan. By default the scanner offers to save modified assets before every scan."
+  ],
+  [
+   "How long does a scan take?",
+   "It depends on the project. The background editor takes a few seconds to start. On our test project, 45 Blueprints took 8 seconds and 331 Blueprints (including engine content) took 1 minute 40 seconds."
+  ],
+  [
+   "Can I use it in CI or on a build machine?",
+   "The scanner drives the engine&#39;s own commandlet, which you can run directly: <code>UnrealEditor-Cmd.exe MyProject.uproject -run=CompileAllBlueprints -unattended -nullrhi</code> (on macOS and Linux, use <code>UnrealEditor</code>). It returns the number of errors and failed loads as its exit code."
+  ],
+  [
+   "Is anything added to my project or packaged game?",
+   "No. The plugin is source only with no content, and it&#39;s an editor module, so nothing is included in packaged builds. Settings and the last results are stored in your project&#39;s Saved folder."
+  ],
+  [
+   "Which engine versions and platforms are supported?",
+   "Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8 on Windows, macOS and Linux."
+  ],
+  [
+   "Does it need other plugins?",
+   "No."
+  ],
+  [
+   "Where do I get help or report a bug?",
+   "Email uedondev@gmail.com with your engine version and what happened. The Log button opens the background run&#39;s full log; attach it if you can."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_results.webp",
+   "title": "Every broken Blueprint in one list",
+   "sub": "45 Blueprints compiled in 8 seconds: 2 errors and 2 warnings, with the compiler's own messages"
+  },
+  {
+   "file": "02_progress.webp",
+   "title": "Live progress, results as they come",
+   "sub": "Compiling 168 of 331 Blueprints, with time left. Problems show up as soon as they're found"
+  },
+  {
+   "file": "03_scope.webp",
+   "title": "Choose what to scan",
+   "sub": "Project content, project plugins or engine content, with Blueprint counts, plus folders to skip"
+  },
+  {
+   "file": "04_actions.webp",
+   "title": "Jump straight to the problem",
+   "sub": "Open the Blueprint, find it in the Content Browser, rescan it or copy its messages"
+  },
+  {
+   "file": "05_export.webp",
+   "title": "Share the results",
+   "sub": "Copy a plain-text report for a bug ticket, or save every result to CSV"
+  },
+  {
+   "file": "06_settings.webp",
+   "title": "Recovers when the compiler crashes",
+   "sub": "Resume After Crash restarts the background scan and flags the Blueprint. Editor Preferences > Plugins"
+  },
+  {
+   "file": "07_menu.webp",
+   "title": "One click from the Tools menu",
+   "sub": "Tools > Blueprint Status Scanner, or the BlueprintStatusScanner console command"
+  }
+ ],
+ "guideIntro": "<p><b>Blueprint Status Scanner</b> compiles every Blueprint in your project and gives you one list of the ones with errors, warnings or crashes, with the compiler's messages for each. The compiling happens in a separate background copy of the editor, so a Blueprint that crashes the compiler can't crash the editor you're working in.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Blueprint Status Scanner</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Blueprint Status Scanner</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin is editor-only and needs no other plugins. It adds nothing to your project's content and is never included in packaged games.</p>",
+   "headings": [],
+   "summary": "The plugin is editor-only and needs no other plugins. It adds nothing to your project's content and is never included in packaged games."
+  },
+  {
+   "id": "running-a-scan",
+   "title": "Running a scan",
+   "html": "<ol>\n  <li>Open <b>Tools &gt; Blueprint Status Scanner</b>, or type <code>BlueprintStatusScanner</code> in the console.</li>\n  <li>Click <b>Scan</b> (or press <b>F5</b> in the scanner).</li>\n  <li>If you have unsaved changes, you're offered to save them first. The scan reads Blueprints <i>as saved on disk</i>.</li>\n  <li>A background copy of the editor starts (a few seconds, longer on big projects), then compiles each Blueprint. The progress bar shows which Blueprint it's on and roughly how long is left. Problems appear in the list as soon as they're found.</li>\n  <li>Keep working while it runs. When it finishes, a notification shows the totals with a <b>Show results</b> link.</li>\n</ol>\n<p><b>Cancel</b> stops the background scan. Results found so far are kept, and the Blueprints it didn't reach are marked <i>Not scanned</i>.</p>\n<p>The last scan's results are saved and shown again the next time you open the scanner, even after restarting the editor.</p>",
+   "headings": [],
+   "summary": "Cancel stops the background scan. Results found so far are kept, and the Blueprints it didn't reach are marked Not scanned."
+  },
+  {
+   "id": "reading-the-results",
+   "title": "Reading the results",
+   "html": "<p>Each row is a Blueprint, with its folder and result. Expand a row to see its messages.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Result</th><th>Meaning</th></tr>\n  <tr><td><b>N errors</b></td><td>The Blueprint failed to compile, or failed to load. The messages are the compiler's own.</td></tr>\n  <tr><td><b>Crashed the engine</b></td><td>The background engine crashed while compiling this Blueprint. See <i>Crash recovery</i>.</td></tr>\n  <tr><td><b>N warnings</b></td><td>The Blueprint compiled, but with warnings.</td></tr>\n  <tr><td><b>Passed</b></td><td>Compiled without errors or warnings.</td></tr>\n  <tr><td><b>Not scanned</b></td><td>The scan was cancelled or stopped before reaching it.</td></tr>\n</table></div>\n<p>Messages under a Blueprint:</p>\n<ul>\n  <li><b>Red and yellow lines</b> are compiler errors and warnings.</li>\n  <li><b>Grey lines</b> are other engine warnings logged while that Blueprint loaded, such as a missing parent class or a missing asset. They usually explain the error, but don't change the result.</li>\n</ul>\n<p><b>Filters and search.</b> The <b>Errors</b>, <b>Warnings</b>, <b>Passed</b> and <b>Not scanned</b> buttons show or hide each kind (Passed is hidden by default). The search box matches Blueprint names, folders and message text. Click a column header to sort.</p>\n<p>The footer shows how many Blueprints are listed out of the total.</p>",
+   "headings": [],
+   "summary": "Each row is a Blueprint, with its folder and result. Expand a row to see its messages."
+  },
+  {
+   "id": "fixing-and-rescanning",
+   "title": "Fixing and rescanning",
+   "html": "<ul>\n  <li><b>Double-click</b> a Blueprint (or select it and press <b>Enter</b>) to open it in the Blueprint editor.</li>\n  <li><b>Right-click</b> for more:\n    <ul>\n      <li><b>Open Blueprint</b></li>\n      <li><b>Show in Content Browser</b></li>\n      <li><b>Rescan</b>: compiles just the selected Blueprints again, for example after you've fixed and saved them.</li>\n      <li><b>Copy path</b> (<b>Ctrl+C</b>) and <b>Copy messages</b></li>\n      <li><b>Expand all</b> / <b>Collapse all</b></li>\n    </ul>\n  </li>\n</ul>\n<p class=\"note\">Save the Blueprint before you rescan it. The scan reads the saved file, not the copy open in your editor.</p>",
+   "headings": [],
+   "summary": "Save the Blueprint before you rescan it. The scan reads the saved file, not the copy open in your editor."
+  },
+  {
+   "id": "crash-recovery",
+   "title": "Crash recovery",
+   "html": "<p>Some broken Blueprints crash the Blueprint compiler. Because the scan runs in a separate process, only the background copy crashes. The scanner then:</p>\n<ol>\n  <li>marks the Blueprint it was compiling as <b>Crashed the engine</b>,</li>\n  <li>starts a new background copy with the Blueprints that are left, and</li>\n  <li>carries on until the scan is complete.</li>\n</ol>\n<p>It restarts up to 10 times per scan by default (<b>Max Crash Recoveries</b> in the settings), and stops if the same Blueprint crashes twice. The status line says how many times the background engine crashed.</p>\n<p>Opening a Blueprint that crashed the engine may crash your editor too, so you're asked before it opens.</p>",
+   "headings": [],
+   "summary": "Some broken Blueprints crash the Blueprint compiler. Because the scan runs in a separate process, only the background copy crashes. The scanner then:"
+  },
+  {
+   "id": "choosing-what-to-scan",
+   "title": "Choosing what to scan",
+   "html": "<p>The <b>Scope</b> menu shows how many Blueprints each area has:</p>\n<ul>\n  <li><b>Project content</b>: the project's Content folder (<code>/Game</code>). On by default.</li>\n  <li><b>Project plugins</b>: plugins in the project's Plugins folder. On by default.</li>\n  <li><b>Engine and engine plugins</b>: Blueprints that ship with the engine. Off by default: slow, and usually nothing you can fix.</li>\n  <li><b>Exclude folders...</b>: opens the settings, where you can list folders to skip (for example <code>/Game/Developers</code>).</li>\n</ul>",
+   "headings": [],
+   "summary": "The Scope menu shows how many Blueprints each area has:"
+  },
+  {
+   "id": "sharing-the-results",
+   "title": "Sharing the results",
+   "html": "<ul>\n  <li><b>Export &gt; Copy report to clipboard</b>: every error and warning as plain text, ready for a bug ticket or chat.</li>\n  <li><b>Export &gt; Save as CSV...</b>: every result and message, for a spreadsheet.</li>\n  <li><b>Log</b>: opens the full log of the last background run. Attach it to support requests.</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Editor Preferences &gt; Plugins &gt; Blueprint Status Scanner</b>, or the gear button in the scanner. Settings are saved for you in this project only, so teammates and other projects aren't affected.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>\n  <tr><td>Project Content / Project Plugins / Engine Content and Engine Plugins</td><td>On / On / Off</td><td>What a scan compiles (same as the Scope menu).</td></tr>\n  <tr><td>Excluded Folders</td><td>None</td><td>Folders the scan skips.</td></tr>\n  <tr><td>Prompt to Save Before Scan</td><td>On</td><td>Offer to save modified assets before scanning, since the scan reads what's on disk.</td></tr>\n  <tr><td>Resume After Crash</td><td>On</td><td>Restart the background scan when it crashes, and flag the Blueprint it was compiling.</td></tr>\n  <tr><td>Max Crash Recoveries</td><td>10</td><td>How many restarts one scan may do.</td></tr>\n  <tr><td>Run at Low Priority</td><td>On</td><td>Run the background engine at low priority so your editor stays responsive (Windows and Linux; on macOS the engine always starts it at normal priority).</td></tr>\n  <tr><td>Capture Load Log</td><td>On</td><td>Show the grey load warnings under each Blueprint.</td></tr>\n  <tr><td>Extra Commandlet Arguments (Advanced)</td><td>Empty</td><td>Extra command-line arguments for the background engine, for special setups.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Editor Preferences > Plugins > Blueprint Status Scanner, or the gear button in the scanner. Settings are saved for you in this project only, so teammates and other projects aren't affected."
+  },
+  {
+   "id": "command-line-and-ci",
+   "title": "Command line and CI",
+   "html": "<p>The scanner drives Unreal's built-in <code>CompileAllBlueprints</code> commandlet. On a build machine you can run it directly:</p>\n<p><code>UnrealEditor-Cmd.exe MyProject.uproject -run=CompileAllBlueprints -unattended -nullrhi</code></p>\n<p>On macOS and Linux, use the <code>UnrealEditor</code> executable with the same arguments.</p>\n<p>It returns the number of errors plus failed loads as its exit code, so a non-zero result can fail the build.</p>",
+   "headings": [],
+   "summary": "The scanner drives Unreal's built-in CompileAllBlueprints commandlet. On a build machine you can run it directly:"
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"i-fixed-a-blueprint-but-it-still-shows-the-error\">I fixed a Blueprint but it still shows the error</h3>\n<p>Save it, then right-click it and choose <b>Rescan</b>. The scan reads the saved file.</p>\n<h3 id=\"the-scan-says-the-background-engine-exited-before-compiling-anything\">The scan says the background engine exited before compiling anything</h3>\n<p>Click <b>Log</b> to see why. Common causes: the project needs its C++ modules built first, or another program is locking project files.</p>\n<h3 id=\"a-blueprint-shows-not-scanned\">A Blueprint shows \"Not scanned\"</h3>\n<p>The scan was cancelled or stopped before reaching it. Scan again, or right-click it and choose <b>Rescan</b>.</p>\n<h3 id=\"the-scan-takes-a-long-time-to-start\">The scan takes a long time to start</h3>\n<p>The background copy of the editor loads your project first, which takes about as long as opening the project headless. Big projects take longer.</p>\n<h3 id=\"does-scanning-change-my-assets\">Does scanning change my assets?</h3>\n<p>No. The scan itself saves and modifies nothing, and your editor never loads the Blueprints for it. The only save is the optional one before a scan, which asks you first.</p>\n<h3 id=\"is-anything-added-to-my-packaged-game\">Is anything added to my packaged game?</h3>\n<p>No. The plugin is an editor module with no content. Its settings and last results are stored in your project's <code>Saved</code> folder.</p>",
+   "headings": [
+    {
+     "id": "i-fixed-a-blueprint-but-it-still-shows-the-error",
+     "text": "I fixed a Blueprint but it still shows the error"
+    },
+    {
+     "id": "the-scan-says-the-background-engine-exited-before-compiling-anything",
+     "text": "The scan says the background engine exited before compiling anything"
+    },
+    {
+     "id": "a-blueprint-shows-not-scanned",
+     "text": "A Blueprint shows \"Not scanned\""
+    },
+    {
+     "id": "the-scan-takes-a-long-time-to-start",
+     "text": "The scan takes a long time to start"
+    },
+    {
+     "id": "does-scanning-change-my-assets",
+     "text": "Does scanning change my assets?"
+    },
+    {
+     "id": "is-anything-added-to-my-packaged-game",
+     "text": "Is anything added to my packaged game?"
+    }
+   ],
+   "summary": "Save it, then right-click it and choose Rescan. The scan reads the saved file."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Email <b>uedondev@gmail.com</b> with your engine version, what you did and what happened. Attach the scan log (the <b>Log</b> button) if you can.</p>",
+   "headings": [],
+   "summary": "Email uedondev@gmail.com with your engine version, what you did and what happened. Attach the scan log (the Log button) if you can."
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"2-0\">2.0</h3>\n<ul>\n  <li>Rewritten from scratch. Blueprints are now compiled in a separate background copy of the editor using the engine's own CompileAllBlueprints, so a broken Blueprint can no longer crash your editor.</li>\n  <li>Crash recovery: a Blueprint that crashes the compiler is flagged and the scan carries on.</li>\n  <li>New native (Slate) interface: live progress and time left, filters and search, sortable columns, right-click actions, rescan selected.</li>\n  <li>Scope menu with Blueprint counts, excluded folders, and settings in Editor Preferences.</li>\n  <li>Copy a text report or save a CSV. Results are kept between editor sessions.</li>\n  <li>Unicode folder and asset names.</li>\n</ul>\n<h3 id=\"1-0\">1.0</h3>\n<ul>\n  <li>First release.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "2-0",
+     "text": "2.0"
+    },
+    {
+     "id": "1-0",
+     "text": "1.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "2.0",
+   "html": "<ul>\n  <li>Rewritten from scratch. Blueprints are now compiled in a separate background copy of the editor using the engine's own CompileAllBlueprints, so a broken Blueprint can no longer crash your editor.</li>\n  <li>Crash recovery: a Blueprint that crashes the compiler is flagged and the scan carries on.</li>\n  <li>New native (Slate) interface: live progress and time left, filters and search, sortable columns, right-click actions, rescan selected.</li>\n  <li>Scope menu with Blueprint counts, excluded folders, and settings in Editor Preferences.</li>\n  <li>Copy a text report or save a CSV. Results are kept between editor sessions.</li>\n  <li>Unicode folder and asset names.</li>\n</ul>",
+   "date": "2026-11-17"
+  },
+  {
+   "v": "1.0",
+   "html": "<ul>\n  <li>First release.</li>\n</ul>",
+   "date": "2026-11-12"
+  }
+ ],
+ "source": "BlueprintErrorScanner"
+}

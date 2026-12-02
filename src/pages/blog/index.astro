@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { getCollection } from 'astro:content';
+import { fmtDate } from '../../lib/plugins';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/']];
+---
+<Base title="Blog" description="How-tos and deep dives on multiplayer, debugging and editor tools in Unreal Engine." crumbs={crumbs} noindex={!posts.length}>
+  <PageHead crumbs={crumbs} title="Blog" lead="How-tos and deep dives on multiplayer, debugging and editor tools in Unreal Engine.">
+    {posts.length > 0 && <a class="btn" href="/rss.xml">RSS feed</a>}
+  </PageHead>
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        {tags.length > 0 && <div class="chips"><a class="chip" href="/blog/" aria-current="page">All</a>{tags.map((t) => <a class="chip" href={`/blog/tags/${encodeURIComponent(t.toLowerCase())}/`}>{t}</a>)}</div>}
+        {posts.length ? (
+          <div class="posts">
+            {posts.map((b) => <a class="post" href={`/blog/${b.id}/`}><time datetime={b.data.date.toISOString()}>{fmtDate(b.data.date)}</time><div><h3>{b.data.title}</h3><p>{b.data.description}</p></div><div class="tags">{b.data.tags.map((t) => <span class="tag">{t}</span>)}</div></a>)}
+          </div>
+        ) : <p class="lead" style="margin:0">The first posts are on the way. Meanwhile, the <a class="link" href="/docs/">docs</a> cover every plugin in detail.</p>}
+      </div>
+      <aside class="side sticky"><Newsletter title="Get new posts by email" /></aside>
+    </div>
+  </section>
+</Base>

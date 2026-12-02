@@ -1,0 +1,323 @@
+{
+ "order": 5,
+ "slug": "online-session-doctor",
+ "status": "live",
+ "cats": [
+  "Multiplayer",
+  "Debugging"
+ ],
+ "rel": [
+  "replication-debugger",
+  "precise-net-clock"
+ ],
+ "problem": "My Steam or EOS sessions don't show up",
+ "name": "Online Session Doctor",
+ "version": "1.0",
+ "fab": "https://www.fab.com/listings/2e17e7e5-c2cf-4235-a0c3-1484a79ad848",
+ "color": "#2F8CFF",
+ "kind": "both",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Find out why your Steam or EOS sessions don't show up: it checks your config, records every create, find and join with the reason it failed, and compares host and client.",
+ "storeTitle": "Online Session Doctor: Steam & EOS Diagnostics - 83 Checks for Sessions That Don't Show Up",
+ "short": "Find out why your Steam or EOS sessions don't show up. It reads your config for the silent mistakes the engine never reports, records every create, find and join with the reason it failed, and compares host and client side by side.",
+ "shortHtml": "Find out why your Steam or EOS sessions don&#39;t show up. It reads your config for the silent mistakes the engine never reports, records every create, find and join with the reason it failed, and compares host and client side by side.",
+ "intro": [
+  "&quot;My sessions don&#39;t show up&quot; almost never comes with an error. The engine falls back to the Null subsystem, drops lobbies from another build id, or ignores a setting, and says so only in a Verbose log line. Online Session Doctor turns those silent failures into a plain explanation with the fix.",
+  "<b>Online Session Doctor</b> adds a panel under <b>Tools &gt; Online Session Doctor</b> and an on-screen overlay for your running game:"
+ ],
+ "features": [
+  {
+   "h": "Config Check",
+   "p": "30 checks on your ini files and command line, no Play needed. Steam: plugin or <code>bEnabled</code> off (the silent fall back to Null), a missing AppID (with the rules that differ between UE 5.4-5.5, 5.6+ and Shipping), the shared test AppID 480 and its <code>MaxSearchResults</code> trap, <code>bRelaunchInSteam</code>, the SteamNetDriver class path that moved in UE 5.8 with no redirect, a Steam net driver entry the engine never uses because BaseEngine.ini&#39;s entry comes first, a Steam net driver with no fallback, and SteamSocketsNetDriver without its plugin. EOS: no login flag, no artifact or no artifact matching <code>DefaultArtifactName</code>, <code>-EpicApp</code> or <code>-EOSArtifactNameOverride</code>, missing or malformed ProductId, SandboxId, DeploymentId, ClientId and encryption key, the old <code>EncryptionKey</code> name that is stripped from packaged builds, settings UE 5.8 removed, and EOSPlus on 5.8. Each finding says why it breaks sessions, what to change, and which ini file and section to edit, with a button that opens the file."
+  },
+  {
+   "h": "Live Monitor",
+   "p": "Records, while the game runs, when the online subsystem is created (and whether it fell back to Null), every CreateSession, StartSession, EndSession, DestroySession, FindSessions and JoinSession completion, session failures, the net driver in use, and network and travel failures. Created sessions are logged with their settings and checked: not advertised, <code>bUsesPresence</code> differing from <code>bUseLobbiesIfAvailable</code>, a LAN match on an online subsystem, no free slots. Failed joins get a cause. It also reads the engine&#39;s own online log lines and explains the known ones (Steam failed to initialise, missing AppID, user not subscribed, creating or joining while a session with the same name still exists, a second search the engine silently ignores, EOS create before login)."
+  },
+  {
+   "h": "Searches explained",
+   "p": "On a Steam search it reports how many raw lobbies Steam returned, how many the engine skipped for another build id or because they could not be read as a session of your game, and says so when all of them were dropped. One call from your find-complete handler adds the rest: hit the <code>MaxSearchResults</code> cap, results from another build id, full sessions, no results, a query without the lobby key (<code>SEARCH_LOBBIES</code>, or <code>SEARCH_PRESENCE</code> on UE 5.4), so it searched servers instead of lobbies, and a LAN query on Steam or EOS."
+  },
+  {
+   "h": "Host vs Client",
+   "p": "Export a snapshot on each machine and compare them: build id, engine version, platform, subsystem, Steam AppID, EOS artifact, net driver, login flags, command-line overrides, and the host session&#39;s settings against the client&#39;s search, including a host lobby the client never asked for. 20 rules, worst difference first."
+  },
+  {
+   "h": "On-screen overlay",
+   "p": "<code>osd.Overlay 1</code> shows the latest events in a compact on-screen panel in Standalone, <code>-game</code> and Development builds, where Steam actually runs (Steam never runs in Play In Editor)."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "Read-only: it never changes your ini files, session settings or project content. A snapshot is written only when you ask.",
+    "Never reads ClientSecret, encryption keys or auth tokens. EOS ids in a snapshot are reduced to short fingerprints that can be compared but not recovered, and only four command-line items are read, so passwords on the command line cannot leak. Engine log lines that mention a secret, token or password are withheld.",
+    "Not built into Shipping: the runtime module is excluded from Shipping builds.",
+    "Needs no Steam or EOS plugin of its own: it only depends on the engine&#39;s Online Subsystem and Online Subsystem Utils plugins."
+   ]
+  }
+ ],
+ "setup": "<b>Enable the plugin, open Tools &gt; Online Session Doctor.</b> The Config Check runs at once. Use Launch Standalone to see Steam sessions, since Steam does not run in the editor.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>OnlineSessionDoctor</code> (Runtime, loads at PostConfigInit, not built in Shipping), <code>OnlineSessionDoctorEditor</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "13 (no UObject classes; plain C++ and Slate widgets)"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Win64, Mac, Linux, in Development builds and other non-Shipping configurations (the runtime module is not included in Shipping builds)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Requires the engine plugins Online Subsystem and Online Subsystem Utils (both ship with the engine)."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Enable it in Edit &gt; Plugins, restart the editor, then open Tools &gt; Online Session Doctor."
+  ],
+  [
+   "Does it change my project or my config files?",
+   "No. It only reads. The &quot;Open file&quot; button opens the ini in your default editor, and a snapshot file is written to Saved/OnlineSessionDoctor only when you choose Export Snapshot."
+  ],
+  [
+   "Why do I see no Steam events in the Live Monitor?",
+   "Steam does not run in Play In Editor. Use Launch Standalone on the Config Check page (or Play &gt; Standalone Game, or a packaged Development build) and turn on <code>osd.Overlay 1</code> to see the events in the game."
+  ],
+  [
+   "Does it work with EOS and Steam together?",
+   "Yes. The Config Check covers both, the monitor records whichever subsystem is active, and the comparison checks the AppID and the EOS artifact on each machine."
+  ],
+  [
+   "Does it support Online Services (OSSv2)?",
+   "Not in this version. It covers Online Subsystem v1 for Steam and EOS, which is still the engine default."
+  ],
+  [
+   "Is anything added to my packaged game?",
+   "Development builds (and other non-Shipping configurations) include the small runtime module that records events. Shipping builds do not include it."
+  ],
+  [
+   "How do I use it in a Shipping project?",
+   "Put the include and the one <code>NoteSearchResults</code> call inside <code>#if !UE_BUILD_SHIPPING</code>, and add the dependency in Build.cs only when <code>Target.Configuration != UnrealTargetConfiguration.Shipping</code>. If you never call the plugin from code, you don&#39;t need to change anything."
+  ],
+  [
+   "Is my EOS client secret or encryption key stored or exported?",
+   "No. They are never read into the monitor or a snapshot. Ids in a snapshot are short fingerprints. Log lines that mention a secret, key, token or password are withheld."
+  ],
+  [
+   "How do I find out why the client can&#39;t see the host?",
+   "On the host, open the Live Monitor and choose Export Snapshot &gt; Export as Host; on the client choose Export as Client, then pick both files on the Host vs Client page and click Compare."
+  ],
+  [
+   "Does it need the Steam or EOS plugins?",
+   "Only if your project uses them. The plugin itself depends only on Online Subsystem and Online Subsystem Utils."
+  ],
+  [
+   "Which engine versions and platforms?",
+   "UE 5.4 to 5.8. Windows is built and tested; Mac and Linux are declared and contain no platform-specific code."
+  ],
+  [
+   "How do I get help or report a bug?",
+   "Email uedondev@gmail.com with your engine version, what you did, what you expected, and the output of <code>osd.Dump</code>."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "Every silent config mistake, explained",
+   "sub": "Steam and EOS: the Config Check reads your ini files and command line, no Play needed"
+  },
+  {
+   "file": "02_eos.webp",
+   "title": "EOS setup mistakes, caught before you play",
+   "sub": "Missing login flags, malformed ids, the old EncryptionKey name, with the exact fix"
+  },
+  {
+   "file": "03_monitor.webp",
+   "title": "Every create, find and join, explained",
+   "sub": "Settings recorded, outcomes in a Status column, bad flags and capped searches flagged"
+  },
+  {
+   "file": "04_steam.webp",
+   "title": "31 lobbies found, none usable. Now you know why.",
+   "sub": "The engine only logs this as warnings: other build ids, lobbies it cannot read, results it dropped"
+  },
+  {
+   "file": "05_compare.webp",
+   "title": "Compare host and client side by side",
+   "sub": "Every setting from both machines, the differences that matter first. No secrets in the snapshots"
+  },
+  {
+   "file": "06_overlay.webp",
+   "title": "On screen in your running game",
+   "sub": "Standalone and Development builds, where Steam really runs: osd.Overlay 1"
+  }
+ ],
+ "guideIntro": "<p>Online Session Doctor finds out why your Steam or EOS sessions don't show up. It checks your ini files and command\r\nline for the silent mistakes the engine never reports, records every session create, find and join while the game runs\r\nand explains why each one failed, and compares a host and a client side by side. It lives in the editor under\r\n<b>Tools &gt; Online Session Doctor</b>, plus an on-screen overlay in your running game.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\r\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Online Session Doctor</b> and click <b>Install to Engine</b> for your engine version.</li>\r\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Online Session Doctor</b> and tick <b>Enabled</b>.</li>\r\n  <li>Restart the editor when asked.</li>\r\n</ol>\r\n<p>The plugin has two modules: a small runtime module that records session events (it is not included in Shipping\r\nbuilds) and an editor module with the panel. It adds no content to your project. It needs the engine plugins\r\n<b>Online Subsystem</b> and <b>Online Subsystem Utils</b>, which ship with Unreal Engine and are enabled for you. It\r\ndoes not need the Steam or EOS plugins itself.</p>",
+   "headings": [],
+   "summary": "The plugin has two modules: a small runtime module that records session events (it is not included in Shipping builds) and an editor module with the panel. It adds no content to your project. It needs the engine plugins Online Subsystem and Online Subsystem Utils, which ship with Unreal Engine and are enabled for you. It does not need the Steam or EOS plugins itself."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\r\n  <li>Open <b>Tools &gt; Online Session Doctor</b>. The <b>Config Check</b> page runs at once and lists every problem it finds in your ini files and command line.</li>\r\n  <li>Fix what it lists. Each item says why it breaks sessions, what to change, and which file and section to edit (the <b>Open file</b> button opens it).</li>\r\n  <li>Click <b>Launch Standalone</b> to run the game in its own process with the overlay on. Steam does not run in Play In Editor, so Steam sessions only appear in Standalone or a packaged Development build.</li>\r\n  <li>Create, find and join a session in your game. The overlay and the <b>Live Monitor</b> page show each step and, for anything wrong, the reason and the fix.</li>\r\n  <li>If the client still can't see the host, export a snapshot on each machine and compare them on the <b>Host vs Client</b> page.</li>\r\n</ol>\r\n<p class=\"note\"><b>Tip:</b> Test with the Steam test AppID 480 by setting <code>SteamDevAppId=480</code> under <code>[OnlineSubsystemSteam]</code>. Everybody on Steam shares it, so your searches return other developers' lobbies; the plugin tells you when that is why your own session is missing.</p>",
+   "headings": [],
+   "summary": "Tip: Test with the Steam test AppID 480 by setting SteamDevAppId=480 under [OnlineSubsystemSteam]. Everybody on Steam shares it, so your searches return other developers' lobbies; the plugin tells you when that is why your own session is missing."
+  },
+  {
+   "id": "config-check",
+   "title": "Config Check",
+   "html": "<p>The Config Check reads the merged engine ini of the open project and the command line. It needs no Play session.\r\nClick <b>Run Check</b> to run it again after editing a file. Findings are listed in a table, errors first (click a column header to sort, use the search box to filter); select one to see why it breaks sessions, the fix, and an <b>Open</b> button for the ini file in the details pane on the right. <b>Copy report</b> copies every finding as text.</p>\r\n<h3 id=\"steam\">Steam</h3>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Finding</th><th>What it means</th></tr>\r\n  <tr><td>Plugin not enabled</td><td>Steam is selected but OnlineSubsystemSteam is off, so the engine falls back to Null.</td></tr>\r\n  <tr><td>bEnabled is not true</td><td>Steam ships disabled. Set <code>bEnabled=true</code> under <code>[OnlineSubsystemSteam]</code>.</td></tr>\r\n  <tr><td>No Steam AppID</td><td>SteamDevAppId is 0 (the engine default). From UE 5.6 a <code>steam_appid.txt</code> next to the executable is enough; UE 5.4 and 5.5 overwrite that file with SteamDevAppId and stop when it is 0. Shipping builds ignore SteamDevAppId: they get the AppID from Steam when launched through it, or from <code>steam_appid.txt</code>.</td></tr>\r\n  <tr><td>Shared test AppID 480</td><td>A note: searches return other people's sessions, and MaxSearchResults (default 1) can be filled by a stranger's session.</td></tr>\r\n  <tr><td>bRelaunchInSteam with AppID 0</td><td>The relaunch through Steam needs a non-zero AppID, so the setting does nothing.</td></tr>\r\n  <tr><td>SteamNetDriver class path</td><td>In UE 5.8 SteamNetDriver moved to <code>/Script/SocketSubsystemSteamIP.SteamNetDriver</code> with no redirect. The old path silently becomes IpNetDriver, so steam.* connections fail. Before 5.8 the path is <code>/Script/OnlineSubsystemSteam.SteamNetDriver</code>.</td></tr>\r\n  <tr><td>Steam GameNetDriver entry never used</td><td>The engine uses the <i>first</i> <code>NetDriverDefinitions</code> entry named GameNetDriver, and BaseEngine.ini already has one (IpNetDriver). A Steam entry added with <code>+</code> lands after it and is ignored. Put <code>!NetDriverDefinitions=ClearArray</code> above your entries.</td></tr>\r\n  <tr><td>No DriverClassNameFallback</td><td>When Steam is not running the Steam driver is unavailable; without a fallback the game has no net driver at all, so hosting and joining fail even by IP.</td></tr>\r\n  <tr><td>SteamSocketsNetDriver without its plugin</td><td>The SteamSockets plugin is off, so the class cannot load and steam.* connections fail.</td></tr>\r\n  <tr><td>GameNetDriver is not a Steam driver</td><td>A warning: sessions can be found but a steam.* address cannot be joined. Fine if you only join by IP.</td></tr>\r\n</table></div>\r\n<p>The plugin-not-enabled findings appear only for the subsystem you selected; a leftover <code>bEnabled=true</code> for an unused subsystem whose plugin is off is ignored.</p>\r\n<h3 id=\"eos\">EOS</h3>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Finding</th><th>What it means</th></tr>\r\n  <tr><td>Neither bUseEAS nor bUseEOSConnect</td><td>EOS never logs in, so CreateSession reports success and fails later with no reason.</td></tr>\r\n  <tr><td>No artifact, or none matches the name</td><td>The artifact is picked from <code>-EpicApp=</code>, then <code>-EOSArtifactNameOverride=</code> (which win over the ini), then <code>DefaultArtifactName</code>; an artifact with an empty name is the fallback.</td></tr>\r\n  <tr><td>Missing or malformed ProductId, SandboxId, DeploymentId, ClientId</td><td>A typo or stray space makes EOS reject the product or client. Only names and formats are checked; values are never shown.</td></tr>\r\n  <tr><td>Old EncryptionKey name</td><td>EncryptionKey is stripped from packaged builds, so EOS works in the editor and fails in a packaged game. Use <code>ClientEncryptionKey</code>.</td></tr>\r\n  <tr><td>ClientSecret is set</td><td>A note: it ships inside packaged builds. Use a client policy that cannot do anything dangerous.</td></tr>\r\n  <tr><td>bShouldEnforceBeingLaunchedByEGS, EOSPlus, old keys</td><td>Settings UE 5.8 removed or no longer reads.</td></tr>\r\n</table></div>\r\n<h3 id=\"general\">General</h3>\r\n<p>If <code>DefaultPlatformService</code> is empty or <code>Null</code>, the plugin warns that only LAN sessions on the same network can be found.</p>",
+   "headings": [
+    {
+     "id": "steam",
+     "text": "Steam"
+    },
+    {
+     "id": "eos",
+     "text": "EOS"
+    },
+    {
+     "id": "general",
+     "text": "General"
+    }
+   ],
+   "summary": "The Config Check reads the merged engine ini of the open project and the command line. It needs no Play session. Click Run Check to run it again after editing a file. Findings are listed in a table, errors first (click a column header to sort, use the search box to filter); select one to see why it breaks sessions, the fix, and an Open button for the ini file in the details pane on the right. Copy report copies every finding as text."
+  },
+  {
+   "id": "live-monitor-and-overlay",
+   "title": "Live Monitor and overlay",
+   "html": "<p>The monitor starts with the plugin and records:</p>\r\n<ul>\r\n  <li>when each online subsystem is created, and an error when you asked for Steam or EOS but got Null;</li>\r\n  <li>the completion of CreateSession, StartSession, EndSession, DestroySession, FindSessions and JoinSession, and session failures;</li>\r\n  <li>for each created session its settings, with warnings for a session that is not advertised, <code>bUsesPresence</code> differing from <code>bUseLobbiesIfAvailable</code>, a LAN match on an online subsystem, or no connection slots;</li>\r\n  <li>a cause for each failed join (session full, session gone, no address, already in session);</li>\r\n  <li>the GameNetDriver class, and network and travel failures;</li>\r\n  <li>the engine's own online log lines (LogOnline, LogSteam, LogEOS), explained when known: Steam failing to start, a missing AppID, an account that does not own the game, CreateSession or JoinSession while a session with the same name still exists, a second FindSessions while one is running (the engine ignores it), and an EOS CreateSession before the user logged in.</li>\r\n</ul>\r\n<p>Inside the editor, Steam never starts (on purpose), so with Steam configured the editor's own subsystem is Null. That is shown as a note, not an error; the errors start in Standalone and packaged games.</p>\r\n<p>Identical events seen close together are merged into one with a count, for example <i>(x26)</i>.</p>\r\n<p>The <b>Live Monitor</b> page lists events newest first (Time, Source, Status, Message) and updates by itself. The Status column shows the outcome of each call: ok, FAILED, SessionIsFull and so on. Select an event to see its settings, the engine's own log line and what to do in the details pane on the right. The Errors / Warnings / Notes boxes and the search box filter the list; <b>Record</b> pauses recording, <b>Clear</b> forgets the events and <b>Copy log</b> copies them as plain text.</p>\r\n<p><b>Overlay.</b> Type <code>osd.Overlay 1</code> in the console of a running game to show the latest events on screen (errors and warnings in colour, with the cause below). <code>osd.Overlay.Lines</code> sets how many show (default 8) and <code>osd.Overlay.Scale</code> makes it bigger or smaller. <b>Launch Standalone</b> on the Config Check page starts the game with the overlay already on.</p>\r\n<p class=\"note\"><b>Steam and the editor:</b> the Steam subsystem is disabled in Play In Editor unless the game runs with <code>-game</code>. Use <b>Play &gt; Standalone Game</b>, <b>Launch Standalone</b>, or a packaged Development build.</p>",
+   "headings": [],
+   "summary": "The monitor starts with the plugin and records:"
+  },
+  {
+   "id": "explaining-steam-searches",
+   "title": "Explaining Steam searches",
+   "html": "<p>On a Steam search the monitor reports how many raw lobbies Steam returned, how many the engine skipped because they came from another build id, how many it could not read as a session of your game, and says so when all of them were dropped.</p>\r\n<p>The engine never passes a search's results to any delegate. To also see why a result list is empty or capped, call this once from your find-complete handler:</p>\r\n<pre>#if !UE_BUILD_SHIPPING\r\n#include \"OsdSessionMonitorApi.h\"\r\n#endif\r\n\r\nvoid UMyGame::OnFindSessionsComplete(bool bSuccess)\r\n{\r\n#if !UE_BUILD_SHIPPING\r\n    OnlineSessionDoctor::NoteSearchResults(*SessionSearch);\r\n#endif\r\n    // ... your code\r\n}</pre>\r\n<p>It then reports a search that stopped at <code>MaxSearchResults</code> (default 1), results created by another build id, full sessions, and an empty list. For an empty list it also checks the query itself:</p>\r\n<ul>\r\n  <li><b>No lobby key.</b> Steam and EOS only search lobbies (the sessions players host) when the query asks for them: <code>SEARCH_LOBBIES</code>, or <code>SEARCH_PRESENCE</code> on UE 5.4 with Steam (5.5 and 5.6 accept either). Without it Steam searches dedicated servers and EOS searches EOS sessions, so a hosted lobby never comes back.</li>\r\n  <li><b>LAN search on Steam or EOS.</b> <code>bIsLanQuery=true</code> only finds LAN sessions on the local network.</li>\r\n  <li><b>Called too early.</b> A search that has not finished yet is reported as such instead of as empty: call it from the completion handler.</li>\r\n</ul>\r\n<p>The subsystem name is optional; without it the plugin uses the subsystem that actually ran (Null in the editor even when Steam is configured).</p>",
+   "headings": [],
+   "summary": "On a Steam search the monitor reports how many raw lobbies Steam returned, how many the engine skipped because they came from another build id, how many it could not read as a session of your game, and says so when all of them were dropped."
+  },
+  {
+   "id": "host-vs-client",
+   "title": "Host vs Client",
+   "html": "<ol>\r\n  <li>On the host, open the <b>Live Monitor</b> page and choose <b>Export Snapshot &gt; Export as Host</b>.</li>\r\n  <li>On the client choose <b>Export Snapshot &gt; Export as Client</b>. Snapshots are written to <code>Saved/OnlineSessionDoctor/Snapshot_&lt;role&gt;.json</code>.</li>\r\n  <li>Copy both files to one machine. On the <b>Host vs Client</b> page pick the two files with <b>Host...</b> and <b>Client...</b>; the comparison runs as soon as both are picked.</li>\r\n</ol>\r\n<p>A snapshot holds the build id, engine version and platform, the configured and active subsystems, the Steam AppID, the EOS artifact (as fingerprints), the GameNetDriver, login flags, the command-line overrides, the host's last created session settings, the client's last search, and the rule ids of the Config Check. The comparison lists differences worst first: different build ids, engine versions, subsystems, AppIDs, EOS artifacts or net drivers; a host session that is not advertised or has no slots; a LAN mismatch; a host lobby that the client searched for without the lobby key; a client search that hit its cap; and Config Check errors on either side. The GameNetDriver is the one the engine really uses (the first GameNetDriver entry).</p>",
+   "headings": [],
+   "summary": "A snapshot holds the build id, engine version and platform, the configured and active subsystems, the Steam AppID, the EOS artifact (as fingerprints), the GameNetDriver, login flags, the command-line overrides, the host's last created session settings, the client's last search, and the rule ids of the Config Check. The comparison lists differences worst first: different build ids, engine versions, subsystems, AppIDs, EOS artifacts or net drivers; a host session that is not advertised or has no slots; a LAN mismatch; a host lobby that the client searched for without the lobby key; a client search that hit its cap; and Config Check errors on either side. The GameNetDriver is the one the engine really uses (the first GameNetDriver entry)."
+  },
+  {
+   "id": "console-commands-and-variables",
+   "title": "Console commands and variables",
+   "html": "<div class=\"scroll\"><table>\r\n  <tr><th>Name</th><th>What it does</th></tr>\r\n  <tr><td><code>osd.Panel [0|1|2] [hostFile clientFile]</code></td><td>Opens the panel on Config Check (0), Live Monitor (1) or Host vs Client (2; with two files it compares them).</td></tr>\r\n  <tr><td><code>osd.Dump</code></td><td>Prints every recorded event to the log.</td></tr>\r\n  <tr><td><code>osd.Clear</code></td><td>Forgets the recorded events.</td></tr>\r\n  <tr><td><code>osd.Snapshot.Export [role] [file]</code></td><td>Writes this machine's snapshot as JSON.</td></tr>\r\n  <tr><td><code>osd.Snapshot.Compare hostFile clientFile</code></td><td>Compares two snapshots and prints the differences. File names must not contain spaces or commas.</td></tr>\r\n  <tr><td><code>osd.Monitor.Enabled</code> (1)</td><td>0 stops recording events.</td></tr>\r\n  <tr><td><code>osd.Overlay</code> (0)</td><td>1 shows the on-screen overlay.</td></tr>\r\n  <tr><td><code>osd.Overlay.Lines</code> (8)</td><td>Number of events the overlay shows.</td></tr>\r\n  <tr><td><code>osd.Overlay.Scale</code> (1)</td><td>Size of the overlay (0.5 to 3). Raise it on 4K screens.</td></tr>\r\n</table></div>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "using-it-in-a-shipping-project",
+   "title": "Using it in a Shipping project",
+   "html": "<p>The runtime module is not built in Shipping. If your own code calls the plugin (<code>NoteSearchResults</code>, <code>ExportSnapshot</code>), wrap the include and the calls in <code>#if !UE_BUILD_SHIPPING</code> and add the dependency in your Build.cs only for other configurations:</p>\r\n<pre>if (Target.Configuration != UnrealTargetConfiguration.Shipping)\r\n{\r\n    PrivateDependencyModuleNames.Add(\"OnlineSessionDoctor\");\r\n}</pre>\r\n<p>If your code never calls the plugin, you don't need to change anything.</p>",
+   "headings": [],
+   "summary": "The runtime module is not built in Shipping. If your own code calls the plugin (NoteSearchResults, ExportSnapshot), wrap the include and the calls in #if !UE_BUILD_SHIPPING and add the dependency in your Build.cs only for other configurations:"
+  },
+  {
+   "id": "privacy",
+   "title": "Privacy",
+   "html": "<ul>\r\n  <li>The plugin only reads. It never changes your ini files, session settings or content.</li>\r\n  <li>It never reads ClientSecret, encryption keys or auth tokens. Engine log lines that mention a secret, key, token or password are withheld from the monitor.</li>\r\n  <li>In a snapshot, the EOS ProductId, SandboxId, DeploymentId and ClientId are reduced to 8-character fingerprints. Equal ids give equal fingerprints; the ids cannot be recovered.</li>\r\n  <li>Only <code>-game</code>, <code>-NOSTEAM</code>, <code>-EpicApp=</code> and <code>-EOSArtifactNameOverride=</code> are read from the command line.</li>\r\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"the-live-monitor-shows-no-steam-events\">The Live Monitor shows no Steam events.</h3>\r\n<p>Steam does not run in Play In Editor. Run Standalone (<b>Launch Standalone</b>) or a packaged Development build, with the Steam client running.</p>\r\n<h3 id=\"the-config-check-says-default-online-subsystem-is-null-but-i-use-steam\">The Config Check says \"default online subsystem is Null\" but I use Steam.</h3>\r\n<p>Set <code>DefaultPlatformService=Steam</code> under <code>[OnlineSubsystem]</code> and <code>bEnabled=true</code> under <code>[OnlineSubsystemSteam]</code> in DefaultEngine.ini.</p>\r\n<h3 id=\"my-own-session-never-appears-in-my-own-search\">My own session never appears in my own search.</h3>\r\n<p>On Steam, test with a second machine or Steam account. In a test with one account the host's own lobby was not among the lobbies Steam returned to its own search, so a single-machine search can't prove the session is visible.</p>\r\n<h3 id=\"it-doesn-t-cover-online-services-ossv2\">It doesn't cover Online Services (OSSv2).</h3>\r\n<p>Correct. This version covers Online Subsystem v1 for Steam and EOS.</p>\r\n<h3 id=\"an-explanation-looks-different-from-what-my-engine-logs\">An explanation looks different from what my engine logs.</h3>\r\n<p>The log explanations were written against UE 5.8 wording. On another version a line that is worded differently is still recorded, as a plain warning or error.</p>",
+   "headings": [
+    {
+     "id": "the-live-monitor-shows-no-steam-events",
+     "text": "The Live Monitor shows no Steam events."
+    },
+    {
+     "id": "the-config-check-says-default-online-subsystem-is-null-but-i-use-steam",
+     "text": "The Config Check says \"default online subsystem is Null\" but I use Steam."
+    },
+    {
+     "id": "my-own-session-never-appears-in-my-own-search",
+     "text": "My own session never appears in my own search."
+    },
+    {
+     "id": "it-doesn-t-cover-online-services-ossv2",
+     "text": "It doesn't cover Online Services (OSSv2)."
+    },
+    {
+     "id": "an-explanation-looks-different-from-what-my-engine-logs",
+     "text": "An explanation looks different from what my engine logs."
+    }
+   ],
+   "summary": "Steam does not run in Play In Editor. Run Standalone (Launch Standalone) or a packaged Development build, with the Steam client running."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\r\n<p>Please include your engine version, what you did, what happened, and the output of <code>osd.Dump</code>.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0\">1.0</h3>\r\n<ul>\r\n  <li>First release: Config Check for Steam and EOS, live session monitor with on-screen overlay, Steam search explanation, host vs client snapshot comparison, editor panel.</li>\r\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\r\n</ul>",
+   "headings": [
+    {
+     "id": "1-0",
+     "text": "1.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0",
+   "html": "<ul>\r\n  <li>First release: Config Check for Steam and EOS, live session monitor with on-screen overlay, Steam search explanation, host vs client snapshot comparison, editor panel.</li>\r\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\r\n</ul>",
+   "date": "2026-11-24"
+  }
+ ],
+ "source": "OnlineSessionDoctor"
+}

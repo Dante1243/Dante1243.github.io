@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { LIVE, mailto, troubleshooting } from '../lib/plugins';
+import { SITE } from '../site.config.mjs';
+const crumbs: [string, string?][] = [['Home', '/'], ['Support', '/support/']];
+---
+<Base title="Support" description="How to get help with a Don Dev Unreal Engine plugin, what to include in a bug report, and where licences and refunds are handled." crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="Support" lead="Email support for every plugin. Fixes come faster with the right details, so here is what to send." />
+  <section class="band">
+    <div class="wrap two">
+      <div class="art doc">
+        <h2 style="margin-top:0" id="before">Before you email</h2>
+        <p>Each plugin's docs have a Troubleshooting &amp; FAQ page with the common fixes. The list is on the right.</p>
+        <h2 id="email">Email support</h2>
+        <p>Pick the plugin and the email opens with the details to fill in.</p>
+        <div class="btns" style="align-items:center">
+          <select id="supSel" aria-label="Plugin">{LIVE.map((p) => <option value={mailto(p)}>{p.name}</option>)}</select>
+          <a class="btn pri" id="supMail" href={mailto(LIVE[0])}>Email support</a>
+        </div>
+        <p class="fine">Or write to <a class="link" href={`mailto:${SITE.support}`}>{SITE.support}</a>.</p>
+        <h2 id="include">What to include</h2>
+        <ol>
+          <li>The plugin and its version (Edit &gt; Plugins)</li>
+          <li>Your engine version and platform</li>
+          <li>What you did, what you expected and what happened</li>
+          <li>The Output Log from the moment it went wrong (Saved/Logs in your project folder)</li>
+        </ol>
+        <h2 id="licences">Licences and refunds</h2>
+        <details><summary>Which licence do I need?</summary><p>Fab sells each plugin with a Personal and a Professional licence. Fab's licence terms, linked from each listing, say which one fits you.</p></details>
+        <details><summary>Can I get a refund?</summary><p>Fab handles payments and refunds under its own refund policy. Ask Fab support from your order.</p></details>
+        <details><summary>How do I update a plugin?</summary><p>Open the Epic Games Launcher, go to your Fab library, and install the new version to your engine. Each plugin's changelog lists what changed.</p></details>
+      </div>
+      <aside class="side">
+        <div class="box"><h3>Troubleshooting pages</h3>
+          <ul class="res">{LIVE.map((p) => { const t = troubleshooting(p); return t && <li><a href={`/docs/${p.slug}/${t.id}/`}>{p.name}<span>→</span></a></li>; })}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>

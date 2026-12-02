@@ -1,0 +1,405 @@
+{
+ "order": 2,
+ "slug": "team-git",
+ "status": "live",
+ "cats": [
+  "Editor"
+ ],
+ "rel": [
+  "bulk-asset-actions",
+  "blueprint-status-scanner"
+ ],
+ "problem": "Git keeps fighting our binary assets",
+ "name": "Team Git",
+ "version": "1.0.0",
+ "fab": "https://www.fab.com/listings/4caa2471-844a-4859-9375-f0129202edd0",
+ "color": "#FFC400",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64"
+ ],
+ "pitch": "Git and Git LFS revision control with file locking, where every Git and server call runs in the background so the editor never freezes.",
+ "storeTitle": "Team Git - Git LFS Revision Control with Background File Locking for Unreal Engine",
+ "short": "Git and Git LFS revision control with file locks that never freezes the editor. Checkouts return in under 0.2 s even for 500 assets, while the locks, pushes and fetches run in the background.",
+ "shortHtml": "Git and Git LFS revision control with file locks that never freezes the editor. Checkouts return in under 0.2 s even for 500 assets, while the locks, pushes and fetches run in the background.",
+ "intro": [
+  "Lock assets with Git LFS without waiting on the server. Check out 500 assets and keep working: the editor is frozen for 0.17 s instead of 12 s.",
+  "<b>Team Git</b> is a revision control provider for the Unreal Editor. Pick it in <b>Revision Control &gt; Connect to Revision Control</b> and the Content Browser, Outliner, checkout prompts, Submit, changelists and sync all work through Git and Git LFS."
+ ],
+ "features": [
+  {
+   "h": "Background file locking",
+   "p": "Check Out makes the files writable at once; the locks are taken on the server in batches of parallel <code>git lfs lock</code> calls and confirmed against the server&#39;s lock list. A blocking mode that waits for the server is one setting away."
+  },
+  {
+   "h": "See who has it",
+   "p": "A locked asset shows the owner and how long ago they locked it, in the Content Browser and the Outliner. Right-click &gt; Team Git: <b>Request Unlock</b> copies a message for your team chat, <b>Notify Me When Unlocked</b> tells you when it&#39;s free."
+  },
+  {
+   "h": "Locks window",
+   "p": "Every lock on the server with file, owner and age. Search, show only yours, release your own, and force unlock as an admin (behind a confirmation). World Partition actors are listed by name (&quot;Cube_037 (StaticMeshActor) in Map_OFPA&quot;), not by their hashed file name."
+  },
+  {
+   "h": "World Partition and one-file-per-actor",
+   "p": "Actors lock one by one, and the Outliner shows each actor&#39;s lock and offers the same Team Git actions."
+  },
+  {
+   "h": "Setup check",
+   "p": "One window tests git, git-lfs, the repository, your commit name and email, <code>.gitattributes</code> (LFS and lockable for .uasset and .umap), the remote, the host&#39;s locking support, the credential helper and a real lock list request. Each problem comes with its fix; installing the LFS hooks, writing a recommended <code>.gitattributes</code>, <code>lfs.locksverify</code> and Windows long paths are one click."
+  },
+  {
+   "h": "Submit and push",
+   "p": "Submit commits your changes and pushes in the background; locks of submitted files are released once the push reaches the server. Changelists, uncontrolled changelists, history and Diff Against Depot work as in the editor&#39;s other providers."
+  },
+  {
+   "h": "Sync that only reloads what changed",
+   "p": "A preview lists the exact files a sync will change, so the editor reloads only those packages. The new assets are downloaded in the background as soon as a teammate pushes them, so Sync usually only has to update files on disk. Sync refuses, and changes nothing, while a rebase or merge is in progress or a file it would replace is open."
+  },
+  {
+   "h": "Status you can trust",
+   "p": "&quot;newer on the server&quot; from a periodic background fetch, &quot;changed in another branch&quot; warnings for the branches you pick, and repeated status refreshes about 10x faster than the engine&#39;s Git plugin (16 ms against 143 ms for 2,000 files) because unchanged status is reused."
+  },
+  {
+   "h": "Automatic lock release",
+   "p": "Locks on files you didn&#39;t change, and that have nothing unpushed, are released for you, so teammates aren&#39;t blocked by forgotten checkouts. You can turn it off."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built for real teams",
+   "items": [
+    "No Git call blocks the editor while you work: status, locks, pushes and fetches run on worker threads.",
+    "Works with any Git host that supports Git LFS; file locking needs a host with the Git LFS locking API: GitHub, GitLab (every tier), Azure DevOps, Gitea/Forgejo, Bitbucket Data Center. The setup check tells you which one you&#39;re on.",
+    "Git credentials and tokens are never written to the log or shown in messages.",
+    "A failed lock list (server down, wrong token) is reported as an error, never shown as &quot;nobody holds a lock&quot;.",
+    "Editor-only: nothing is added to your packaged game."
+   ]
+  }
+ ],
+ "setup": "<b>Setup:</b> install Git for Windows (it includes Git LFS), enable Team Git, choose <b>Team Git</b> in <b>Revision Control &gt; Connect to Revision Control</b>, and run <b>Check Setup...</b> from the Revision Control menu in the status bar.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>TeamGitSourceControl</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "51 C++ classes and 15 structs (2 UObject classes: the two settings pages)"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64)"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A (editor-only, not included in packaged games)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Needs Git for Windows 2.31 or newer with Git LFS 3.0 or newer (both included in current Git for Windows). File locking needs a Git host with the Git LFS locking API (GitHub, GitLab, Azure DevOps, Gitea, Bitbucket Data Center; not Bitbucket Cloud). Don&#39;t enable the engine&#39;s Git plugin or another Git provider for the same project at the same time."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Enable Team Git in Edit &gt; Plugins and restart. Then open Revision Control &gt; Connect to Revision Control (the status bar, bottom right), pick Team Git and click Accept Settings. Its own actions are in the same Revision Control menu, under Team Git."
+  ],
+  [
+   "Do I need to install anything else?",
+   "Git for Windows, which includes Git LFS. Team Git finds git on its own; you can point it to a specific git.exe in Editor Preferences &gt; Plugins &gt; Team Git."
+  ],
+  [
+   "Does my Git host support locking?",
+   "GitHub, GitLab (every tier), Azure DevOps, Gitea, Forgejo and Bitbucket Data Center do; Bitbucket Cloud doesn&#39;t. Check Setup... sends a real lock request and tells you. Without locking, everything else still works; turn off Use Lfs Locking in the settings."
+  ],
+  [
+   "My assets aren&#39;t locking.",
+   "Run Check Setup... from the Revision Control menu. The usual causes are a <code>.gitattributes</code> that doesn&#39;t mark .uasset and .umap as <code>lockable</code>, or a missing credential helper, so background requests can&#39;t log in. The check shows the fix for both."
+  ],
+  [
+   "Does checkout really not wait for the server?",
+   "In the default Background mode the files are writable at once and the locks are taken in the background; if a lock fails (someone else got it first), Team Git tells you and makes the file read-only again. Set Lock Mode to Blocking in Editor Preferences &gt; Plugins &gt; Team Git if your team prefers to wait for the server."
+  ],
+  [
+   "How do I see who has a file?",
+   "Hover the asset in the Content Browser, or the actor in the Outliner: the tooltip names the owner and when they locked it. Revision Control &gt; Locks... lists every lock on the server."
+  ],
+  [
+   "Can an admin release a lock someone forgot?",
+   "Yes: select it in the Locks window and click Force Unlock... The server decides who may do that (usually repository admins, Maintainer on GitLab); if it refuses, Team Git says so and changes nothing."
+  ],
+  [
+   "Does it work with World Partition?",
+   "Yes. With one file per actor, each actor is locked on its own, the Outliner shows its lock, and the Locks window lists it by actor name and map."
+  ],
+  [
+   "Does it replace the engine&#39;s Git plugin or the Project Borealis plugin?",
+   "It&#39;s a separate provider with its own name, so they can stay installed; pick one per project in Connect to Revision Control."
+  ],
+  [
+   "Is anything added to my project or packaged game?",
+   "No. It&#39;s an editor-only plugin with no content. Its settings are saved in your project&#39;s Saved and Config folders like any editor setting."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source."
+  ],
+  [
+   "How do I get help?",
+   "Email uedondev@gmail.com with your engine version and the report from Check Setup... (its Copy Report button). Tokens are never included in that report."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "Git with file locks, right in the Content Browser",
+   "sub": "Your checkouts, a teammate's lock, and every Team Git tool one click away"
+  },
+  {
+   "file": "02_checkout.webp",
+   "title": "Check out 200 assets, keep working",
+   "sub": "Files are writable at once; the locks reach the server in the background"
+  },
+  {
+   "file": "03_whohasit.webp",
+   "title": "See who has it, and since when",
+   "sub": "Hover any locked asset: the owner, the time, and what you can do about it"
+  },
+  {
+   "file": "04_locks.webp",
+   "title": "Every lock on the server, in one window",
+   "sub": "Filter, release your own, ask the owner, or force unlock as an admin"
+  },
+  {
+   "file": "05_setup.webp",
+   "title": "Setup check finds the problem for you",
+   "sub": "Git, Git LFS, .gitattributes, server, credentials and locking, each with a fix"
+  },
+  {
+   "file": "06_worldpartition.webp",
+   "title": "World Partition actors lock one by one",
+   "sub": "One-file-per-actor maps: see the lock in the Outliner and ask for it from there"
+  },
+  {
+   "file": "07_settings.webp",
+   "title": "Background by default, blocking if you want",
+   "sub": "Editor Preferences > Plugins > Team Git"
+  },
+  {
+   "file": "08_benchmark.webp",
+   "title": "The editor never waits on the server",
+   "sub": "Measured: the checkout call returns in under 0.2 s, even for 500 assets"
+  }
+ ],
+ "guideIntro": "<p>Team Git is a Git and Git LFS revision control provider for the Unreal Editor, with file locking. You pick it in <b>Revision Control &gt; Connect to Revision Control</b>, and from then on the Content Browser, the Outliner, the checkout prompts, Submit, changelists and sync all work through Git. Every Git and server call runs in the background: checking out 500 assets freezes the editor for about 0.17 s, where waiting for the server takes about 12 s.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>Install <b>Git for Windows</b> from git-scm.com if you don't have it. It includes Git LFS. Team Git needs git 2.31 or newer and git-lfs 3.0 or newer.</li>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Team Git</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Team Git</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin is editor-only: it adds no content to your project and is never included in packaged games. It doesn't need any other plugin.</p>\n<p class=\"note\"><b>Other Git providers:</b> Team Git has its own name, so the engine's Git plugin or other Git plugins can stay installed. Only one provider is active per project: the one you pick in Connect to Revision Control.</p>",
+   "headings": [],
+   "summary": "The plugin is editor-only: it adds no content to your project and is never included in packaged games. It doesn't need any other plugin."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Your project must be inside a Git repository (a clone) whose remote supports Git LFS. If it isn't yet, see section 3 first.</li>\n  <li>In the status bar (bottom right), click <b>Revision Control &gt; Connect to Revision Control...</b>, pick <b>Team Git</b> as the provider and click <b>Accept Settings</b>.</li>\n  <li>The first time, the <b>Team Git Setup Check</b> opens on its own. Fix anything it marks with a warning or an error (most fixes are one click), then close it.</li>\n  <li>Right-click an asset &gt; <b>Revision Control &gt; Check Out</b>. The file is writable at once; the lock is taken on the server in the background, and a notification says when it's done.</li>\n  <li>Change it, save, then <b>Revision Control &gt; Submit Content</b> (or right-click &gt; Revision Control &gt; Check In). Team Git commits and pushes in the background and releases the lock once the push is on the server.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> everything Team Git adds lives in the status bar's <b>Revision Control</b> menu under <b>Team Git</b>: Push Local Commits, Refresh Status and Locks, Release Unmodified Locks, Locks... and Check Setup...</p>",
+   "headings": [],
+   "summary": "Tip: everything Team Git adds lives in the status bar's Revision Control menu under Team Git: Push Local Commits, Refresh Status and Locks, Release Unmodified Locks, Locks... and Check Setup..."
+  },
+  {
+   "id": "setting-up-git-lfs-locking",
+   "title": "Setting up Git LFS locking",
+   "html": "<p>Unreal assets are binary files: Git can't merge two versions of the same .uasset, so one person's work is lost when two people change it. File locking prevents that: a file can only be submitted by the person who holds its lock. Locking needs three things: the files stored in Git LFS and marked <i>lockable</i>, a Git host that supports the Git LFS locking API, and a stored login so background requests can reach the server.</p>\n\n<h3 id=\"3-1-pick-a-host-that-supports-locking\">3.1 Pick a host that supports locking</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Host</th><th>Git LFS</th><th>File locking</th><th>Notes</th></tr>\n  <tr><td>GitHub (github.com, Enterprise)</td><td>Yes</td><td>Yes</td><td></td></tr>\n  <tr><td>GitLab (gitlab.com and self-managed)</td><td>Yes</td><td>Yes, every tier</td><td>Breaking someone else's lock needs the Maintainer role.</td></tr>\n  <tr><td>Azure DevOps (Azure Repos)</td><td>Yes</td><td>Yes</td><td>Use an HTTPS remote; Git LFS over SSH isn't supported there.</td></tr>\n  <tr><td>Gitea, Forgejo, Codeberg</td><td>Yes, when LFS is on</td><td>Yes</td><td></td></tr>\n  <tr><td>Bitbucket Data Center / Server</td><td>Yes</td><td>Yes</td><td></td></tr>\n  <tr><td>Bitbucket Cloud (bitbucket.org)</td><td>Yes</td><td><b>No</b></td><td>Team Git works without locks; turn off <b>Use Lfs Locking</b> (section 12).</td></tr>\n  <tr><td>AWS CodeCommit</td><td><b>No</b></td><td>No</td><td>Not suitable for an Unreal project.</td></tr>\n</table></div>\n<p>For any other server, run the setup check: its <b>File locking on the server</b> row sends a real lock request and tells you whether it works.</p>\n\n<h3 id=\"3-2-mark-assets-as-lfs-and-lockable\">3.2 Mark assets as LFS and lockable</h3>\n<p>Your repository needs a <code>.gitattributes</code> file in its root that sends Unreal assets to Git LFS and marks them lockable. The minimum is:</p>\n<pre>*.uasset filter=lfs diff=lfs merge=lfs -text lockable\n*.umap filter=lfs diff=lfs merge=lfs -text lockable</pre>\n<p>Add other binary types your team edits (for example <code>*.fbx</code>, <code>*.png</code>, <code>*.wav</code>) the same way; Team Git locks every file type marked <code>lockable</code>. The setup check can add the missing lines for you (<b>Assets in LFS and lockable</b> row). Commit and push <code>.gitattributes</code> so the whole team gets it.</p>\n<p class=\"note\"><b>Existing repository?</b> Files committed before the <code>.gitattributes</code> line was added are still stored as normal Git files. Converting them (<code>git lfs migrate</code>) rewrites history, so agree on it with your team and follow the Git LFS documentation.</p>\n\n<h3 id=\"3-3-install-git-lfs-in-the-repository\">3.3 Install Git LFS in the repository</h3>\n<p>Each clone needs the Git LFS hooks. The setup check's <b>Git LFS set up in this repository</b> row installs them with one click (it runs <code>git lfs install</code> for that repository).</p>\n\n<h3 id=\"3-4-store-your-login-credential-helper\">3.4 Store your login (credential helper)</h3>\n<p>Team Git locks, refreshes locks, pushes and fetches in the background, where nobody can type a password. Git therefore needs a credential helper that remembers your login. Git for Windows includes Git Credential Manager; if the setup check says no helper is set, run this once in a terminal:</p>\n<pre>git config --global credential.helper manager</pre>\n<p>Then do one <code>git fetch</code> or <code>git push</code> in a terminal and log in when asked (with a personal access token on GitHub, GitLab and Azure DevOps). From then on Team Git's background requests use the stored login. Team Git never shows or logs tokens.</p>\n\n<h3 id=\"3-5-turn-on-lock-verification-recommended\">3.5 Turn on lock verification (recommended)</h3>\n<p>With <code>lfs.locksverify</code> on, git-lfs refuses to push a change to a file someone else has locked. The setup check sets it with one click.</p>\n\n<h3 id=\"3-6-check-it\">3.6 Check it</h3>\n<p>Open <b>Revision Control &gt; Team Git &gt; Check Setup...</b> and click <b>Check Again</b>. When every row is green, locking works. Ask each teammate to run it once on their machine too: each clone and each login is checked separately.</p>",
+   "headings": [
+    {
+     "id": "3-1-pick-a-host-that-supports-locking",
+     "text": "3.1 Pick a host that supports locking"
+    },
+    {
+     "id": "3-2-mark-assets-as-lfs-and-lockable",
+     "text": "3.2 Mark assets as LFS and lockable"
+    },
+    {
+     "id": "3-3-install-git-lfs-in-the-repository",
+     "text": "3.3 Install Git LFS in the repository"
+    },
+    {
+     "id": "3-4-store-your-login-credential-helper",
+     "text": "3.4 Store your login (credential helper)"
+    },
+    {
+     "id": "3-5-turn-on-lock-verification-recommended",
+     "text": "3.5 Turn on lock verification (recommended)"
+    },
+    {
+     "id": "3-6-check-it",
+     "text": "3.6 Check it"
+    }
+   ],
+   "summary": "Unreal assets are binary files: Git can't merge two versions of the same .uasset, so one person's work is lost when two people change it. File locking prevents that: a file can only be submitted by the person who holds its lock. Locking needs three things: the files stored in Git LFS and marked lockable, a Git host that supports the Git LFS locking API, and a stored login so background requests can reach the server."
+  },
+  {
+   "id": "checking-out-and-locking",
+   "title": "Checking out and locking",
+   "html": "<p>Check out works as with any provider: right-click &gt; Revision Control &gt; Check Out, or answer the checkout prompt when you edit an asset.</p>\n<ul>\n  <li><b>Background mode (default):</b> the files are made writable at once and the call returns, so the editor keeps running. The locks are taken in batches (several <code>git lfs lock</code> processes in parallel) and confirmed against the server's lock list. While a lock is on its way, the asset's tooltip says so.</li>\n  <li>If a lock fails, for example because a teammate locked the file a moment earlier, Team Git tells you which files and makes them read-only again, so nothing is changed without its lock.</li>\n  <li><b>Blocking mode:</b> set <b>Lock Mode</b> to Blocking (section 12) and every checkout waits until the server answers, like other Git LFS plugins.</li>\n</ul>\n<p><b>Releasing locks:</b> reverting a file releases its lock in the background. Submitting releases the locks of the submitted files once the push reaches the server. <b>Automatic lock release</b> (on by default) also releases your locks on files you didn't change and that have nothing unpushed, so forgotten checkouts don't block anyone; a file checked out through the editor keeps its lock until your branch moves past the commit it was checked out on. <b>Revision Control &gt; Team Git &gt; Release Unmodified Locks</b> does the same at once.</p>",
+   "headings": [],
+   "summary": "Check out works as with any provider: right-click > Revision Control > Check Out, or answer the checkout prompt when you edit an asset."
+  },
+  {
+   "id": "who-has-it-lock-owners-request-unlock-notify-me",
+   "title": "Who has it: lock owners, Request Unlock, Notify Me",
+   "html": "<ul>\n  <li>A file locked by someone else shows a red lock icon in the Content Browser and the Outliner. Hover it: the tooltip names the owner and says how long ago they locked it.</li>\n  <li>Right-click it &gt; <b>Team Git &gt; Request Unlock from &lt;owner&gt;</b> copies a short message asking them to release it, ready to paste into your team chat.</li>\n  <li><b>Notify Me When Unlocked</b> checks the server more often while you wait, and shows a notification once the lock is gone, so you can check it out.</li>\n  <li><b>Show in Team Git Locks</b> opens the Locks window filtered to that file.</li>\n</ul>\n<p>Owners are shown by their login on the LFS server. To show real names instead, fill in <b>User Display Names</b> in Project Settings (section 12).</p>",
+   "headings": [],
+   "summary": "Owners are shown by their login on the LFS server. To show real names instead, fill in User Display Names in Project Settings (section 12)."
+  },
+  {
+   "id": "the-locks-window",
+   "title": "The Locks window",
+   "html": "<p><b>Revision Control &gt; Team Git &gt; Locks...</b> lists every lock on the server: file, owner, how long ago it was locked, and whether it's yours.</p>\n<ul>\n  <li>Type in the search box to filter by file or owner; tick <b>Only mine</b> to see your own locks. <b>Refresh</b> reads the list from the server again.</li>\n  <li>Select your own locks and click <b>Release</b> to release them.</li>\n  <li><b>Force Unlock...</b> releases someone else's lock, after a confirmation. The server decides who may do this (repository admins, Maintainer on GitLab). If it refuses, Team Git says so and changes nothing.</li>\n  <li>Right-click a row for <b>Select in Level</b> (actors), <b>Show in Content Browser</b>, <b>Copy Paths</b> and <b>Copy Unlock Request</b>. Double-click selects and frames an actor in the level.</li>\n</ul>",
+   "headings": [],
+   "summary": "Revision Control > Team Git > Locks... lists every lock on the server: file, owner, how long ago it was locked, and whether it's yours."
+  },
+  {
+   "id": "world-partition-and-one-file-per-actor",
+   "title": "World Partition and one file per actor",
+   "html": "<p>In maps that save one file per actor (World Partition, or One File Per Actor turned on), every actor is its own file under <code>__ExternalActors__</code> and is locked on its own. Two people can work on the same map as long as they move different actors.</p>\n<ul>\n  <li>The Outliner shows the lock icon on each actor locked by someone else, with the owner in the tooltip, and the same Team Git items in the actor's right-click menu.</li>\n  <li>The Locks window and all messages name actors as \"Cube_037 (StaticMeshActor) in Map_OFPA\" instead of their hashed file names.</li>\n</ul>",
+   "headings": [],
+   "summary": "In maps that save one file per actor (World Partition, or One File Per Actor turned on), every actor is its own file under __ExternalActors__ and is locked on its own. Two people can work on the same map as long as they move different actors."
+  },
+  {
+   "id": "submitting-and-pushing",
+   "title": "Submitting and pushing",
+   "html": "<ul>\n  <li><b>Submit Content</b> (or Check In) commits the selected files with your message. With <b>Push in Background</b> on (default), the dialog closes after the commit and the push runs in the background with a progress notification; locks of the submitted files are released once the push reaches the server.</li>\n  <li>If a push fails (for example because the server has newer commits), Team Git tells you and keeps your commit. Sync, then use <b>Revision Control &gt; Team Git &gt; Push Local Commits</b>.</li>\n  <li>Changelists and uncontrolled changelists work as with the editor's other providers. Team Git keeps them inside your clone's <code>.git</code> folder, so they don't show up as changes.</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "syncing",
+   "title": "Syncing",
+   "html": "<ul>\n  <li>When the server has commits you don't have, a <b>Sync (N commits behind)</b> button appears in the status bar, and a notification offers <b>Sync Now</b>. You can also use Sync on the Content folder in the Content Browser.</li>\n  <li>Before syncing, Team Git lists the exact files the sync will change, so the editor only reloads those packages.</li>\n  <li>With <b>Prefetch Lfs in Background</b> on (default), the new assets are downloaded as soon as Team Git notices the commits, so Sync usually only has to update files on disk.</li>\n  <li>Sync fast-forwards, or rebases your unpushed commits on top. It refuses, and changes nothing, while a rebase or merge is in progress, while a file it would replace is open in the editor or another program, or when you changed a binary file that someone else also changed (revert or submit yours first).</li>\n  <li>Team Git only syncs the whole project to the latest commit of your branch.</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "status-newer-on-the-server-changed-in-another-branch",
+   "title": "Status: newer on the server, changed in another branch",
+   "html": "<ul>\n  <li><b>Newer on the server:</b> Team Git fetches in the background every <b>Fetch Interval</b> (5 minutes by default) and marks files that changed on the server, so you know to sync before editing them.</li>\n  <li><b>Changed in another branch:</b> list branches such as <code>origin/main</code> in <b>Status Branches</b> (Project Settings, section 12) and Team Git warns about lockable files changed there since your branch split from it.</li>\n  <li><b>Reuse Unchanged Status</b> (on by default) answers the editor's status requests from the last status for files that haven't changed on disk, which makes repeated refreshes about 10x faster than asking Git each time.</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "the-setup-check",
+   "title": "The setup check",
+   "html": "<p><b>Revision Control &gt; Team Git &gt; Check Setup...</b> runs on its own the first time for each user and project, and any time from the menu. It checks:</p>\n<div class=\"scroll\"><table>\n  <tr><th>Row</th><th>What it checks</th><th>One-click fix</th></tr>\n  <tr><td>Git</td><td>git is found and is 2.31 or newer</td><td></td></tr>\n  <tr><td>Repository</td><td>the project is inside a Git repository on a branch</td><td></td></tr>\n  <tr><td>Your name and email for commits</td><td><code>user.name</code> and <code>user.email</code> are set</td><td></td></tr>\n  <tr><td>Git LFS</td><td>git-lfs is installed and is 3.0 or newer</td><td></td></tr>\n  <tr><td>Git LFS set up in this repository</td><td>the LFS filter and hooks are installed</td><td>Yes</td></tr>\n  <tr><td>Assets in LFS and lockable</td><td><code>.gitattributes</code> marks .uasset and .umap as LFS and lockable</td><td>Yes (adds the missing lines)</td></tr>\n  <tr><td>Server (remote)</td><td>the remote and the branch it tracks</td><td></td></tr>\n  <tr><td>Host supports file locking</td><td>which host the remote is, and whether it has the locking API</td><td></td></tr>\n  <tr><td>Credential helper</td><td>a helper stores your login for background requests</td><td></td></tr>\n  <tr><td>Push refuses files locked by others</td><td><code>lfs.locksverify</code> is on</td><td>Yes</td></tr>\n  <tr><td>Long paths</td><td><code>core.longpaths</code> is on, for deep Content folders</td><td>Yes</td></tr>\n  <tr><td>File locking on the server</td><td>a real lock list request: how many locks, how many yours, and how long it took</td><td></td></tr>\n</table></div>\n<p><b>Copy Report</b> copies the results as text for a support request. Remote URLs in it have any login or token removed.</p>",
+   "headings": [],
+   "summary": "Revision Control > Team Git > Check Setup... runs on its own the first time for each user and project, and any time from the menu. It checks:"
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<h3 id=\"editor-preferences-plugins-team-git-per-user\">Editor Preferences &gt; Plugins &gt; Team Git (per user)</h3>\n<p>Team-wide defaults for these can go in <code>Config/DefaultEditorPerProjectUserSettings.ini</code>.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Git Binary Path</td><td>Full path to git.exe. Leave empty to find git automatically.</td><td>empty</td></tr>\n  <tr><td>Reuse Unchanged Status</td><td>Answer status requests from the last status for files unchanged on disk; only new or changed files go to git.</td><td>On</td></tr>\n  <tr><td>Use Lfs Locking</td><td>Lock files marked lockable in .gitattributes. Turn off for hosts without locking.</td><td>On</td></tr>\n  <tr><td>Lock Mode</td><td>Background returns from checkout at once and takes the locks in batches. Blocking waits for the server on every checkout.</td><td>Background</td></tr>\n  <tr><td>Max Parallel Lock Processes</td><td>How many git-lfs processes may lock or unlock at the same time (1&#8211;16).</td><td>6</td></tr>\n  <tr><td>Max Files Per Lock Process</td><td>How many files each git-lfs process locks or unlocks (1&#8211;200).</td><td>40</td></tr>\n  <tr><td>Lock Refresh Interval</td><td>How often everyone's locks are read from the server. 0 turns the periodic refresh off.</td><td>1.5 min</td></tr>\n  <tr><td>Auto Release Locks</td><td>Release your locks on files with no local changes and nothing unpushed. Turn off if you hold locks for work in another clone or on another machine.</td><td>On</td></tr>\n  <tr><td>Lock Sweep Interval</td><td>How often the automatic release checks your locks (local Git work only).</td><td>10 s</td></tr>\n  <tr><td>Fetch Interval</td><td>How often the server is fetched to find newer files. 0 turns it off.</td><td>5 min</td></tr>\n  <tr><td>Push in Background</td><td>Push submitted commits in the background instead of waiting in the submit dialog.</td><td>On</td></tr>\n  <tr><td>Prefetch Lfs in Background</td><td>Download the assets of newer server commits after each fetch, so Sync only updates files on disk.</td><td>On</td></tr>\n  <tr><td>Show Success Notifications</td><td>Notify when background work succeeds. Failures are always shown.</td><td>On</td></tr>\n  <tr><td>Show Progress Notifications</td><td>Show a spinner while pushes, lock releases, large lock batches and downloads run.</td><td>On</td></tr>\n  <tr><td>Notify About New Commits</td><td>Show a notice with a Sync Now button when the server has new commits.</td><td>On</td></tr>\n</table></div>\n<h3 id=\"project-settings-plugins-team-git-whole-team-saved-to-defaulteditor-ini\">Project Settings &gt; Plugins &gt; Team Git (whole team, saved to DefaultEditor.ini)</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Status Branch Names</td><td>Remote branches to warn about, such as <code>origin/main</code>, ordered from the least to the most stable. Files changed there get a \"modified in another branch\" warning.</td><td>empty</td></tr>\n  <tr><td>Status Branches Only Lockable Files</td><td>Only warn about lockable files, which can't be merged.</td><td>On</td></tr>\n  <tr><td>User Display Names</td><td>Names shown for lock owners, keyed by their login on the LFS server.</td><td>empty</td></tr>\n</table></div>",
+   "headings": [
+    {
+     "id": "editor-preferences-plugins-team-git-per-user",
+     "text": "Editor Preferences > Plugins > Team Git (per user)"
+    },
+    {
+     "id": "project-settings-plugins-team-git-whole-team-saved-to-defaulteditor-ini",
+     "text": "Project Settings > Plugins > Team Git (whole team, saved to DefaultEditor.ini)"
+    }
+   ],
+   "summary": "Team-wide defaults for these can go in Config/DefaultEditorPerProjectUserSettings.ini."
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"team-git-isn-t-in-the-provider-list\">Team Git isn't in the provider list.</h3>\n<p>Check that it's enabled in Edit &gt; Plugins and that you restarted the editor. The provider list is in Revision Control &gt; Connect to Revision Control.</p>\n<h3 id=\"checkout-works-but-the-lock-fails-or-never-arrives\">Checkout works, but the lock fails or never arrives.</h3>\n<p>Run Check Setup. The usual causes: the file type isn't marked <code>lockable</code> in .gitattributes, no credential helper is set (background requests can't log in), or the host has no locking API (Bitbucket Cloud). Each has its fix in the setup check.</p>\n<h3 id=\"couldn-t-read-the-locks-after-a-while\">\"Couldn't read the locks\" after a while.</h3>\n<p>The server didn't answer the lock list: it's unreachable, or your stored login expired. Team Git shows this as an error rather than an empty list, so you never think nobody holds a lock. Log in again with a <code>git fetch</code> in a terminal.</p>\n<h3 id=\"a-teammate-left-for-the-weekend-with-files-locked\">A teammate left for the weekend with files locked.</h3>\n<p>Ask an admin to release them in the Locks window with Force Unlock... Automatic lock release normally releases unmodified files on their machine, but only while their editor is running.</p>\n<h3 id=\"sync-says-a-file-is-in-use\">Sync says a file is in use.</h3>\n<p>Close the asset's editor tab (or the other program that has it open) and sync again. Nothing was changed.</p>\n<h3 id=\"sync-says-a-rebase-or-merge-is-in-progress\">Sync says a rebase or merge is in progress.</h3>\n<p>Something stopped a Git operation half way in this clone. Finish it or abort it in a terminal (<code>git rebase --abort</code> or <code>git merge --abort</code>), then sync again.</p>\n<h3 id=\"can-i-use-it-without-file-locking\">Can I use it without file locking?</h3>\n<p>Yes. Turn off Use Lfs Locking; status, changelists, submit, push and sync still work.</p>\n<h3 id=\"does-it-work-with-ssh-remotes\">Does it work with SSH remotes?</h3>\n<p>Git works over SSH; Git LFS locking over SSH depends on the host (Azure DevOps needs HTTPS for LFS). HTTPS with a credential helper is the most reliable setup.</p>\n<h3 id=\"is-the-source-code-included\">Is the source code included?</h3>\n<p>Yes, the full C++ source of the plugin.</p>",
+   "headings": [
+    {
+     "id": "team-git-isn-t-in-the-provider-list",
+     "text": "Team Git isn't in the provider list."
+    },
+    {
+     "id": "checkout-works-but-the-lock-fails-or-never-arrives",
+     "text": "Checkout works, but the lock fails or never arrives."
+    },
+    {
+     "id": "couldn-t-read-the-locks-after-a-while",
+     "text": "\"Couldn't read the locks\" after a while."
+    },
+    {
+     "id": "a-teammate-left-for-the-weekend-with-files-locked",
+     "text": "A teammate left for the weekend with files locked."
+    },
+    {
+     "id": "sync-says-a-file-is-in-use",
+     "text": "Sync says a file is in use."
+    },
+    {
+     "id": "sync-says-a-rebase-or-merge-is-in-progress",
+     "text": "Sync says a rebase or merge is in progress."
+    },
+    {
+     "id": "can-i-use-it-without-file-locking",
+     "text": "Can I use it without file locking?"
+    },
+    {
+     "id": "does-it-work-with-ssh-remotes",
+     "text": "Does it work with SSH remotes?"
+    },
+    {
+     "id": "is-the-source-code-included",
+     "text": "Is the source code included?"
+    }
+   ],
+   "summary": "Check that it's enabled in Edit > Plugins and that you restarted the editor. The provider list is in Revision Control > Connect to Revision Control."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, the report from Check Setup... (its Copy Report button), what you did, what happened, and any lines from the Output Log that start with <code>LogTeamGit</code>.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: Git and Git LFS revision control with background file locking, lock owners in the Content Browser and Outliner, Request Unlock and Notify Me When Unlocked, the Locks window, World Partition actor locks, the setup check, background push, fetch and LFS prefetch, and sync that reloads only the changed packages.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8, Windows.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: Git and Git LFS revision control with background file locking, lock owners in the Content Browser and Outliner, Request Unlock and Notify Me When Unlocked, the Locks window, World Partition actor locks, the setup check, background push, fetch and LFS prefetch, and sync that reloads only the changed packages.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8, Windows.</li>\n</ul>",
+   "date": "2026-11-26"
+  }
+ ],
+ "source": "TeamGit"
+}
