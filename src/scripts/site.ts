@@ -18,11 +18,23 @@ const paintTheme = () => {
   const m = $<HTMLMetaElement>('meta[name=theme-color]');
   if (m) m.content = light ? '#f6f7f9' : '#0e1012';
 };
-themeBtn?.addEventListener('click', () => {
+const swapTheme = () => {
   const light = root.dataset.theme !== 'light';
   root.dataset.theme = light ? 'light' : 'dark';
   store.set('dd-theme', light ? 'light' : 'dark');
   paintTheme();
+};
+// Fade between themes: a view transition where the browser has them, else a short colour transition on every element.
+themeBtn?.addEventListener('click', () => {
+  if (reduced()) return swapTheme();
+  if ('startViewTransition' in document) {
+    root.classList.add('theme-fade');
+    document.startViewTransition(swapTheme).finished.finally(() => root.classList.remove('theme-fade'));
+  } else {
+    root.classList.add('theme-fade', 'theme-fade-css');
+    swapTheme();
+    setTimeout(() => root.classList.remove('theme-fade', 'theme-fade-css'), 400);
+  }
 });
 paintTheme();
 
@@ -35,9 +47,8 @@ menuBtn?.addEventListener('click', () => {
   menuBtn.setAttribute('aria-expanded', String(open));
 });
 
-/* announcement, remembered per visitor */
+/* announcement, remembered per visitor (an inline script in <head> hides it before the first paint if it was dismissed) */
 const ann = $('#ann');
-if (ann && store.get('dd-ann') !== ann.dataset.id) ann.hidden = false;
 $('#annX')?.addEventListener('click', () => { ann!.hidden = true; store.set('dd-ann', ann!.dataset.id!); });
 
 /* back to top */

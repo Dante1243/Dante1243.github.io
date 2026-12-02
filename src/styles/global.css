@@ -1,6 +1,6 @@
 /* Don Dev site styles. Dark is the default; [data-theme=light] switches every token. */
-:root{color-scheme:dark;--bg:#0e1012;--panel:#16191d;--panel2:#1c2025;--edge:#262b31;--ink:#e9ecef;--mute:#9aa4ae;--acc:#5b8cff;--acc-ink:#0b0d10;--sync:#6fe0a6;--warn:#ffc46b;--inst:#2c3440;--grid:#15181c;--code:#0a0c0e;--shade:rgba(0,0,0,.72)}
-:root[data-theme=light]{color-scheme:light;--bg:#f6f7f9;--panel:#ffffff;--panel2:#f0f2f5;--edge:#dde1e6;--ink:#12151a;--mute:#5a6470;--acc:#2457e6;--acc-ink:#ffffff;--sync:#11895a;--warn:#9a5b00;--inst:#c9d3e2;--grid:#e8ebef;--code:#eef1f5;--shade:rgba(18,21,26,.6)}
+:root{color-scheme:dark;--bg:#0e1012;--panel:#16191d;--panel2:#1c2025;--edge:#262b31;--ink:#e9ecef;--mute:#9aa4ae;--acc:#5b8cff;--acc-ink:#0b0d10;--sync:#6fe0a6;--warn:#ffc46b;--code:#0a0c0e;--shade:rgba(0,0,0,.72)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f7f9;--panel:#ffffff;--panel2:#f0f2f5;--edge:#dde1e6;--ink:#12151a;--mute:#5a6470;--acc:#2457e6;--acc-ink:#ffffff;--sync:#11895a;--warn:#9a5b00;--code:#eef1f5;--shade:rgba(18,21,26,.6)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
@@ -19,7 +19,7 @@ code{font:.9em ui-monospace,Consolas,monospace;background:var(--code);border:1px
 
 /* announcement + header */
 .ann{display:flex;align-items:center;gap:12px;background:var(--panel2);border-bottom:1px solid var(--edge);font-size:14px;padding:8px max(5vw,16px)}
-.ann[hidden]{display:none}
+.ann[hidden],[data-annoff] .ann{display:none}
 .ann .wrap{flex:1}
 .ann a{color:var(--acc);font-weight:600}
 .ann button{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;width:32px;height:32px;border-radius:6px}
@@ -70,11 +70,6 @@ a.tag:hover{color:var(--ink)}
 .hero .btns{justify-content:flex-end}
 .stats{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:18px;color:var(--mute);font-size:14px}
 .stats b{color:var(--ink);font-weight:600}
-.fig{position:relative;height:clamp(300px,34vw,420px);margin-top:28px;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--panel)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:10px}
-.cap a b{color:var(--ink);font-weight:600}
-.cap a:hover b{color:var(--acc)}
 .ph{border-bottom:1px solid var(--edge)}
 .ph h1{font-size:clamp(34px,4.4vw,52px)}
 .phg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
@@ -286,7 +281,21 @@ body.hasbar .totop{bottom:84px}
 @media(max-width:960px){.prods,.rgrid,.dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two,.prodtop,.grp{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sticky{position:static}.probs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){#menuBtn{display:inline-grid}#nav{display:none;position:absolute;left:calc(-1 * max(5vw,16px));right:calc(-1 * max(5vw,16px));top:calc(100% + 13px);flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--edge);padding:8px max(5vw,16px) 14px}#nav.open{display:flex}#nav a{padding:12px}.search span,.search kbd{display:none}.search{width:38px;justify-content:center;padding:0}}
 @media(max-width:760px){.hero,.phg,.docs,.docs.notoc{grid-template-columns:minmax(0,1fr)}.hero .btns{justify-content:flex-start}.dnav{position:static;max-height:none;border:1px solid var(--edge);border-radius:12px;padding:12px;background:var(--panel)}.dnav summary{display:flex}.dnav .links{margin-top:10px}}
-@media(max-width:600px){.prods,.rgrid,.dl,.feat{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:minmax(0,1fr);gap:6px}.post .tags{justify-content:flex-start}.fig{height:440px}.lb{grid-template-columns:minmax(0,1fr)}.lb .lbp,.lb .lbn{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0!important;padding:3px 0!important;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.probs a em{display:none}.wn .box{grid-template-columns:minmax(0,1fr)}.wn .box img{width:44px;height:44px}}
+@media(max-width:600px){.prods,.rgrid,.dl,.feat{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:minmax(0,1fr);gap:6px}.post .tags{justify-content:flex-start}.lb{grid-template-columns:minmax(0,1fr)}.lb .lbp,.lb .lbn{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--edge)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0!important;padding:3px 0!important;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}.probs a em{display:none}.wn .box{grid-template-columns:minmax(0,1fr)}.wn .box img{width:44px;height:44px}}
 @media(max-width:480px){.fabbar .btn:not(.pri){display:none}}
-@media(prefers-reduced-motion:reduce){.pk,.fabbar,.totop{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.fabbar,.totop{transition:none!important}}
+/* Fades. Theme switch: the new theme dissolves in over the old one. Page change: the old page fades out and the new one
+   fades up, while the header stays put. Browsers without view transitions just switch instantly. Off for reduced motion. */
+@keyframes fade-in{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes rise-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  :root:not(.theme-fade) header.top{view-transition-name:top}
+  ::view-transition-old(root){animation:150ms ease-out both fade-out}
+  ::view-transition-new(root){animation:260ms cubic-bezier(.2,.7,.3,1) 60ms both rise-in}
+  :root.theme-fade::view-transition-old(root){animation:none}
+  :root.theme-fade::view-transition-new(root){animation:320ms ease both fade-in}
+}
+.theme-fade-css,.theme-fade-css *,.theme-fade-css *::before,.theme-fade-css *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,fill .3s ease,stroke .3s ease!important}
 @media print{header.top,footer,.ann,.dnav,.toc,.fabbar,.totop,.pn,.copy,.anchor{display:none!important}.docs{display:block}body{background:#fff;color:#000}.doc a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px}}

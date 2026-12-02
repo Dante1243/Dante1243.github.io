@@ -39,13 +39,14 @@ Use these for direction only. Don't copy their branding, text or assets.
 ### Theme
 
 - **Dark is the default for everyone**, even when the visitor's OS is set to light.
-- A sun/moon button in the top bar switches to light. The choice is saved in `localStorage` and applied by a tiny inline script in `<head>`, so the page never flashes the wrong theme on load.
+- A sun/moon button in the top bar switches to light. The choice is saved in `localStorage` and applied by a tiny inline script in `<head>`, so the page never flashes the wrong theme on load. Switching fades from one theme to the other (about 0.3 s).
+- Moving between pages fades too: the old page fades out, the new one fades up, and the top bar stays still. This uses the browser's built-in cross-page view transitions (no extra script); browsers without them just switch instantly. Both fades are off for visitors who turn motion off.
 - Both themes are real designs, not an inverted afterthought: code highlighting (Shiki dual themes), diagrams, logo and screenshots borders all have light and dark values. `<meta name="theme-color">` follows the active theme.
 - Site accent: one colour for the site chrome (buttons, links, focus rings). Each plugin also keeps its own Fab accent colour (from its `listing.json`) on its card, page header and docs, so the site matches the store art.
 
 ## Pages
 
-Top bar: Products, Docs, Blog, Resources, About, plus search and the theme switch. No Discord. Blog and Resources stay out of the top bar and footer, and their pages are `noindex`, until they have something in them.
+Top bar: Products, Docs, Blog, Resources, About, plus search and the theme switch. No Discord. Blog is always in the top bar; while it has no posts, its page says the first posts are coming and is kept out of Google (`noindex`, not in the sitemap). Resources stays out of the top bar and footer, and out of Google, until it has something in it. Both switch over by themselves once there is content.
 
 Every top bar link opens its own page with its own URL (`/products/`, `/docs/`, `/blog/`, `/resources/`, `/about/`). They are not sections of one long home page that the top bar scrolls to. The home page only previews them, with "All products" and "All posts" links to the full pages. Each product, post and docs section also gets its own URL, for example `/products/replicated-ism/`, `/blog/replicated-ism-ue5/` and `/docs/replicated-ism/quick-start/`.
 
@@ -53,7 +54,7 @@ The real site in `src/` follows the mockup in `mockup/home.html`, which is now o
 
 | Page | URL | Contents |
 |---|---|---|
-| Home | `/` | Headline over an animated demo (drawn, no video needed), one line about Don Dev, "find a plugin by problem" links, featured products, 3 to 6 recent posts, newsletter signup |
+| Home | `/` | Headline, one line about Don Dev and the two main buttons (no animation or graphic), "find a plugin by problem" links, featured products, 3 to 6 recent posts, newsletter signup |
 | Products | `/products/` | Card per plugin: Fab thumbnail, one-line pitch, UE versions, Editor / Runtime badge. Filter by category. "Coming soon" strip at the end |
 | Product page | `/products/<slug>/` | Hero image (the first gallery image until there is a demo video), features in short sections, screenshot gallery with the Fab captions, requirements box, FAQ, changelog, related plugins, posts about it, "Get it on Fab" and "Read the docs" buttons |
 | Docs index | `/docs/` | One card per plugin with links to its sections |
@@ -70,21 +71,23 @@ The real site in `src/` follows the mockup in `mockup/home.html`, which is now o
 
 ### Plugins at launch
 
-All 11 have a Fab product id in their `.uplugin`. Fab listing URL: `https://www.fab.com/listings/<id>`. As of 2026-12-02, 10 are live; Streaming Preloader is pending approval on Fab, so it shows as Coming soon until it is approved. When it is, delete `status: 'pending'` from its entry in `scripts/plugins.config.mjs`, change or remove the announcement in `src/site.config.mjs`, and rebuild.
+All 11 are live on Fab (Streaming Preloader was approved on 2026-12-03). Fab listing URL: `https://www.fab.com/listings/<listing id>`.
 
-| Plugin | Slug | Category | Kind | Repo folder | Fab id |
+**The listing id is not the id in the `.uplugin` `FabURL`.** That one is the Epic launcher's product id and gives a 404 on fab.com. The listing ids below were copied from the seller page on 2026-12-03 and live in `scripts/plugins.config.mjs` (`fab:`). A new plugin gets its listing id from https://www.fab.com/sellers/dondev once Fab approves it; until then it stays `status: 'pending'`.
+
+| Plugin | Slug | Category | Kind | Repo folder | Fab listing id |
 |---|---|---|---|---|---|
-| Replicated ISMs | `replicated-ism` | Multiplayer | Runtime | ReplicatedISM | 3a075c4b-dace-4aa4-bc77-78b2cd9a7b31 |
-| Precise Net Clock | `precise-net-clock` | Multiplayer | Runtime | PreciseNetClock | 91ad645c-1158-4ff8-a470-65dee83975ca |
-| Live Replication Debugger | `replication-debugger` | Multiplayer, Debugging | Runtime | ReplicationDebugger | 6cce992b-e692-4ad8-be4d-2f9e2435f579 |
-| Online Session Doctor | `online-session-doctor` | Multiplayer, Debugging | Editor + Runtime | OnlineSessionDoctor | 2e17e7e5-c2cf-4235-a0c3-1484a79ad848 |
-| Crash Inspector | `crash-inspector` | Debugging | Editor | CrashInspector | 70f84d90-ddbd-42c8-93fe-4af30a5e396a |
-| Save Game Inspector & Repair | `save-game-inspector` | Debugging | Editor | SaveGameInspector | 8df2fc3e-66dc-4919-8931-9cc05095de37 |
-| Blueprint Status Scanner | `blueprint-status-scanner` | Debugging, Editor | Editor | BlueprintErrorScanner | fc98859a-4121-435e-b452-400f8f8f2ee0 |
-| Level Performance Heatmap | `level-heatmap` | Performance | Editor | LevelHeatmap | 23256eb9-7254-48e9-bb1e-7b45aaad8445 |
-| Streaming Preloader (pending approval) | `streaming-preloader` | World Partition | Runtime | StreamingPreloader | 6655bf03-2080-4594-b33d-4b37e0030c6a |
-| Team Git | `team-git` | Editor | Editor | TeamGit | 4caa2471-844a-4859-9375-f0129202edd0 |
-| Bulk Asset Actions | `bulk-asset-actions` | Editor | Editor | UltimateAssetActionLibrary | 0548789b-f1d5-4bc4-8a5a-cf4b0c9ff066 |
+| Replicated ISMs | `replicated-ism` | Multiplayer | Runtime | ReplicatedISM | b1b32700-116c-4ddc-ac97-9a9777b45f1e |
+| Precise Net Clock | `precise-net-clock` | Multiplayer | Runtime | PreciseNetClock | e712502b-ce8e-4bbc-b310-dbfe16cbe602 |
+| Live Replication Debugger | `replication-debugger` | Multiplayer, Debugging | Runtime | ReplicationDebugger | 857c4531-cef7-45d8-9326-693d5c5573c5 |
+| Online Session Doctor | `online-session-doctor` | Multiplayer, Debugging | Editor + Runtime | OnlineSessionDoctor | 28cf418f-2d1d-4274-9fa9-a6aa9f43b5ce |
+| Crash Inspector | `crash-inspector` | Debugging | Editor | CrashInspector | c4215b66-bb3d-4443-bf41-1be9e920a4a0 |
+| Save Game Inspector & Repair | `save-game-inspector` | Debugging | Editor | SaveGameInspector | caa28cf5-3790-44f8-8773-6999652e1598 |
+| Blueprint Status Scanner | `blueprint-status-scanner` | Debugging, Editor | Editor | BlueprintErrorScanner | f9071603-40b5-4f08-8fda-139a95b54144 |
+| Level Performance Heatmap | `level-heatmap` | Performance | Editor | LevelHeatmap | b2dfeb06-3556-4b59-be8d-bf9e3c10764d |
+| Streaming Preloader | `streaming-preloader` | World Partition | Runtime | StreamingPreloader | e9d81ab8-38c9-41ee-896a-c61fc99fbbab |
+| Team Git | `team-git` | Editor | Editor | TeamGit | 7e09091f-9d51-469d-a95a-42daa5fa72df |
+| Bulk Asset Actions | `bulk-asset-actions` | Editor | Editor | UltimateAssetActionLibrary | d6dcfc01-6503-4c9c-a836-51a1f883b067 |
 
 Coming soon (no page until they are on Fab, only a strip on Products with a newsletter signup): Build Error Doctor, Editor Startup Doctor, Replay File Inspector, World Partition Inspector. MadmaxBP (in the UltimateAssetActionLibrary repo) is not listed.
 
@@ -96,7 +99,7 @@ The plugin repos already hold almost everything a product page and its docs need
 
 `scripts/sync-plugins.mjs` (`npm run sync`, run by hand on this PC, because GitHub Actions can't see `D:\Marketplace`) reads each repo listed in `scripts/plugins.config.mjs` and writes one data file per plugin to `src/data/plugins/<slug>.json` and its images to `src/assets/plugins/<slug>/`:
 
-- `.uplugin` → version, Fab id (for the Fab link)
+- `.uplugin` → name, version, module types
 - `listing.json` → name, pitch, kind, engine versions, platforms, accent colour
 - `Listing.md` / `FabListing.md` → features, feature groups, setup, technical details, FAQ
 - `UserGuide.html` → one docs page per `<h2>` section (Installation, Quick start, ..., Troubleshooting & FAQ). The HTML is kept as it is, with ids added to `<h3>` headings for the "On this page" list and wide tables made scrollable. Links back to Google Docs are reported as warnings.
@@ -108,7 +111,7 @@ The plugin repos already hold almost everything a product page and its docs need
 Other rules:
 
 - The synced files are committed, so the site builds without the plugin repos.
-- Hand-written parts live in `scripts/plugins.config.mjs` and are never overwritten: order, slug, categories, the "What are you stuck on?" line, related plugins, colour override, pending status, and the Coming soon names.
+- Hand-written parts live in `scripts/plugins.config.mjs` and are never overwritten: order, slug, Fab listing id, categories, the "What are you stuck on?" line, related plugins, colour override, pending status, and the Coming soon names.
 - The repos don't all use the same layout (`Docs/Fab/` in most, `Docs/` in ReplicatedISM, BlueprintErrorScanner and UltimateAssetActionLibrary). The script handles both. BlueprintErrorScanner and UltimateAssetActionLibrary have no `listing.json`, so their engine versions and platforms come from the listing text and their colours are set in the config.
 - Never copies source code, `Builds/` or `HostProject/`.
 - Later: the `fab-listing` and `plugin-bugfix-release` skills run the sync too, so a release updates the site in the same pass.
@@ -134,10 +137,10 @@ Other rules:
 ## Accessibility and performance
 
 - Skip-to-content link, visible focus rings, real buttons and links, alt text on every image, captions on demo videos.
-- Respect `prefers-reduced-motion`: the home demo loop shows a still frame.
+- Respect `prefers-reduced-motion`: no sliding transitions for people who turn motion off.
 - Colour contrast checked in both themes (WCAG AA).
 - Fonts self-hosted (no Google Fonts request), subset, `font-display: swap`.
-- Images sized, in WebP at several widths, and lazy-loaded below the fold. The home demo is drawn in HTML and CSS (no video file) and pauses when the tab is hidden.
+- Images sized, in WebP at several widths, and lazy-loaded below the fold.
 - Target: Lighthouse 95+ on every page type, on a phone. Not measured yet; run it once the site is live.
 
 ## Privacy and legal
@@ -186,13 +189,13 @@ Node.js 26 is installed on this PC. From this folder:
 
 Where things are:
 
-- `src/site.config.mjs`: site name, address, support email, GitHub, Buttondown and GoatCounter codes, the announcement bar, pages kept out of Google.
+- `src/site.config.mjs`: site name, address, support email, GitHub, Buttondown and GoatCounter codes, the announcement bar. (Which empty pages stay out of the sitemap is worked out in `astro.config.mjs`.)
 - `scripts/plugins.config.mjs`: the plugin list and the hand-written parts (see "Content pipeline").
 - `src/content/blog/*.md`: posts. Front matter: `title`, `description`, `date`, optional `updated`, `tags`, `plugin` (a slug, for the "Get it on Fab" box and share image), `youtube` (video id), `featured`, `draft`.
 - `src/data/resources.json`: the Resources list (empty for now).
 - `src/styles/global.css`: all styles; theme colours are at the top.
 
-Checked on 2026-12-02 (local build): 165 pages, 154 in the search index, 7,413 internal links and anchors with none broken, no sideways scrolling on any page at 375px, both themes, search, screenshot viewer, phone menu and sticky Fab bar work. Each page type has one `<h1>`, a title, description, canonical URL and structured data.
+Checked on 2026-12-03 (local build): 182 pages, 171 in the search index, 8,573 internal links and anchors with none broken, every Fab link taken from the seller page, no sideways scrolling on any page at 375px, both themes, search, screenshot viewer, phone menu and sticky Fab bar work. Each page type has one `<h1>`, a title, description, canonical URL and structured data.
 
 ## Newsletter
 
@@ -241,6 +244,8 @@ Later posts: one per plugin, each built around the problem search that plugin an
 - Site accent stays blueprint blue.
 - No Discord. No demo videos yet. No custom domain yet: GitHub Pages address.
 - GitHub account: Dante1243. The About page says "Dante", without the surname.
+- 2026-12-03: no animated demo or decorative graphic on the home page; the site should look like a professional store, not a toy. The Blog tab is always shown. Theme switches and page changes fade.
+- "What are you stuck on?" lines say the problem the way a buyer would put it, e.g. "My Git plugin doesn't support file locks", "I can't see where my level's performance is bad", "I don't have an accurate server clock synced to clients".
 
 ## Mockup
 

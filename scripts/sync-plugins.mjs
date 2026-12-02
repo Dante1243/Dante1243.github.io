@@ -217,8 +217,9 @@ for (const cfg of PLUGINS) {
   })();
   const types = (up.j.Modules || []).map((m) => m.Type);
   const kind = lj?.plugin?.kind || (types.some((t) => /Runtime/.test(t)) ? (types.some((t) => /Editor/.test(t)) ? 'both' : 'runtime') : 'editor');
-  const fabId = (String(up.j.FabURL || '').match(/[0-9a-f]{8}-[0-9a-f-]{27}/) || [])[0];
-  if (!fabId) warn(`${cfg.repo}: no Fab id in .uplugin`);
+  // The web listing id lives in plugins.config.mjs: the .uplugin FabURL holds the launcher's product id, which 404s on fab.com.
+  const fabId = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(cfg.fab || '') ? cfg.fab : '';
+  if (!fabId) warn(`${cfg.repo}: no fab listing id in scripts/plugins.config.mjs, so its "Get it on Fab" links will be empty`);
 
   const dir = path.join(ASSETS, cfg.slug);
   fs.mkdirSync(dir, { recursive: true });

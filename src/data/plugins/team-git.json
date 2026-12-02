@@ -9,10 +9,10 @@
   "bulk-asset-actions",
   "blueprint-status-scanner"
  ],
- "problem": "Git keeps fighting our binary assets",
+ "problem": "My Git plugin doesn't support file locks",
  "name": "Team Git",
  "version": "1.0.0",
- "fab": "https://www.fab.com/listings/4caa2471-844a-4859-9375-f0129202edd0",
+ "fab": "https://www.fab.com/listings/7e09091f-9d51-469d-a95a-42daa5fa72df",
  "color": "#FFC400",
  "kind": "editor",
  "engines": [

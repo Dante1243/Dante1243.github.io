@@ -1,7 +1,7 @@
 {
  "order": 10,
  "slug": "streaming-preloader",
- "status": "pending",
+ "status": "live",
  "cats": [
   "World Partition"
  ],
@@ -12,7 +12,7 @@
  "problem": "Players fall through the world after a teleport",
  "name": "Streaming Preloader",
  "version": "1.0.0",
- "fab": "https://www.fab.com/listings/6655bf03-2080-4594-b33d-4b37e0030c6a",
+ "fab": "https://www.fab.com/listings/e9d81ab8-38c9-41ee-896a-c61fc99fbbab",
  "color": "#3DDC97",
  "kind": "runtime",
  "engines": [

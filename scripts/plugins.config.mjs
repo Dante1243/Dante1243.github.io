@@ -1,29 +1,31 @@
 // Site-only facts about each plugin that the plugin repos don't hold.
-// Order here is the order on the site. status: 'live' (has a page), 'pending' (Coming soon, waiting for Fab approval).
+// Order here is the order on the site. status: 'live' (has a page) or 'pending' (shown only under Coming soon, while Fab reviews it).
 // problem: the question a visitor arrives with, shown on the home page.
+// fab: the listing id from the fab.com page address (fab.com/listings/<id>). Not the id in the .uplugin FabURL: that one is
+// the launcher's product id and gives a 404 on the web. Copy it from the seller page, https://www.fab.com/sellers/dondev.
 // color: only needed when the repo has no listing.json.
 export const PLUGINS = [
-  { slug: 'replicated-ism', repo: 'ReplicatedISM', cats: ['Multiplayer'], status: 'live',
+  { slug: 'replicated-ism', repo: 'ReplicatedISM', fab: 'b1b32700-116c-4ddc-ac97-9a9777b45f1e', cats: ['Multiplayer'], status: 'live',
     rel: ['replication-debugger', 'precise-net-clock'], problem: 'Instanced meshes I add on the server never reach clients' },
-  { slug: 'crash-inspector', repo: 'CrashInspector', cats: ['Debugging'], status: 'live',
+  { slug: 'crash-inspector', repo: 'CrashInspector', fab: 'c4215b66-bb3d-4443-bf41-1be9e920a4a0', cats: ['Debugging'], status: 'live',
     rel: ['save-game-inspector', 'blueprint-status-scanner'], problem: "Players send crash reports I can't read" },
-  { slug: 'team-git', repo: 'TeamGit', cats: ['Editor'], status: 'live',
-    rel: ['bulk-asset-actions', 'blueprint-status-scanner'], problem: 'Git keeps fighting our binary assets' },
-  { slug: 'replication-debugger', repo: 'ReplicationDebugger', cats: ['Multiplayer', 'Debugging'], status: 'live',
+  { slug: 'team-git', repo: 'TeamGit', fab: '7e09091f-9d51-469d-a95a-42daa5fa72df', cats: ['Editor'], status: 'live',
+    rel: ['bulk-asset-actions', 'blueprint-status-scanner'], problem: "My Git plugin doesn't support file locks" },
+  { slug: 'replication-debugger', repo: 'ReplicationDebugger', fab: '857c4531-cef7-45d8-9326-693d5c5573c5', cats: ['Multiplayer', 'Debugging'], status: 'live',
     rel: ['replicated-ism', 'online-session-doctor'], problem: 'My multiplayer game uses too much bandwidth' },
-  { slug: 'precise-net-clock', repo: 'PreciseNetClock', cats: ['Multiplayer'], status: 'live',
-    rel: ['replication-debugger', 'replicated-ism'], problem: 'Clients and server disagree on the time' },
-  { slug: 'online-session-doctor', repo: 'OnlineSessionDoctor', cats: ['Multiplayer', 'Debugging'], status: 'live',
+  { slug: 'precise-net-clock', repo: 'PreciseNetClock', fab: 'e712502b-ce8e-4bbc-b310-dbfe16cbe602', cats: ['Multiplayer'], status: 'live',
+    rel: ['replication-debugger', 'replicated-ism'], problem: "I don't have an accurate server clock synced to clients" },
+  { slug: 'online-session-doctor', repo: 'OnlineSessionDoctor', fab: '28cf418f-2d1d-4274-9fa9-a6aa9f43b5ce', cats: ['Multiplayer', 'Debugging'], status: 'live',
     rel: ['replication-debugger', 'precise-net-clock'], problem: "My Steam or EOS sessions don't show up" },
-  { slug: 'save-game-inspector', repo: 'SaveGameInspector', cats: ['Debugging'], status: 'live',
+  { slug: 'save-game-inspector', repo: 'SaveGameInspector', fab: 'caa28cf5-3790-44f8-8773-6999652e1598', cats: ['Debugging'], status: 'live',
     rel: ['crash-inspector', 'blueprint-status-scanner'], problem: "A player's save file won't load" },
-  { slug: 'level-heatmap', repo: 'LevelHeatmap', cats: ['Performance'], status: 'live',
-    rel: ['bulk-asset-actions', 'replication-debugger'], problem: 'My level is slow to render' },
-  { slug: 'blueprint-status-scanner', repo: 'BlueprintErrorScanner', cats: ['Debugging', 'Editor'], status: 'live',
+  { slug: 'level-heatmap', repo: 'LevelHeatmap', fab: 'b2dfeb06-3556-4b59-be8d-bf9e3c10764d', cats: ['Performance'], status: 'live',
+    rel: ['bulk-asset-actions', 'replication-debugger'], problem: "I can't see where my level's performance is bad" },
+  { slug: 'blueprint-status-scanner', repo: 'BlueprintErrorScanner', fab: 'f9071603-40b5-4f08-8fda-139a95b54144', cats: ['Debugging', 'Editor'], status: 'live',
     rel: ['crash-inspector', 'bulk-asset-actions'], problem: "Some Blueprints are broken and I don't know which", color: '#2F8CFF' },
-  { slug: 'bulk-asset-actions', repo: 'UltimateAssetActionLibrary', cats: ['Editor'], status: 'live',
+  { slug: 'bulk-asset-actions', repo: 'UltimateAssetActionLibrary', fab: 'd6dcfc01-6503-4c9c-a836-51a1f883b067', cats: ['Editor'], status: 'live',
     rel: ['team-git', 'blueprint-status-scanner'], problem: 'I need to change a setting on hundreds of assets', color: '#FF7A00' },
-  { slug: 'streaming-preloader', repo: 'StreamingPreloader', cats: ['World Partition'], status: 'pending',
+  { slug: 'streaming-preloader', repo: 'StreamingPreloader', fab: 'e9d81ab8-38c9-41ee-896a-c61fc99fbbab', cats: ['World Partition'], status: 'live',
     rel: ['level-heatmap', 'precise-net-clock'], problem: 'Players fall through the world after a teleport' },
 ];
 

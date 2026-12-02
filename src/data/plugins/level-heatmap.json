@@ -9,10 +9,10 @@
   "bulk-asset-actions",
   "replication-debugger"
  ],
- "problem": "My level is slow to render",
+ "problem": "I can't see where my level's performance is bad",
  "name": "Level Performance Heatmap",
  "version": "1.0.1",
- "fab": "https://www.fab.com/listings/23256eb9-7254-48e9-bb1e-7b45aaad8445",
+ "fab": "https://www.fab.com/listings/b2dfeb06-3556-4b59-be8d-bf9e3c10764d",
  "color": "#FF3B3B",
  "kind": "editor",
  "engines": [

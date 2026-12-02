@@ -12,7 +12,7 @@
  "problem": "Instanced meshes I add on the server never reach clients",
  "name": "Replicated ISMs",
  "version": "1.1.1",
- "fab": "https://www.fab.com/listings/3a075c4b-dace-4aa4-bc77-78b2cd9a7b31",
+ "fab": "https://www.fab.com/listings/b1b32700-116c-4ddc-ac97-9a9777b45f1e",
  "color": "#2E9BFF",
  "kind": "runtime",
  "engines": [

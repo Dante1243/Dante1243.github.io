@@ -18,12 +18,9 @@ export const SITE = {
 
   // Thin banner above the header. Set to null to hide it. Change the id to show a new banner to people who dismissed the old one.
   announcement: {
-    id: 'streaming-preloader-pending',
-    text: 'Coming soon: Streaming Preloader is waiting for Fab approval.',
-    link: '/products/#coming-soon',
-    linkText: "See what's next",
+    id: 'streaming-preloader-live',
+    text: 'New on Fab: Streaming Preloader. Teleport and fast travel in World Partition without falling through the world.',
+    link: '/products/streaming-preloader/',
+    linkText: 'Take a look',
   },
-
-  // Paths kept out of the sitemap and marked noindex (empty sections).
-  noindex: ['/blog/', '/resources/'],
 };

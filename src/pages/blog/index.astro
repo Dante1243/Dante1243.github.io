@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import { getCollection } from 'astro:content';
 import { fmtDate } from '../../lib/plugins';
+import { SITE } from '../../site.config.mjs';
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/']];
@@ -20,9 +21,19 @@ const crumbs: [string, string?][] = [['Home', '/'], ['Blog', '/blog/']];
           <div class="posts">
             {posts.map((b) => <a class="post" href={`/blog/${b.id}/`}><time datetime={b.data.date.toISOString()}>{fmtDate(b.data.date)}</time><div><h3>{b.data.title}</h3><p>{b.data.description}</p></div><div class="tags">{b.data.tags.map((t) => <span class="tag">{t}</span>)}</div></a>)}
           </div>
-        ) : <p class="lead" style="margin:0">The first posts are on the way. Meanwhile, the <a class="link" href="/docs/">docs</a> cover every plugin in detail.</p>}
+        ) : (
+          <div class="box">
+            <h3>First posts coming soon</h3>
+            <p>Guides and deep dives on multiplayer, debugging and editor workflows in Unreal Engine, each built around a real problem and checked against the engine source.</p>
+            <p>Until then, the <a class="link" href="/docs/">docs</a> cover every plugin in detail, and <a class="link" href="/changelog/">What's new</a> lists every release.</p>
+          </div>
+        )}
       </div>
-      <aside class="side sticky"><Newsletter title="Get new posts by email" /></aside>
+      <aside class="side sticky">
+        {SITE.buttondown ? <Newsletter title="Get new posts by email" /> : (
+          <div class="box"><h3>Follow releases</h3><p>Every plugin update, newest first, as an RSS feed.</p><a class="link" href="/changelog/rss.xml">Updates RSS feed →</a></div>
+        )}
+      </aside>
     </div>
   </section>
 </Base>

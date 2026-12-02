@@ -9,10 +9,10 @@
   "replication-debugger",
   "replicated-ism"
  ],
- "problem": "Clients and server disagree on the time",
+ "problem": "I don't have an accurate server clock synced to clients",
  "name": "Precise Net Clock",
  "version": "1.0.0",
- "fab": "https://www.fab.com/listings/91ad645c-1158-4ff8-a470-65dee83975ca",
+ "fab": "https://www.fab.com/listings/e712502b-ce8e-4bbc-b310-dbfe16cbe602",
  "color": "#00B8FF",
  "kind": "runtime",
  "engines": [

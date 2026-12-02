@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import Newsletter from '../components/Newsletter.astro';
-import Demo from '../components/Demo.astro';
 import { getCollection } from 'astro:content';
 import { LIVE, RELEASES, fmtDate } from '../lib/plugins';
 import { SITE } from '../site.config.mjs';
@@ -26,8 +25,6 @@ const org = {
         </div>
         <div class="btns"><a class="btn pri" href="/products/">Browse plugins</a><a class="btn" href="/docs/">Read the docs</a></div>
       </div>
-      <Demo />
-      <div class="cap"><a href="/products/replicated-ism/"><b>Replicated ISMs</b>: instance changes on the server reach every client, late joiners included</a></div>
     </div>
   </section>
 
