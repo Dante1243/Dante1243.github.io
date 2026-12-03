@@ -53,7 +53,10 @@ $('#annX')?.addEventListener('click', () => { ann!.hidden = true; store.set('dd-
 
 /* back to top */
 const toTop = $('#toTop');
-addEventListener('scroll', () => toTop?.classList.toggle('show', scrollY > 900), { passive: true });
+const topBar = $('header.top');
+const onScroll = () => { toTop?.classList.toggle('show', scrollY > 900); topBar?.classList.toggle('scrolled', scrollY > 8); };
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 toTop?.addEventListener('click', () => { scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); $('#main')?.focus({ preventScroll: true }); });
 
 /* sticky Get it on Fab bar on product pages */
@@ -75,7 +78,11 @@ const chips = $$('[data-filter]');
 chips.forEach((c) => c.addEventListener('click', () => {
   const v = c.dataset.filter!;
   chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
-  $$('[data-cats]').forEach((card) => { card.hidden = v !== 'All' && !card.dataset.cats!.split('|').includes(v); });
+  $$('[data-cats]').forEach((card) => {
+    const hide = v !== 'All' && !card.dataset.cats!.split('|').includes(v);
+    if (!hide && card.hidden) { card.classList.remove('shown'); void card.offsetWidth; card.classList.add('shown'); }
+    card.hidden = hide;
+  });
 }));
 
 /* docs plugin switcher and support mail picker */
@@ -116,7 +123,13 @@ const lb = $('#lb'), lbi = $<HTMLImageElement>('#lbi'), lbc = $('#lbc');
 let shots: HTMLElement[] = [], at = 0, from: HTMLElement | null = null;
 const show = () => {
   const s = shots[at];
-  lbi!.src = s.dataset.full!; lbi!.alt = s.dataset.title || '';
+  if (!lb!.hidden && !reduced() && lbi!.src !== new URL(s.dataset.full!, location.href).href) {
+    lbi!.classList.add('swap');
+    const next = new Image();
+    next.onload = next.onerror = () => { lbi!.src = s.dataset.full!; lbi!.classList.remove('swap'); };
+    next.src = s.dataset.full!;
+  } else lbi!.src = s.dataset.full!;
+  lbi!.alt = s.dataset.title || '';
   lbc!.innerHTML = `${esc(s.dataset.title || '')}<span>${esc(s.dataset.sub || '')} · ${at + 1} of ${shots.length}</span>`;
 };
 const close = () => { lb!.hidden = true; from?.focus(); };
@@ -196,3 +209,39 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) { e.preventDefault(); openSearch(); }
   if (e.key === 'Escape') closeMenu();
 });
+
+/* scroll reveal: blocks below the first screen fade up as they come into view. Blocks already on screen are left alone. */
+if (!reduced() && 'IntersectionObserver' in window) {
+  const sel = '.prods > .card, .probs > a, .soon > .box, .posts > .post, .feat > div, .grp > *, .gal figure, .dl > .box, .rgrid > *, .wn > .box, .two > *, .sec, .art > h2, .art > pre, .art > table, .art > p > img, .ctab, .log > li';
+  const pending = new Set<HTMLElement>();
+  const reveal = (el: HTMLElement) => {
+    if (!pending.delete(el)) return;
+    io.unobserve(el);
+    el.classList.add('rv-in');
+    el.classList.remove('rv-wait');
+    setTimeout(() => { el.classList.remove('rv-in'); el.style.removeProperty('--d'); }, 1200);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) reveal(e.target as HTMLElement); }), { rootMargin: '0px 0px -8% 0px' });
+  const fold = innerHeight;
+  const seen = new Map<Element | null, number>();
+  $$(sel, $('#main') || document).concat($$('.foot > div')).forEach((el) => {
+    if (el.getBoundingClientRect().top < fold) return;
+    const n = seen.get(el.parentElement) || 0;
+    seen.set(el.parentElement, n + 1);
+    el.style.setProperty('--d', `${Math.min(n % 6, 5) * 60}ms`);
+    el.classList.add('rv-wait');
+    pending.add(el);
+    io.observe(el);
+  });
+  // A jump (contents link, End key, fast fling) can carry a block past the screen without the observer seeing it.
+  // Anything that is now above the bottom of the screen is shown.
+  let queued = false;
+  const sweep = () => {
+    queued = false;
+    pending.forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) reveal(el); });
+    if (!pending.size) removeEventListener('scroll', onSweep);
+  };
+  const onSweep = () => { if (!queued) { queued = true; setTimeout(sweep, 80); } };
+  if (pending.size) addEventListener('scroll', onSweep, { passive: true });
+  addEventListener('hashchange', sweep);
+}

@@ -314,3 +314,54 @@ body.hasbar .totop{bottom:84px}
 }
 .theme-fade-css,.theme-fade-css *,.theme-fade-css *::before,.theme-fade-css *::after{transition:background-color .3s ease,color .3s ease,border-color .3s ease,fill .3s ease,stroke .3s ease!important}
 @media print{header.top,footer,.ann,.dnav,.toc,.fabbar,.totop,.pn,.copy,.anchor{display:none!important}.docs{display:block}body{background:#fff;color:#000}.doc a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px}}
+
+/* Motion pass. Short, quiet transitions on everything interactive; nothing moves on its own. All of it is off for reduced motion. */
+:root{--ease:cubic-bezier(.2,.7,.3,1);--t:.18s}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  a,button,.btn,.chip,.tag,.ib,.search,input,select,summary,.card,.box,.shot,.post,.probs a,.res a,.dnav a,.toc a,.ptoc a,.sxr a,.copy,.anchor{transition:color var(--t) ease,background-color var(--t) ease,border-color var(--t) ease,box-shadow var(--t) ease,opacity var(--t) ease,transform var(--t) var(--ease),filter var(--t) ease}
+  .link{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color var(--t) ease,color var(--t) ease}
+  .link:hover{text-decoration-color:currentColor}
+  .btn:active,.chip:active,.ib:active{transform:scale(.97)}
+  .btn.pri:hover{box-shadow:0 6px 20px -6px color-mix(in srgb,var(--acc) 70%,transparent)}
+  a.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -14px rgba(0,0,0,.55)}
+  :root[data-theme=light] a.card:hover{box-shadow:0 14px 30px -14px rgba(18,21,26,.25)}
+  .card .thumb{transition:transform .5s var(--ease)}
+  a.card:hover .thumb{transform:scale(1.03)}
+  .card .go{display:inline-block;transition:transform var(--t) var(--ease)}
+  a.card:hover .go{transform:translateX(3px)}
+  .shot img{transition:transform .5s var(--ease)}
+  .shot:hover img{transform:scale(1.02)}
+  .probs a span{transition:color var(--t) ease}
+  .probs a::before{transition:transform var(--t) var(--ease)}
+  .probs a:hover::before{transform:scale(1.25)}
+  .post h3{transition:color var(--t) ease}
+  .res a span{transition:transform var(--t) var(--ease)}
+  .res a:hover span{transform:translateX(2px)}
+  .dnav a:hover{border-color:color-mix(in srgb,var(--pc,var(--acc)) 50%,var(--edge))}
+  #themeBtn svg{transition:transform .4s var(--ease)}
+  #themeBtn:hover svg{transform:rotate(-20deg)}
+  header.top{transition:box-shadow .25s ease,background-color .25s ease}
+  #nav.open{animation:menu-in .2s var(--ease) both}
+  .sx:not([hidden]){animation:fade-in .16s ease both}
+  .sx:not([hidden]) .sxbox{animation:pop-in .22s var(--ease) both}
+  .lb:not([hidden]){animation:fade-in .18s ease both}
+  .lb img{transition:opacity .2s ease}
+  .lb img.swap{opacity:0}
+  .card.shown{animation:rise-in .3s var(--ease) both}
+  details::details-content{transition:height .25s var(--ease),content-visibility .25s allow-discrete;height:0;overflow:clip}
+  details[open]::details-content{height:auto}
+  :root{interpolate-size:allow-keywords}
+  summary::marker{transition:color var(--t) ease}
+  /* scroll reveal: the script tags only elements that start below the fold, so nothing on screen ever blinks */
+  :root .rv-wait{opacity:0;transform:translateY(14px)}
+  :root .rv-in{transition:opacity .5s ease var(--d,0s),transform .6s var(--ease) var(--d,0s)}
+}
+header.top.scrolled{box-shadow:0 6px 18px -12px rgba(0,0,0,.6)}
+:root[data-theme=light] header.top.scrolled{box-shadow:0 6px 18px -12px rgba(18,21,26,.22)}
+@keyframes pop-in{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+@keyframes menu-in{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-group(*){animation-duration:.32s;animation-timing-function:var(--ease)}
+  ::view-transition-old(top),::view-transition-new(top){animation:none}
+}
