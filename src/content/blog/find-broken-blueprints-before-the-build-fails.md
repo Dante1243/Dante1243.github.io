@@ -12,9 +12,13 @@ The editor compiles a Blueprint when it loads it. A Blueprint that was broken by
 
 After an engine upgrade or a large refactor, some of our Blueprints were broken. We found them one at a time when someone opened them. We also had packaged builds fail because of one broken Blueprint among hundreds. Before this plugin, we found broken Blueprints when the build failed.
 
+![Without a scan, a breaking change is found when the build fails days later. With a scan after the change, it is found and fixed the same day](../../assets/blog/blueprint-status-scanner/02_timeline.webp)
+
 ## When the editor compiles a Blueprint
 
 The editor compiles a Blueprint when something loads it: you open it, a level that uses it is loaded, or the cook reaches it. Until then the Blueprint is a file on disk and its status is unknown.
+
+![A C++ rename breaks a Blueprint without changing its file. Its status is unknown until it is opened, loaded by a level or cooked, and often the cook finds it and the build fails](../../assets/blog/blueprint-status-scanner/01_when-compiled.webp)
 
 Common causes of a broken Blueprint are changes to other files:
 
@@ -46,7 +50,15 @@ Some broken Blueprints crash the Blueprint compiler. In the scan, that crash end
 
 The scan reads Blueprints as they are saved on disk, and it offers to save modified assets before it starts. Your editor does not load or compile the scanned Blueprints. On Windows and Linux the second process runs at low priority.
 
+The chart below is the editor's frame time during a scan of 1,000 Blueprints on UE 5.8.4. The median frame time was 8.3 ms before, during and after the scan. The frames of up to 27 ms at the end are the results list filling.
+
+![The editor's frame time from 10 seconds before a scan of 1,000 Blueprints to 10 seconds after it: about 8 ms per frame throughout, with a few frames up to 27 ms when the results list fills at the end](../../assets/blog/blueprint-status-scanner/04_editor-responsive.webp)
+
 On the plugin's test project, 45 Blueprints took 8 seconds, and 331 Blueprints including engine content took 1 minute 40 seconds. The second editor process needs a few seconds to start.
+
+Generated Blueprints with five variables and no graph logic show how the time grows with the count. Most of a small scan is the second editor starting. Blueprints with graphs take longer each, as the 331-Blueprint scan above shows.
+
+![Scan time for generated Blueprints without graph logic: 7.9 s for 50, 8.1 s for 200 and 11.8 s for 1,000](../../assets/blog/blueprint-status-scanner/03_scan-time.webp)
 
 ## Working with the results
 

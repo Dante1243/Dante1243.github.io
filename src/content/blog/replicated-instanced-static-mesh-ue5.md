@@ -42,6 +42,8 @@ An instance index is a position in one machine's instance array. Removing an ins
 
 The index in the RPC is correct for the server's array at the time of the call. A client whose array differs by one change, for example a client that joined late, removes a different instance. That removal changes the client's indices again, and later RPCs remove more wrong instances.
 
+![The server removes index 3 and then index 5. A client that missed the first remove still has D at index 3, so remove 5 deletes F on the client and G on the server](../../assets/blog/replicated-ism/01_index-rpc.webp)
+
 ### Late joiners do not receive the RPC
 
 A multicast RPC is sent once, to the clients connected at that moment. A player who joins later does not receive it and sees every harvested tree still standing. [RPCs](https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-procedure-calls-in-unreal-engine) suit one-off events such as playing a sound. A removed instance has to stay removed for clients that connect later, and an RPC cannot do that.
@@ -54,6 +56,8 @@ Fixing both problems takes three things: an identity for each instance other tha
 
 The components replicate runtime changes: adds, removes, transform updates and per-instance custom data. Instances placed in the level are not sent, because every machine already has them. The changes are replicated with the engine's Fast Array serializer, which sends the items that changed since the last update and leaves out the rest of the array. The comment at the top of `Net/Serialization/FastArraySerializer.h` in the engine source describes how Fast Arrays work.
 
+![The server keeps one list of adds, removes, moves and custom data. A connected client receives the new changes each update, and a client that joins later receives the whole list once](../../assets/blog/replicated-ism/02_data-flow.webp)
+
 Two cases shorten the list. Removing an instance that was added at runtime cancels the add. Moving an instance back to its original transform removes the move.
 
 A client that joins late receives the current list and ends up with the same instances as the server.
@@ -63,6 +67,8 @@ A client that joins late receives the current list and ends up with the same ins
 ## Identifying instances by transform
 
 The components identify an instance by its transform. They keep a map from transform to index, so a lookup does not search every instance.
+
+![The server's and the client's transform of one instance differ slightly. Both round to the same key at 0.1 cm and 0.1 degree, and the key finds index 12 on the server and index 7 on the client](../../assets/blog/replicated-ism/03_transform-key.webp)
 
 The lookup requires the server and the clients to compare identical values. The server snaps each transform to the precision used on the network before it stores or compares it. Rotation needs one more step:
 
@@ -92,11 +98,19 @@ FVector_NetQuantize Scale3D;      // whole numbers
 
 The quantization has two limits. Scale is replicated as whole numbers. Two instances cannot have the same quantized transform, so instance origins must be at least 0.1 cm apart. The [transform precision](/docs/replicated-ism/transform-precision/) page lists the precision of each part.
 
+We measured the bytes the server sent for one batch of changes on UE 5.8.4, with a dedicated server and one client on the same PC and an empty map. An added instance cost about 28 bytes and a removed instance about 4 bytes. The numbers include packet headers and are the median of 3 runs.
+
+![Bytes sent for batches of 10, 100, 1,000 and 5,000 changes: adding sent 256 B, 2.7 kB, 27.6 kB and 139.8 kB, removing sent 80 B, 422 B, 4.2 kB and 20.1 kB](../../assets/blog/replicated-ism/04_bandwidth.webp)
+
 ## The Fast Array limit of 2048 changes per update
 
 This limit applies to every Fast Array, including the ones in your own code.
 
 A client that joins late receives each component's list of changes in one update. `net.MaxNumberOfAllowedTArrayChangesPerUpdate` sets the maximum number of changed items in one Fast Array update, and its default is 2048 in UE 5.4 to 5.8. A client that receives an update over the limit logs a `LogNetFastTArray` warning and rejects the update. The late joiner does not get the list.
+
+The limit also applies to clients that are already connected. The engine sends one batch of changes in one update and does not split it. In our test on UE 5.8.4 with the engine defaults, a connected client rejected a batch of 2,049 added instances. The server did not send batches of 3,000 and 5,000, because the update was over the 64 KB bunch limit. With the limits raised as shown below, every batch arrived.
+
+![Instances a connected client received from one batch. With the engine defaults, batches of 1,000 and 2,048 arrived and batches of 2,049, 3,000 and 5,000 did not. With the limits raised, every batch arrived](../../assets/blog/replicated-ism/05_change-limit.webp)
 
 The engine also logs a warning on the server when it writes the oversized update, which is when a player joins late. The plugin logs its own warning on the server earlier, when a list first passes the limit:
 

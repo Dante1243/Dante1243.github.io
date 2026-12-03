@@ -106,6 +106,7 @@ The plugin repos already hold almost everything a product page and its docs need
 - The guide's "Changelog" section → the product page changelog and What's new. Each version's date is the day the `.uplugin` was bumped to it, read from the repo's git history; a version that was never committed on its own has no date.
 - `Docs/Media/out/*.png` or `Docs/Fab/Media/out/*.png` (gallery, `Thumbnail.png`, `Icon1024.png`) → WebP at 1600px wide (icon as a 256px PNG). Astro then makes the smaller sizes at build time. Unchanged images are skipped; `npm run sync -- --force` redoes them all.
 - `captions.json` → gallery captions (title and subtitle per image)
+- `out/extras/NN_*.png` → blog-only images in `src/assets/blog/<slug>/` (WebP, 1600px). They never reach the product page. Each folder's `extras/captions.json` has the alt text, the post section and how each chart was measured. Posts reference them as `../../assets/blog/<slug>/NN_name.webp`. Images in posts open full size when clicked.
 - `src/data/soon.json` → the Coming soon list.
 
 Other rules:

@@ -18,6 +18,8 @@ Perforce has locking, but it was more than a team of our size needed. We wrote o
 
 Git merges text files line by line. It cannot merge a `.uasset` or a `.umap`. If two people commit changes to the same asset, one version replaces the other.
 
+![Without a lock, two people change the same asset and one change is lost. With a lock, the second person sees that the first has the asset before editing](../../assets/blog/team-git/01_why-locks.webp)
+
 [Git LFS](https://git-lfs.com/) has a [file locking API](https://github.com/git-lfs/git-lfs/wiki/File-Locking). A file marked `lockable` can be locked on the server by one person at a time. With `lfs.locksverify` turned on, `git push` refuses a change to a file that someone else has locked. The minimum `.gitattributes` for an Unreal project is:
 
 ```text
@@ -33,17 +35,15 @@ The engine's Git plugin does not use locks. `FGitSourceControlProvider::UsesChec
 
 The editor calls revision control through `ISourceControlProvider::Execute`. The default concurrency of that function is `EConcurrency::Synchronous`, and the checkout prompt waits for the provider to return. A provider that takes the lock on the server before it returns keeps the editor frozen for the duration of each `git lfs lock` request.
 
-We measured this on UE 5.8 with Team Git in its blocking mode, which waits for the server, and in its default mode. The Git LFS server ran on the same PC, so a remote host adds network latency to the blocking numbers.
+We measured this on UE 5.8 with Team Git in its blocking mode, which waits for the server, and in its default mode. The Git LFS server ran on the same PC, so a remote host adds network latency to the blocking numbers. Each value is the median of 3 runs on a test project with 2,113 tracked files.
 
-| Checkout | Editor frozen, blocking mode | Editor frozen, default mode |
-|---|---|---|
-| 1 asset | 1.08 s | 0.09 s |
-| 50 assets | 1.9 s | 0.09 s |
-| 500 assets | 12.8 s | 0.17 s |
+![Time the editor is frozen when checking out 1, 50 and 500 assets: 0.09, 0.09 and 0.17 seconds in the default mode, and 1.1, 1.9 and 12.8 seconds in blocking mode](../../assets/blog/team-git/03_editor-blocked.webp)
 
 ## Background locking in Team Git
 
 In the default mode, a checkout makes the files writable and returns. The locks are taken on the server in the background, in batches of parallel `git lfs lock` processes. The defaults are up to 6 processes with 40 files each. After a batch, Team Git reads the server's lock list to confirm the locks. An asset's tooltip shows when its lock is still being taken.
+
+![A checkout of one asset blocks the editor for 0.09 seconds and makes the asset writable. The lock request goes to the Git server in the background, and the lock is on the server after about 1.1 seconds](../../assets/blog/team-git/02_lock-flow.webp)
 
 This code decides when a batch is sent:
 
@@ -76,6 +76,8 @@ The editor requests file status often, including when the selection changes. Tea
 | Repeated refresh | 143 ms | 16 ms |
 
 The first refresh is slower in Team Git because it also reads lock and branch state.
+
+![Time the editor is blocked by a status refresh of 1, 50, 500 and 2,000 files in Team Git: 79 to 234 ms the first time, and 5 to 16 ms when the same files are refreshed again](../../assets/blog/team-git/04_status-refresh.webp)
 
 ## Lock owners and the Locks window
 

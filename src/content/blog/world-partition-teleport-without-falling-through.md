@@ -18,6 +18,8 @@ Our game uses World Partition. Players fell through the world after teleports an
 
 `SetActorLocation` and **Teleport** move the pawn in the same frame. The cells around the new location start loading after the player has arrived. Until they finish, there is no floor collision under the pawn and it falls.
 
+![Top-down view of the World Partition cells around a teleport destination, most still loading or not loaded, and the player falling because the floor's collision is not there yet](../../assets/blog/streaming-preloader/01_why-fall.webp)
+
 In multiplayer there are two machines to consider. `wp.Runtime.EnableServerStreaming` defaults to 0, so the server keeps the whole world loaded and has the floor at the destination. The player's client still has to stream the destination in. The pawn stands correctly on the server while the client is in an empty area. With server streaming turned on, the pawn can fall on the server as well.
 
 ## Why a fixed delay fails
@@ -30,6 +32,12 @@ Loading time is different for every teleport. It depends on:
 - in multiplayer, whether the server or the client is slower at that moment.
 
 A delay that is long enough for the slowest machine makes every other player wait. A shorter delay lets players on slow machines fall. The server also cannot see which cells a client has loaded, so it cannot choose a delay for that client.
+
+![A fixed 2 second delay and a preload compared. On a fast load the delay keeps the player waiting after loading is done. On a slow load it releases the player too early and they fall. The preload releases the player when loading is done](../../assets/blog/streaming-preloader/02_delay-vs-preload.webp)
+
+In the plugin's demo world on our test PC, the destination was ready 0 to 1.5 seconds after the teleport started. A fixed 2-second delay would have held the player longer than needed on every one of these teleports.
+
+![Time until the destination was ready for teleports of 250 m, 1 km, 1.4 km and 2 km, three teleports each. Medians of 0.0, 0.1, 0.6 and 0.1 seconds, with two first visits at 1.3 and 1.5 seconds, all below a 2 second line](../../assets/blog/streaming-preloader/03_load-time.webp)
 
 The move has to wait for the destination to be loaded on each machine that needs it.
 

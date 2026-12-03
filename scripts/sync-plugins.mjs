@@ -238,6 +238,19 @@ for (const cfg of PLUGINS) {
   const wanted = new Set(['thumb.webp', 'icon.png', ...gallery.map((g) => g.file)]);
   for (const f of fs.readdirSync(dir)) if (!wanted.has(f)) fs.rmSync(path.join(dir, f));
 
+  // Extra images for the blog posts: Media/out/extras/NN_name.png -> src/assets/blog/<slug>/NN_name.webp.
+  // Kept apart from the gallery folder above, so they never show on the product page.
+  const extrasIn = path.join(out, 'extras');
+  const extrasOut = path.join(SITE_DIR, 'src', 'assets', 'blog', cfg.slug);
+  if (fs.existsSync(extrasIn)) {
+    fs.mkdirSync(extrasOut, { recursive: true });
+    const names = [];
+    for (const f of fs.readdirSync(extrasIn).filter((f) => /^\d\d_.*\.png$/.test(f)).sort()) {
+      names.push(await image(path.join(extrasIn, f), path.join(extrasOut, f.replace(/\.png$/, '.webp')), 1600));
+    }
+    for (const f of fs.readdirSync(extrasOut)) if (!names.includes(f)) fs.rmSync(path.join(extrasOut, f));
+  }
+
   const log = guide.log.map((l) => ({ ...l, date: versionDate(repoDir, up.f, l.v) }));
   const data = {
     order: order++, slug: cfg.slug, status: cfg.status, cats: cfg.cats, rel: cfg.rel, problem: cfg.problem,

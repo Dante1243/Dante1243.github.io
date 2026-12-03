@@ -24,6 +24,8 @@ The [Property Matrix](https://dev.epicgames.com/documentation/en-us/unreal-engin
 - Applying a naming convention renames assets and fixes references to them.
 - Re-parenting a Blueprint recompiles it with a new parent class.
 
+![The Property Matrix sets one property value on many assets. Generating LODs, adding collision, removing material slots, renaming with reference fixes and re-parenting Blueprints need an operation](../../assets/blog/bulk-asset-actions/03_property-vs-operation.webp)
+
 ## Generate LODs
 
 My favourite action is **Generate LODs**. Select the meshes, choose the action and enter the number of LODs. Each mesh gets LOD 0 and a series of reduced LODs. The action calls the engine's `UStaticMeshEditorSubsystem::SetLods` with these options:
@@ -46,7 +48,11 @@ FStaticMeshReductionOptions MakeReductionOptions(const int32 NumLODs)
 }
 ```
 
-With the default of 4 LODs, the triangle percentages are 100%, 50%, 25% and 12.5%. `bAutoComputeLODScreenSize` makes the engine calculate the screen size at which each LOD is used. **Generate LODs And Enable Streaming** also makes the LODs streamable. **Set LOD Group** applies one of the engine's [LOD group presets](https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-automatic-lod-generation-in-unreal-engine).
+With the default of 4 LODs, the triangle percentages are 100%, 50%, 25% and 12.5%.
+
+![The engine's material preview mesh after Generate LODs, with 58,540, 29,270, 14,634 and 7,318 triangles at LOD 0 to LOD 3](../../assets/blog/bulk-asset-actions/01_lod-chain.webp)
+
+ `bAutoComputeLODScreenSize` makes the engine calculate the screen size at which each LOD is used. **Generate LODs And Enable Streaming** also makes the LODs streamable. **Set LOD Group** applies one of the engine's [LOD group presets](https://dev.epicgames.com/documentation/en-us/unreal-engine/static-mesh-automatic-lod-generation-in-unreal-engine).
 
 A mesh that already has the requested number of LODs is skipped. It is not modified, not rebuilt and not checked out of source control.
 
@@ -64,7 +70,13 @@ The plugin has 108 actions in the **Scripted Asset Actions** submenu of the Cont
 
 ![The options dialog of an action. The values are applied to every selected asset](../../assets/plugins/bulk-asset-actions/04_dialog.webp)
 
+Unreal reads normal maps in the DirectX convention. A normal map made in the OpenGL convention has its green channel inverted, so raised details look dented under light. **Flip Green Channel** converts the selected textures.
+
+![A normal map with raised bumps made in the OpenGL convention, before and after Flip Green Channel, on a plane lit from the top. The bumps look dented before the flip and raised after it](../../assets/blog/bulk-asset-actions/04_normal-flip.webp)
+
 Material usage flags are one case where a bulk action prevents a problem in the packaged game. In the editor, a material used on a mesh type without the matching usage flag gets the flag set and is recompiled. A packaged game cannot do that and renders the default material, as a comment in `Material.cpp` states. Setting the flags on all affected materials before cooking avoids this.
+
+![A material without the skeletal mesh usage flag. In the editor the flag is set and the material recompiles. In a packaged game the mesh renders with the default material](../../assets/blog/bulk-asset-actions/05_usage-flags.webp)
 
 ## Undo, source control and results
 
@@ -72,7 +84,11 @@ Material usage flags are one case where a bulk action prevents a problem in the 
 - An asset that already has the requested value is not modified and not checked out of source control.
 - After each run, a notification shows a summary such as "42 changed, 7 already set, 3 skipped". The Bulk Asset Actions message log lists each skipped or failed asset with the reason and a link to the asset.
 - Invalid input is skipped with an explanation. Examples are an incompatible skeleton, a missing parameter, a wrong asset type or a value out of range.
-- Long runs show a progress bar with a Cancel button. 500 textures take under a second.
+- Long runs show a progress bar with a Cancel button.
+
+Run times on UE 5.8.4 for three actions on generated 512 x 512 textures and 9,800-triangle meshes are below. Each time runs until the engine has finished recompiling the changed textures and meshes. Add prefix includes fixing references and saving.
+
+![Run time on a log scale for 10, 100 and 500 assets. Compression to BC7: 0.5 s, 4.5 s and 21 s. Generate LODs: 5.2 s, 42 s and 3.3 min. Add prefix: 0.5 s, 3.6 s and 40 s](../../assets/blog/bulk-asset-actions/02_run-time.webp)
 
 ## Usage
 

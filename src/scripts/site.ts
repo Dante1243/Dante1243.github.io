@@ -118,6 +118,16 @@ $$('.doc h2[id], .doc h3[id], .art h2[id], .art h3[id]').forEach((h) => {
   h.append(b);
 });
 
+/* images in posts open full size in the screenshot viewer below */
+$$<HTMLImageElement>('.art img').forEach((img) => {
+  img.dataset.full = img.currentSrc || img.src;
+  img.dataset.title = img.alt;
+  img.dataset.sub = 'Image';
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); } });
+});
+
 /* screenshot viewer */
 const lb = $('#lb'), lbi = $<HTMLImageElement>('#lbi'), lbc = $('#lbc');
 let shots: HTMLElement[] = [], at = 0, from: HTMLElement | null = null;

@@ -32,6 +32,10 @@ The server shows what it sends to each connection. A client shows what it receiv
 
 The dashboard (**Tools > Replication Debugger**) has a 60-second bandwidth graph, a sortable actor table, warnings, and a row per connection with saturation, lag and packet loss. When the dashboard is paused, clicking the graph shows all values as they were at that second.
 
+![Bytes per second over 60 seconds for the five actors that sent the most in the demo scene: the inventory at about 10.4 kB/s, the scoreboard at about 2.4 kB/s with one spike to 6.6 kB/s from a multicast RPC, and three bots at about 650 B/s](../../assets/blog/replication-debugger/02_bandwidth-over-time.webp)
+
+The chart above is the plugin's per-actor data from 60 seconds of the demo scene on UE 5.8.4, with a listen server and one client. The spike is one reliable multicast RPC that sends 1,000 integers.
+
 ## Property and RPC breakdown
 
 With the breakdown turned on, each actor lists its replicated properties and RPCs in bytes per second and calls per second. Array elements are counted under their array property. Properties of replicated subobjects, such as inventory items, are counted under the actor that owns them.
@@ -40,9 +44,13 @@ With the breakdown turned on, each actor lists its replicated properties and RPC
 
 The line `(headers / unnamed)` holds traffic that the engine does not attach to a named field. That includes packet and bunch headers and the header in front of each replicated subobject. On the sending side it also includes queued unreliable multicast RPCs, which the engine names on the receiving side only. Their names are visible on a client.
 
+![The demo scoreboard's bytes per second by property and RPC, as received by a client: MulticastKillFeed 2,017 B/s, headers and unnamed 91 B/s, MulticastRoundSummary 67 B/s, MulticastRoundEvent 11 B/s and Score 8 B/s](../../assets/blog/replication-debugger/03_actor-breakdown.webp)
+
 ## How it measures
 
 The plugin needs no engine changes and no project changes. At runtime it replaces the actor channel class with a subclass that counts the data passing through. The data sent over the network is unchanged. With [Iris](https://dev.epicgames.com/documentation/en-us/unreal-engine/iris-replication-system-in-unreal-engine), on UE 5.6 and newer, it wraps Iris's replication stream in the same way. If a project already has its own actor channel class, the plugin leaves that class in place, shows a notice and reports connection totals only.
+
+![Replicated properties and RPCs add up per actor, and actors plus packet overhead add up to each client connection's total. The plugin reads bytes at all three levels](../../assets/blog/replication-debugger/01_where-measured.webp)
 
 Property and RPC names come from the engine's network trace instrumentation, which Networking Insights also uses. In `NetTraceConfig.h`, `UE_NET_TRACE_ENABLED` is 1 when the build is not Shipping and tracing is compiled in. The plugin's module is excluded from Shipping builds.
 
@@ -85,6 +93,10 @@ The dashboard shows the debugger's own cost. Measured on UE 5.8:
 | Capture, with the breakdown on | about 0.2 ms per second |
 | Labels | 15 to 20 microseconds per label per frame |
 | Dashboard, while open | about 3 ms per second |
+
+The table is the time spent in the plugin's own code. I also measured the whole server frame on UE 5.8.4, with a listen server, 2 clients and 100 to 1,000 bots that move every frame. With capture on, the frame time was the same as with the plugin off, within the run-to-run variation. With the breakdown on, the frame took 0.13 to 0.28 ms longer. The breakdown turns on the engine's network trace collection, which then runs inside the engine's replication code, and that time is included.
+
+![Server game thread time per frame with the debugger off, on, and on with the breakdown: 1.63, 1.59 and 1.76 ms at 100 actors, 3.48, 3.48 and 3.76 ms at 500, and 5.21, 5.17 and 5.36 ms at 1,000](../../assets/blog/replication-debugger/04_overhead.webp)
 
 In Development and Test builds the module loads and shows nothing until you open the dashboard or turn on labels.
 

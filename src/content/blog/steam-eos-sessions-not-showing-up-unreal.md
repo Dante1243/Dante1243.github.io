@@ -14,6 +14,8 @@ Two mistakes cost us the most time. We forgot to set the Steam AppID, and sessio
 
 Creating a session does not host a game. The [session interface](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-session-interface-in-unreal-engine) has separate steps to create, start, end and destroy a session, and the host also has to accept connections, for example by opening the map with `?listen`.
 
+![A session goes through create, start, advertised, search and filters for build, search key and settings before a player sees it. It can drop out at each step](../../assets/blog/online-session-doctor/01_session-path.webp)
+
 We found each of these by reading logs, searching forum posts and trying the Advanced Sessions plugin.
 
 ## Steam is disabled in Play In Editor
@@ -25,6 +27,8 @@ Test Steam sessions in **Standalone Game**, with `-game`, or in a packaged Devel
 ## Fallback to the Null subsystem
 
 When the default online subsystem fails to load, `OnlineSubsystemModule.cpp` loads the Null subsystem. The log warning for this fallback is commented out in the engine source. The Null subsystem supports sessions, so creating and finding sessions keeps working, but it finds sessions on the local network only.
+
+![When the Steam subsystem fails to load, the engine loads the Null subsystem without a log warning, and searches find sessions on the local network instead of Steam lobbies](../../assets/blog/online-session-doctor/02_null-fallback.webp)
 
 Steam can fail to load for several reasons. `BaseEngine.ini` has `bEnabled=false` under `[OnlineSubsystemSteam]`, so `DefaultPlatformService=Steam` alone does not enable it. A disabled plugin or a failed Steam start has the same result.
 
@@ -87,6 +91,8 @@ Creating a session with a name that already exists fails with "Cannot create ses
 On [EOS](https://dev.epicgames.com/documentation/en-us/unreal-engine/online-subsystem-eos-plugin-in-unreal-engine), the encryption key setting was named `EncryptionKey` in older versions. `BaseGame.ini` contains `+IniKeyDenylist=EncryptionKey`, which removes that key from packaged builds. EOS then works in the editor and fails in the packaged game. The setting is now named `ClientEncryptionKey`, and a comment in `EOSSettings.h` gives this reason for the rename.
 
 ## What Online Session Doctor checks
+
+![Examples of the checks in four groups: configuration, Steam, EOS and sessions](../../assets/blog/online-session-doctor/04_checks.webp)
 
 - **Config Check** reads the ini files and the command line without starting the game. It has 30 checks for Steam and EOS. Each finding states why it breaks sessions, what to change and which file to edit.
 - **Live Monitor** records each create, start, end, destroy, find and join while the game runs, with the reason for each failure. For a Steam search it reports how many lobbies Steam returned and how many the engine removed for a different build id.

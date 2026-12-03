@@ -22,6 +22,8 @@ The game writes one folder per crash into `Saved/Crashes`. The folder contains:
 - `UEMinidump.dmp`: the minidump.
 - The log, except in Shipping builds.
 
+![The files in one crash folder from a packaged Development build: CrashContext.runtime-xml (27 KB), UEMinidump.dmp (583 KB), the game's log (61 KB) and CrashReportClient.ini (1 KB)](../../assets/blog/crash-inspector/01_crash-folder.webp)
+
 The location depends on the build:
 
 | Build | Crash folders are in |
@@ -40,9 +42,13 @@ Shipping builds write less. `NO_LOGGING` is defined in Shipping unless `USE_LOGG
 
 A frame in the portable callstack is a module and an address. A PDB maps the address to a function, a file and a line. The result is correct only with the PDB produced by the build that crashed. A PDB from another build of the same code can map the address to a different function, and the output does not show that it is wrong.
 
+![The same callstack from a test project crash, as module and offset on the left and as function, file and line after the build's PDB is loaded on the right](../../assets/blog/crash-inspector/04_before-after-stack.webp)
+
 ### The PDB id in the minidump
 
 Each module in a minidump has a CodeView record. For binaries built with current Microsoft toolchains, the record starts with the signature `RSDS`, followed by a GUID, an age and the path of the PDB. The PDB contains the same GUID and age. A PDB belongs to a binary when both values match.
+
+![The minidump records the PDB id of HostProject.exe. The PDB from another build has a different id and is rejected, and the PDB from the build that crashed has the same id and is used](../../assets/blog/crash-inspector/02_pdb-match.webp)
 
 Crash Inspector reads the record from the minidump:
 
@@ -81,11 +87,17 @@ With the launcher engine, engine frames in a packaged game have function names a
 
 After you package, Crash Inspector copies the game's executable and PDB into a local symbol store. The store uses the `<store>/<name>.pdb/<id>/<name>.pdb` layout, which Visual Studio and WinDbg also read. Each build gets a label made from the project version and the configuration, for example `1.0.4 Shipping`. The label is shown on that build's crashes.
 
+![Five steps: package the build, archive its symbols, a player sends the crash, Crash Inspector matches the PDB id, and the callstack becomes readable](../../assets/blog/crash-inspector/03_symbol-flow.webp)
+
 For a build made on a build server or another PC, **Archive Symbols** takes the packaged build folder and finds the PDBs by the id recorded in each executable. Each archived build takes about as much space as its PDB, 100 to 400 MB.
 
 ## Grouping crashes into bugs
 
 Crash Inspector treats two crashes as the same bug when the crash type and the top frames of your code match. The build, the configuration and the engine version do not affect the grouping. The number of frames compared is a setting, with a default of 4. On the plugin's test set, 64 crashes from two engine versions and two build configurations group into 10 bugs, one for each bug in the test game.
+
+![64 test crash reports grouped into 10 bugs: six bugs with 8 reports each, and four with 4 reports each that crash only Development builds](../../assets/blog/crash-inspector/05_grouping.webp)
+
+Four of the bugs have no Shipping crashes, because Shipping compiles out `check()`, `checkf()`, `ensure()` and the array bounds check.
 
 Each bug has a state (New, Investigating, Fixed or Ignored), notes and the version the fix ships in. A crash from that version or a later one marks the bug as regressed. Crashes are read on a background thread. The test inbox of 640 crash reports loads in under 10 seconds.
 

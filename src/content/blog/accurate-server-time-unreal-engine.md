@@ -22,6 +22,8 @@ This code has no correction for the time the value spent in transit. When the cl
 
 A common correction is to add half the ping. In our measurements this left an error of 9 to 13 ms. A ping measures a round trip. It does not show how the delay was split between the two directions, and each direction has jitter.
 
+![One time request. The client sends, the server stamps its time, and the client receives the answer. The stamp was taken somewhere between sending and receiving, and the trip there can take longer than the trip back](../../assets/blog/precise-net-clock/01_ping-exchange.webp)
+
 For scale, a character at the default `MaxWalkSpeed` of 600 cm/s moves 6 cm in 10 ms. At a 133 ms round trip, the engine's clock was 84 ms behind in our tests, which is 50 cm of movement at that speed.
 
 ## How Precise Net Clock estimates the offset
@@ -51,7 +53,15 @@ The benchmark ran a dedicated server (30 Hz) and clients (60 fps) on one PC with
 
 Runs on UE 5.4, with Iris replication and with a 60 Hz server gave similar results. The last row tests clock drift. 200 ppm is a large drift, and PC clocks are usually within about 100 ppm.
 
+The charts below are one 120-second run of the 35 to 65 ms link, measured on every client frame.
+
+![Error against the true server time over the first 60 seconds: GetServerWorldTimeSeconds about 84 ms behind, the half-ping correction about 12 ms behind, and Precise Net Clock within a fraction of a millisecond](../../assets/blog/precise-net-clock/02_error-over-time.webp)
+
+![The error of each method over the whole run, with medians of -83.7 ms for GetServerWorldTimeSeconds, -12.2 ms with half the ping added, and +0.04 ms for Precise Net Clock](../../assets/blog/precise-net-clock/03_error-spread.webp)
+
 The clock uses one 47-byte ping and one 60-byte answer twice a second, about 95 B/s up and 120 B/s down per client. A client is synced within about 2 seconds of joining (1.2 to 1.9 s in the benchmark).
+
+![The first 10 seconds after a client connects. Precise Net Clock is on the server's time from its first sync at 1.7 seconds. The engine's value and the half-ping correction take about 4 seconds to settle at their usual errors](../../assets/blog/precise-net-clock/04_convergence.webp)
 
 ## Limits
 

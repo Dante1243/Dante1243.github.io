@@ -180,7 +180,7 @@ details>p,details>div{color:var(--mute);margin:8px 0 0}
 .art .dt{color:var(--mute);font-size:14px;margin:0 0 22px}
 .art .shot{margin:8px 0 18px}
 .art h2,.art h3{scroll-margin-top:90px}
-.art img{border:1px solid var(--edge);border-radius:12px;margin:20px 0}
+.art img{border:1px solid var(--edge);border-radius:12px;margin:20px 0;cursor:zoom-in}
 .art blockquote{margin:20px 0;padding:12px 18px;border-left:3px solid var(--pc,var(--acc));background:var(--panel);border-radius:0 10px 10px 0}
 .art blockquote p{margin:0;color:var(--mute)}
 .art table{display:block;overflow-x:auto;margin:20px 0}

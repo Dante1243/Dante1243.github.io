@@ -22,7 +22,11 @@ A tester's save stopped loading, and we had no way to see what was in the file. 
 
 The save object follows the header. It is serialized through `FObjectAndNameAsStringProxyArchive`. Each property is written with a tag that contains its name, type and size. A reader can go through the file tag by tag without the save class.
 
+![The start of a test save written on UE 5.8.4, with each field labelled: the GVAS tag, the save, package and engine versions, the custom versions, the save class name, then two properties with their name, type, size, flags and value](../../assets/blog/save-game-inspector/01_sav-layout.webp)
+
 Saving is delta serialization against the class defaults. A value identical to its default is not written. A save from a new game contains few properties, and a property the player never changed is not in the file.
+
+![Six properties of a test save class and the save file. The five that differ from their defaults are written, and the one still at its default value is not](../../assets/blog/save-game-inspector/02_defaults.webp)
 
 ## Changes that break old saves
 
@@ -34,6 +38,8 @@ A save is a list of named, typed values. Changing a name or a type in the class 
 | Blueprint variable renamed | The value is kept. The tag has a property GUID, and the loader resolves it to the current name (`FindPropertyNameFromGuid` in `Class.cpp`). |
 | Type changed | The loader tries to convert the value. If it cannot, the property loads its default. |
 | Default changed | Values equal to the old default were not written, so those saves load the new default. |
+
+![An old save loaded into a changed class. A removed property and a C++ rename without a redirect lose their values, a renamed Blueprint variable is kept by its GUID, an int changed to float is converted, and a string changed to int loads its default](../../assets/blog/save-game-inspector/03_class-changes.webp)
 
 A save written by a newer engine version than the one loading it uses versions the older build does not know.
 
