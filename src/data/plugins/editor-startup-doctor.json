@@ -1,0 +1,355 @@
+{
+ "order": 12,
+ "slug": "editor-startup-doctor",
+ "status": "pending",
+ "cats": [
+  "Performance",
+  "Editor"
+ ],
+ "rel": [
+  "level-heatmap",
+  "blueprint-status-scanner"
+ ],
+ "problem": "My editor takes too long to open",
+ "name": "Editor Startup Doctor",
+ "version": "1.0.0",
+ "fab": "",
+ "color": "#FF3FA4",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Find out exactly why your Unreal Editor takes so long to open: a ranked breakdown by plugin, module, asset loading, shaders and the DDC, with the fix for each culprit.",
+ "storeTitle": "Editor Startup Doctor: Find Why Your Unreal Editor Opens Slowly (Plugins, Assets, Shaders, DDC)",
+ "short": "Find out exactly why your editor takes so long to open. One click measures a real startup in the background and ranks the culprits (plugins, modules, assets, Python scripts, shaders, the Asset Registry and the DDC), each with what to do about it.",
+ "shortHtml": "Find out exactly why your editor takes so long to open. One click measures a real startup in the background and ranks the culprits (plugins, modules, assets, Python scripts, shaders, the Asset Registry and the DDC), each with what to do about it.",
+ "intro": [
+  "Your editor takes a minute to open and you don&#39;t know why. Click Measure Startup and get every second of it, by plugin, module, asset and system, with the fix for the biggest ones.",
+  "<b>Editor Startup Doctor</b> adds a tab (<b>Tools &gt; Editor Startup Doctor</b>) that measures how your project&#39;s editor starts. It opens a second editor of your project in the background with Unreal&#39;s own tracing on, waits until that editor is really ready to work, closes it and shows you where the time went. You keep working in your editor meanwhile; the second window stays hidden."
+ ],
+ "features": [
+  {
+   "h": "Three honest numbers",
+   "p": "Engine ready, Editor visible (the window is on screen) and Ready to work (the first frames, the Asset Registry scan, startup scripts and compiles after the window opened). The engine&#39;s own &quot;Total Editor Startup Time&quot; leaves the last part out."
+  },
+  {
+   "h": "Every second counted once",
+   "p": "A breakdown tree whose rows add up exactly to the startup: each project and engine plugin and its modules (DLL load, StartupModule(), assets it loaded), the startup map and the packages it pulled in, Python startup, shader compiles, asset compiles, the Asset Registry, the Derived Data Cache and Zen, localization, the graphics device, the editor window and layout. Per-phase columns show when each cost was paid. Search by plugin, module or asset."
+  },
+  {
+   "h": "Ranked culprits, each with its fix",
+   "p": "The most expensive problems first, with severity, what was measured and what to do: turn a plugin off, move work out of StartupModule(), load assets when first needed, keep init_unreal.py short, what a cold shader cache costs, with links to Unreal&#39;s docs."
+  },
+  {
+   "h": "Turn a slow plugin off in one click",
+   "p": "&quot;Turn it off...&quot; checks that no enabled plugin depends on it, asks first, backs up your .uproject, records it as disabled exactly as Edit &gt; Plugins does, and offers Restart now and Undo."
+  },
+  {
+   "h": "Prove the fix worked",
+   "p": "Every measurement is kept in History. Compare any two: the phase times with percentages and every row with a faster/slower bar."
+  },
+  {
+   "h": "Warm, cold or several runs",
+   "p": "Measure with your cache (what you pay every day), with an empty Derived Data Cache (what a new machine, a new team member or a cleared cache pays; your own cache is never touched), or take the median of up to 5 runs to beat run-to-run noise."
+  },
+  {
+   "h": "Read Last Startup, instantly",
+   "p": "No second editor: reads this editor&#39;s own startup from its log, with the module times the log has, the Zen server launch and the Asset Registry scan. A list of your real startups from Saved/Logs shows how startup changes over days."
+  },
+  {
+   "h": "Big and broken projects too",
+   "p": "A 13.8-minute cold startup reads in about 4 seconds. If the background editor crashes, quits or times out, you still get a report of everything up to that point, marked incomplete, with the reason."
+  },
+  {
+   "h": "Export",
+   "p": "Markdown and CSV, or copy the report as Markdown for a ticket or a chat. Console commands (<code>EditorStartupDoctor.Measure</code>, <code>.LastStartup</code>, <code>.History</code>, <code>.Cancel</code>, <code>.Open</code>) for scripts."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "Never changes your project by itself. The only change it can make is &quot;Turn it off...&quot;, which asks first, backs up the .uproject and can be undone.",
+    "The measurement runs in a separate, hidden editor process with a timeout and Cancel; your editor and your unsaved work are never touched.",
+    "Reports and traces stay in your project&#39;s Saved/EditorStartupDoctor folder. The plugin sends nothing anywhere: no account, no upload.",
+    "Editor-only: nothing is added to packaged games."
+   ]
+  }
+ ],
+ "setup": "<b>No setup.</b> Enable the plugin, open Tools &gt; Editor Startup Doctor and click Measure Startup.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>EditorStartupDoctor</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "2"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A (editor-only, nothing is added to packaged games)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Measure Startup opens a second editor of your project, so it needs the memory for two editors, and the project must open on its own (a C++ project needs its editor binaries built). A measurement takes about as long as your editor takes to open; an empty-cache measurement of a big project can take many minutes while shaders compile. Read Last Startup needs no second editor. Tested on Windows; the code has nothing platform-specific. No other plugins required."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; Editor Startup Doctor. Settings are in Edit &gt; Editor Preferences &gt; Plugins &gt; Editor Startup Doctor."
+  ],
+  [
+   "Why does it open a second editor?",
+   "To time a startup it has to watch one from the beginning, with tracing on. It starts a hidden second editor of your project, waits until it is ready to work, closes it and reads the trace. Your own editor keeps running and isn&#39;t changed. If you only want a quick look, Read Last Startup reads this editor&#39;s own startup from its log instead, with less detail."
+  ],
+  [
+   "Will it change my project?",
+   "Only if you click &quot;Turn it off...&quot; on a slow plugin and confirm. It backs up your .uproject to Saved/EditorStartupDoctor/Backups first, and the notification has Undo. Nothing else ever writes to your project."
+  ],
+  [
+   "Why is the measured time different from my normal startup?",
+   "Measure Startup is a warm start: your editor already has the engine files in the OS file cache. The first start after a reboot or an engine update is slower (DLLs and shader sources are read from disk). Read Last Startup and the list of real startups show your actual startups from the logs, including those."
+  ],
+  [
+   "What is &quot;Measure with an empty cache (cold)&quot;?",
+   "It measures the startup a new machine, a new team member or a cleared Derived Data Cache pays: shaders and derived data are built again. It uses an empty, separate cache in the local Zen server; your own cache and any shared cache are not touched. On a big project this can take many minutes."
+  ],
+  [
+   "Two measurements give different numbers. Which is right?",
+   "Both. Startups vary by a second or more with what else your PC is doing. Set Runs per measurement to 3 or 5 in the settings to get the median and the spread, and look at the rows that changed, not only the total."
+  ],
+  [
+   "A plugin I need is a culprit. What can I do?",
+   "Keep it, and send its author the culprit card (Copy): it says how much of your startup the plugin costs and where (StartupModule(), assets it loads). Most startup cost can be moved to when the plugin is first used."
+  ],
+  [
+   "Does it work with C++ projects, Blueprint-only projects and Game Feature plugins?",
+   "Yes. Project plugins, engine plugins, marketplace/Fab plugins and Game Feature plugins are each named in the breakdown. A C++ project needs its editor binaries built, as it does to open normally."
+  ],
+  [
+   "What if the measured editor crashes or never finishes?",
+   "You get a partial report of everything up to that point, marked incomplete with the reason (the crash line from its log, the exit code or what it was still waiting for). The timeout is 60 minutes by default."
+  ],
+  [
+   "Is anything uploaded?",
+   "No. Reports and traces stay in your project&#39;s Saved/EditorStartupDoctor folder. The plugin sends nothing anywhere and needs no account."
+  ],
+  [
+   "Which engine versions and platforms?",
+   "Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8, editor on Windows, macOS and Linux. Editor-only: nothing is added to packaged games."
+  ],
+  [
+   "How do I get help or report a bug?",
+   "Email uedondev@gmail.com with your engine version and, if you can, the report exported as Markdown (Export &gt; Save Markdown). It contains plugin and asset names and paths from your project, so check it before you send it."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "See where every second of startup goes",
+   "sub": "Measured in a second editor while you keep working: plugins, modules, assets, shaders, the DDC"
+  },
+  {
+   "file": "02_culprits.webp",
+   "title": "Ranked culprits, each with its fix",
+   "sub": "Slow plugins, Python startup scripts, asset loads, shader compiles, the Asset Registry and the DDC"
+  },
+  {
+   "file": "03_breakdown.webp",
+   "title": "Down to the module and the asset",
+   "sub": "A demo plugin loads 177 engine assets in StartupModule(): every one is listed with its time"
+  },
+  {
+   "file": "04_measure_menu.webp",
+   "title": "Warm, cold or several runs",
+   "sub": "Measure with an empty cache to see what a new machine pays, or take the median of up to 5 runs"
+  },
+  {
+   "file": "05_turnoff.webp",
+   "title": "Turn a slow plugin off in one click",
+   "sub": "Checks what depends on it and backs up the .uproject first, with Undo and Restart now"
+  },
+  {
+   "file": "06_compare.webp",
+   "title": "Prove the fix worked",
+   "sub": "Before and after turning the demo's Telemetry Kit off: the editor opened 1.59 s sooner"
+  },
+  {
+   "file": "07_settings.webp",
+   "title": "Runs, timeout and notifications, your way",
+   "sub": "Editor Preferences > Plugins > Editor Startup Doctor"
+  }
+ ],
+ "guideIntro": "<p>Editor Startup Doctor finds out why your Unreal Editor takes so long to open. It adds a tab, <b>Tools &gt; Editor Startup Doctor</b>.\n<b>Measure Startup</b> opens a hidden second editor of your project with Unreal's tracing on, waits until it is ready to work,\ncloses it and shows where every second went: by plugin, module, asset, Python script, shaders, the Asset Registry and the\nDerived Data Cache. The most expensive problems are listed first, each with what to do about it.\n<b>Read Last Startup</b> gives a quicker estimate from the log of the editor you have open.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Editor Startup Doctor</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Editor Startup Doctor</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin is editor-only: it adds no content to your project and is never included in packaged games. It needs no other plugins.</p>",
+   "headings": [],
+   "summary": "The plugin is editor-only: it adds no content to your project and is never included in packaged games. It needs no other plugins."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Open <b>Tools &gt; Editor Startup Doctor</b>.</li>\n  <li>Click <b>Measure Startup</b>. A status bar shows what the background editor is doing; you can keep working.</li>\n  <li>When it is done (about as long as your editor takes to open), read the <b>Culprits</b> on the left, most expensive first.</li>\n  <li>Click <b>Show in breakdown</b> on a culprit to see its rows on the right, down to modules and assets.</li>\n  <li>Fix the biggest culprit, restart, measure again, and use <b>Compare</b> to see what it saved.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> close other heavy programs while measuring, or set <b>Runs per measurement</b> to 3: startups vary by a second or more between runs.</p>",
+   "headings": [],
+   "summary": "Tip: close other heavy programs while measuring, or set Runs per measurement to 3: startups vary by a second or more between runs."
+  },
+  {
+   "id": "measuring-a-startup",
+   "title": "Measuring a startup",
+   "html": "<p><b>Measure Startup</b> starts a second editor of the same project with the engine's own tracing on (Unreal Insights channels\n<code>cpu</code>, <code>bookmark</code>, <code>log</code>, <code>loadtime</code>, <code>assetloadtime</code>). Its window stays hidden. It waits until that editor\nis ready to work (window open, first frames drawn, the Asset Registry scan, startup scripts and compiles finished), then closes it\nand reads the trace in your editor. The trace and the report are saved under <code>Saved/EditorStartupDoctor</code>.</p>\n<p>The arrow next to the button has more options:</p>\n<ul>\n  <li><b>Measure Startup</b>: a normal measurement with your Derived Data Cache (what you pay every day).</li>\n  <li><b>Measure with an empty cache (cold)</b>: the startup a new machine, a new team member or a cleared cache pays. The background editor uses an empty, separate cache in the local Zen server, so shaders and derived data are built again. Your own cache and shared caches are not touched. On a big project this can take many minutes.</li>\n  <li><b>Runs per measurement, timeout...</b>: opens the settings.</li>\n</ul>\n<p>While it runs: <b>Cancel</b> stops the background editor. If it fails, <b>Show its log</b> opens its run folder.</p>\n<p class=\"note\"><b>Warm start:</b> your editor already has the engine's files in the operating system's file cache, so a measurement is a warm start. The first start after a reboot or an engine update is slower. Read Last Startup (chapter 8) shows your real startups.</p>",
+   "headings": [],
+   "summary": "Measure Startup starts a second editor of the same project with the engine's own tracing on (Unreal Insights channels cpu, bookmark, log, loadtime, assetloadtime). Its window stays hidden. It waits until that editor is ready to work (window open, first frames drawn, the Asset Registry scan, startup scripts and compiles finished), then closes it and reads the trace in your editor. The trace and the report are saved under Saved/EditorStartupDoctor."
+  },
+  {
+   "id": "reading-the-report",
+   "title": "Reading the report",
+   "html": "<h3 id=\"the-three-numbers\">The three numbers</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Number</th><th>Means</th></tr>\n  <tr><td>Editor visible</td><td>The editor window is on screen.</td></tr>\n  <tr><td>Ready to work</td><td>The window is open, the first frames are drawn and the background work the editor waits for is done (Asset Registry scan, startup scripts, compiles). This is the time you actually wait.</td></tr>\n  <tr><td>Engine ready</td><td>The engine finished starting, before the window opens. The engine's own \"Total Editor Startup Time\" in the log ends about here.</td></tr>\n</table></div>\n<p>The bar under the numbers shows the three phases: <b>Engine init</b>, <b>Opening the window</b> and <b>After it opened</b>.</p>\n\n<h3 id=\"where-the-time-went\">Where the time went</h3>\n<p>The breakdown on the right counts every second of the startup once, so its rows add up to the time to Ready to work. Rows include:</p>\n<ul>\n  <li><b>Plugins</b> (project and engine), each with its modules; a module shows <b>Load and register</b>, <b>DLL load</b>, <b>StartupModule()</b> and <b>Assets loaded</b> (every asset it loaded, with its time).</li>\n  <li><b>Startup map</b> and the packages it loaded; <b>Engine content</b>; <b>Waiting for async asset loading</b>.</li>\n  <li><b>Python</b>, <b>Shaders</b>, <b>Asset compiles</b>, <b>Asset Registry</b>, <b>Derived Data Cache and Zen</b>, <b>Localization</b>, <b>Graphics device (RHI)</b>, <b>Editor window and layout</b>, <b>First frames</b>.</li>\n  <li><b>Engine startup (other)</b> and <b>Untraced</b>: engine work with no finer scope in the trace.</li>\n</ul>\n<p>Columns: <b>Share</b> of the whole startup, <b>Time</b>, and the time in each phase. Click a column header to sort. Type in <b>Find a plugin, module or asset</b> to highlight matches and open the rows that lead to them. Right-click a row to copy it, show a package in the Content Browser, open the Plugins window, or expand and collapse.</p>",
+   "headings": [
+    {
+     "id": "the-three-numbers",
+     "text": "The three numbers"
+    },
+    {
+     "id": "where-the-time-went",
+     "text": "Where the time went"
+    }
+   ],
+   "summary": "The bar under the numbers shows the three phases: Engine init, Opening the window and After it opened."
+  },
+  {
+   "id": "culprits-and-fixes",
+   "title": "Culprits and fixes",
+   "html": "<p>Each culprit card says what was measured and what to do, with links: <b>Unreal docs</b>, <b>Show in breakdown</b>, <b>Turn it off...</b> (slow plugins, chapter 6), <b>Plugins window</b> and <b>Copy</b>. A red strip is a major culprit (2 seconds or more, or a tenth of the startup), yellow a smaller one.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Culprit</th><th>Usual fix</th></tr>\n  <tr><td>Plugin X</td><td>Turn it off if the project doesn't use it. If it is yours, move work out of StartupModule() to when it is first needed; if not, send its author the card.</td></tr>\n  <tr><td>Project module X</td><td>Your own code's StartupModule() or the assets it loads; load them when first needed.</td></tr>\n  <tr><td>Startup map X</td><td>Set a lighter Editor Startup Map in Project Settings &gt; Maps &amp; Modes. The card names the heaviest packages it loads.</td></tr>\n  <tr><td>Project assets loaded during startup / Waiting for assets to load</td><td>Hard references from startup code or settings; use soft references and load them later.</td></tr>\n  <tr><td>Python startup</td><td>Turn off the Python Editor Script Plugin if you don't use Python; otherwise keep init_unreal.py scripts short.</td></tr>\n  <tr><td>Shader compiles before / after the editor opened, Shader setup</td><td>Normally a one-time cost after an engine update or a cleared cache. A shared DDC lets the team reuse shaders.</td></tr>\n  <tr><td>Asset compiles before / after the editor opened</td><td>Textures and meshes built for the cache; also a one-time cost per cache.</td></tr>\n  <tr><td>Derived Data Cache setup, Zen server launch</td><td>The local cache starting. Keep the cache on a fast local SSD and excluded from antivirus scanning.</td></tr>\n  <tr><td>Asset Registry scan</td><td>Grows with the number of asset files in the project and its plugins; remove unused content.</td></tr>\n  <tr><td>UnrealBuildTool target query</td><td>The editor asks UnrealBuildTool about the project's targets once after a build; it goes away on the next start.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Each culprit card says what was measured and what to do, with links: Unreal docs, Show in breakdown, Turn it off... (slow plugins, chapter 6), Plugins window and Copy. A red strip is a major culprit (2 seconds or more, or a tenth of the startup), yellow a smaller one."
+  },
+  {
+   "id": "turn-a-plugin-off",
+   "title": "Turn a plugin off",
+   "html": "<p><b>Turn it off...</b> on a slow plugin's card (measured reports only):</p>\n<ol>\n  <li>Checks that the plugin is enabled and that no enabled plugin depends on it (it names the ones that do).</li>\n  <li>Asks you first: if your project's own code or assets need the plugin, they won't build or load until you turn it back on.</li>\n  <li>Backs up your .uproject to <code>Saved/EditorStartupDoctor/Backups/&lt;date&gt;/</code>.</li>\n  <li>Records the plugin as disabled in the .uproject, exactly as Edit &gt; Plugins does.</li>\n</ol>\n<p>The notification offers <b>Restart now</b> and <b>Undo</b>. The change takes effect on the next editor start. You can also turn the plugin back on in Edit &gt; Plugins at any time.</p>",
+   "headings": [],
+   "summary": "Turn it off... on a slow plugin's card (measured reports only):"
+  },
+  {
+   "id": "history-and-compare",
+   "title": "History and Compare",
+   "html": "<p><b>History</b> lists your measurements (newest first) with Editor visible, Ready to work, the number of culprits and a trend bar.\n<b>Open</b> shows one, <b>Compare the two selected</b> opens them in Compare, <b>Delete</b> removes a measurement and its folder.\nThe lower list, <b>Real startups of this project</b>, reads your editor logs in Saved/Logs (the engine keeps the last ones for a few days); <b>Open</b> reads that log.</p>\n<p><b>Compare</b> puts two reports side by side: <b>Before</b> and <b>After</b> pickers, <b>Swap</b>, the three numbers with the change and percentage, and every\ntop-level row with a bar (green faster, red slower). A note warns when one report is a log estimate, when one was measured with an empty cache, or when the engine versions differ.</p>",
+   "headings": [],
+   "summary": "History lists your measurements (newest first) with Editor visible, Ready to work, the number of culprits and a trend bar. Open shows one, Compare the two selected opens them in Compare, Delete removes a measurement and its folder. The lower list, Real startups of this project, reads your editor logs in Saved/Logs (the engine keeps the last ones for a few days); Open reads that log."
+  },
+  {
+   "id": "read-last-startup",
+   "title": "Read Last Startup",
+   "html": "<p><b>Read Last Startup</b> reads the startup of the editor you have open from its log, with no second editor and no waiting. The log has less detail than a trace:\nmodule load times (so plugin times are estimates), the engine's startup time, the Zen server launch and the Asset Registry scan. Use it for a quick look and Measure Startup for the full picture.</p>",
+   "headings": [],
+   "summary": "Read Last Startup reads the startup of the editor you have open from its log, with no second editor and no waiting. The log has less detail than a trace: module load times (so plugin times are estimates), the engine's startup time, the Zen server launch and the Asset Registry scan. Use it for a quick look and Measure Startup for the full picture."
+  },
+  {
+   "id": "export-and-console-commands",
+   "title": "Export and console commands",
+   "html": "<p><b>Export</b>: <b>Save as Markdown...</b> (phases, culprits with fixes, the biggest rows), <b>Save as CSV...</b> (every breakdown row with its times),\n<b>Copy as Markdown</b> (for a ticket or a chat), and <b>Open the Saved/EditorStartupDoctor folder</b>.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Console command</th><th>What it does</th></tr>\n  <tr><td><code>EditorStartupDoctor.Open</code></td><td>Opens the tab.</td></tr>\n  <tr><td><code>EditorStartupDoctor.Measure</code></td><td>Measures a startup and writes Markdown and CSV next to the report. Add <code>-cold</code> for an empty cache.</td></tr>\n  <tr><td><code>EditorStartupDoctor.LastStartup</code></td><td>Reads this editor's startup from its log.</td></tr>\n  <tr><td><code>EditorStartupDoctor.History</code></td><td>Prints the real startups found in Saved/Logs.</td></tr>\n  <tr><td><code>EditorStartupDoctor.Cancel</code></td><td>Stops a running measurement.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Export: Save as Markdown... (phases, culprits with fixes, the biggest rows), Save as CSV... (every breakdown row with its times), Copy as Markdown (for a ticket or a chat), and Open the Saved/EditorStartupDoctor folder."
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Editor Preferences &gt; Plugins &gt; Editor Startup Doctor</b> (saved per user and per project):</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Timeout (minutes)</td><td>Stops the background editor if it isn't ready by then; you still get a partial report.</td><td>60</td></tr>\n  <tr><td>Runs Per Measurement</td><td>1 to 5. With more than one, the report is the median run, with the spread of the others.</td><td>1</td></tr>\n  <tr><td>Runs to Keep</td><td>Keeps the trace and log of the last this many runs in Saved/EditorStartupDoctor/Runs (0 keeps all). The reports stay in History either way.</td><td>5</td></tr>\n  <tr><td>Notify when Done</td><td>A notification when a measurement finishes or fails.</td><td>On</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Editor Preferences > Plugins > Editor Startup Doctor (saved per user and per project):"
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"the-measurement-fails-at-once\">The measurement fails at once.</h3>\n<p>The second editor must be able to open the project on its own: a C++ project needs its editor binaries built. Click <b>Show its log</b> to see why it stopped.</p>\n<h3 id=\"the-report-says-incomplete\">The report says \"incomplete\".</h3>\n<p>The background editor crashed, quit with an error or hit the timeout. The report shows everything up to that point and the reason (the crash line from its log, the exit code or what it was waiting for).</p>\n<h3 id=\"why-is-the-measured-time-different-from-my-normal-startup\">Why is the measured time different from my normal startup?</h3>\n<p>A measurement is a warm start, and other programs on your PC change the numbers. See chapter 3, and use Runs per measurement for a median.</p>\n<h3 id=\"does-it-need-much-memory\">Does it need much memory?</h3>\n<p>For a moment you have two editors of the project open, so it needs the memory for two. Reading a trace takes little: a 14-minute cold startup's trace was read in about 4 seconds.</p>\n<h3 id=\"will-it-change-my-project\">Will it change my project?</h3>\n<p>Only through Turn it off..., after you confirm, with a backup and Undo. Nothing else writes to your project.</p>\n<h3 id=\"is-anything-uploaded\">Is anything uploaded?</h3>\n<p>No. Reports and traces stay in Saved/EditorStartupDoctor; the plugin sends nothing anywhere.</p>\n<h3 id=\"can-i-delete-saved-editorstartupdoctor\">Can I delete Saved/EditorStartupDoctor?</h3>\n<p>Yes, at any time with the editor closed. You lose the History and the .uproject backups.</p>",
+   "headings": [
+    {
+     "id": "the-measurement-fails-at-once",
+     "text": "The measurement fails at once."
+    },
+    {
+     "id": "the-report-says-incomplete",
+     "text": "The report says \"incomplete\"."
+    },
+    {
+     "id": "why-is-the-measured-time-different-from-my-normal-startup",
+     "text": "Why is the measured time different from my normal startup?"
+    },
+    {
+     "id": "does-it-need-much-memory",
+     "text": "Does it need much memory?"
+    },
+    {
+     "id": "will-it-change-my-project",
+     "text": "Will it change my project?"
+    },
+    {
+     "id": "is-anything-uploaded",
+     "text": "Is anything uploaded?"
+    },
+    {
+     "id": "can-i-delete-saved-editorstartupdoctor",
+     "text": "Can I delete Saved/EditorStartupDoctor?"
+    }
+   ],
+   "summary": "The second editor must be able to open the project on its own: a C++ project needs its editor binaries built. Click Show its log to see why it stopped."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, what you did, what happened, and if you can the report saved as Markdown (Export &gt; Save as Markdown...). The report contains plugin and asset names and paths from your project, so check it before you send it.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: Measure Startup (warm or cold, 1 to 5 runs), breakdown by plugin, module, asset and system, ranked culprits with fixes, Turn it off for slow plugins, Read Last Startup, History, Compare, Markdown and CSV export.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: Measure Startup (warm or cold, 1 to 5 runs), breakdown by plugin, module, asset and system, ranked culprits with fixes, Turn it off for slow plugins, Read Last Startup, History, Compare, Markdown and CSV export.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "date": "2026-12-01"
+  }
+ ],
+ "source": "EditorStartupDoctor"
+}

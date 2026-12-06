@@ -20,6 +20,7 @@ const count = (c: string) => (c === 'All' ? LIVE.length : LIVE.filter((p) => p.c
       <div class="prods">{LIVE.map((p, i) => <ProductCard p={p} eager={i < 3} />)}</div>
     </div>
   </section>
+  {(PENDING.length > 0 || SOON.length > 0) && (
   <section class="band tight" id="coming-soon">
     <div class="wrap">
       <div class="sec"><h2>Coming soon</h2></div>
@@ -30,4 +31,5 @@ const count = (c: string) => (c === 'All' ? LIVE.length : LIVE.filter((p) => p.c
       <div style="margin-top:20px;max-width:560px"><Newsletter title="Hear when they launch" text="One email when each of these is on Fab." /></div>
     </div>
   </section>
+  )}
 </Base>

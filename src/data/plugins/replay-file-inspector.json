@@ -1,0 +1,363 @@
+{
+ "order": 13,
+ "slug": "replay-file-inspector",
+ "status": "pending",
+ "cats": [
+  "Debugging"
+ ],
+ "rel": [
+  "replication-debugger",
+  "save-game-inspector"
+ ],
+ "problem": "A replay file won't play",
+ "name": "Replay File Inspector",
+ "version": "1.0.0",
+ "fab": "",
+ "color": "#FF4040",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Open any .replay file in the editor: see its header, timeline, checkpoints and events, find out whether it will play in this build, play it from any moment, and repair cut-off replays to a copy.",
+ "storeTitle": "Replay File Inspector - View, Check, Play and Repair .replay Files in the Editor",
+ "short": "Open any Unreal Engine .replay file in the editor: header, versions, timeline, checkpoints and every event. It tells you whether the replay will play in this build and why not, plays it in Play In Editor from any event or checkpoint, and repairs cut-off recordings to a copy.",
+ "shortHtml": "Open any Unreal Engine .replay file in the editor: header, versions, timeline, checkpoints and every event. It tells you whether the replay will play in this build and why not, plays it in Play In Editor from any event or checkpoint, and repairs cut-off recordings to a copy.",
+ "intro": [
+  "A tester sends a replay that won&#39;t load. A crash leaves a recording half-written. A new build stops playing last week&#39;s replays, and the engine only logs &quot;Demo file is corrupt&quot;. Open the .replay file and see what is in it, whether it will play here, and exactly why not.",
+  "<b>Replay File Inspector</b> adds an editor tab under <b>Tools &gt; Replay File Inspector</b> for the replays recorded by the engine&#39;s replay system (DemoNetDriver and the local file streamer, the default):"
+ ],
+ "features": [
+  {
+   "h": "Will it play here?",
+   "p": "The checks the engine makes when it opens a replay, run against your project before you press Play: complete file, file structure, file format versions, the replay header, network versions (EngineNetworkVersion, GameNetworkVersion and the Replay version), whether the map exists in this project, compression and encryption. Each check gives the reason in plain words, with the values from the file and from this build."
+  },
+  {
+   "h": "Timeline",
+   "p": "Data rate per chunk, checkpoints, and one lane per event group (kills, rounds, bookmarks...). Hover for details, click an event or checkpoint to select it. Where a cut-off or crashed file&#39;s data ends is marked."
+  },
+  {
+   "h": "Play from any moment",
+   "p": "Play In Editor from the start, from a selected checkpoint, or from 2 s before a selected event (double-click it in the list). Or launch it from the start in a standalone game. When playback fails, the tab shows the engine&#39;s reason within seconds (missing map, replay from a newer build)."
+  },
+  {
+   "h": "Events, Chunks, Header, Problems",
+   "p": "Every event with time, group, metadata, id and data size, searchable by group, id or metadata. Every chunk with its byte offset, size and time. Every header field, with the custom version GUIDs and names. Every structural problem with its byte offset."
+  },
+  {
+   "h": "Repair to a copy",
+   "p": "Cut-off and crashed recordings are saved as <code>&lt;name&gt;_Repaired.replay</code>: cut at the last complete chunk, marked finished, length fixed, duplicate header and checkpoint chunks cleared. The copy is read back and checked before it is kept."
+  },
+  {
+   "h": "Export",
+   "p": "JSON (everything read from the file, plus the checks), CSV (one row per chunk) and a plain-text report for bug trackers (Copy Report)."
+  },
+  {
+   "h": "Big files",
+   "p": "The file is streamed and replay data is never loaded: a 2.2 GB replay with 90,731 chunks opens in about a second, reading 1.6% of the file."
+  },
+  {
+   "h": "Compressed and encrypted replays",
+   "p": "(written by a game&#39;s own streamer) - the header, chunk list, events and checkpoints are still shown, and the check explains which parts are in the game&#39;s own format."
+  },
+  {
+   "h": "Your replay folders",
+   "p": "Lists the project&#39;s Saved/Demos, or with one checkbox the replays of a packaged Windows build of the project. Drop any .replay file on the tab to open it."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "The opened file is never modified. Repair always writes a new file next to it and never overwrites one.",
+    "The reader is bounds-checked and never trusts the file: it is tested against thousands of cut-off files and about 29,000 corrupted ones without a crash.",
+    "Playing a replay that the checks say won&#39;t play asks first.",
+    "A small public C++ API (read, check, repair, export) for your own tools, and console commands <code>ReplayInspector.Open</code>, <code>ReplayInspector.Play</code> and <code>ReplayInspector.Check</code>."
+   ]
+  }
+ ],
+ "setup": "<b>No setup.</b> Enable the plugin, open Tools &gt; Replay File Inspector, and click a replay (or drop a .replay file on the tab). Editor-only: nothing is added to your packaged game.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>ReplayInspector</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "25 C++ classes and structs (Slate UI, the replay reader, checks, repair and playback;"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A (editor-only, not included in packaged games)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Reads replays written by the engine&#39;s local file replay streamer (the default, used by"
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; Replay File Inspector (in the Replays section). You can also drop a .replay file on the tab, or run <code>ReplayInspector.Open &lt;path&gt;</code> in the console."
+  ],
+  [
+   "Which replay files can it read?",
+   "The .replay files written by the engine&#39;s local file replay streamer: <code>demorec</code> in the console, UReplaySubsystem::RecordReplay / UGameInstance::StartRecordingReplay, client or server recordings, finished or still being recorded, in every version Unreal Engine 5 can play. Older replays the engine no longer plays are reported as too old."
+  ],
+  [
+   "What does &quot;Will it play here?&quot; check?",
+   "The same things the engine checks when it opens a replay: that the file is complete, its structure, the file format versions, the replay header, the network versions (a replay plays only on the same or a newer build), that the map exists in this project, and compression or encryption. It also shows the engine version, changelist and recording settings for reference."
+  ],
+  [
+   "The engine says &quot;Demo file is corrupt&quot;, but the file looks fine.",
+   "That is usually a replay recorded with a newer engine or game build: the engine reports a newer network version as a corrupt file. The Network versions check shows the version in the replay and in your build."
+  ],
+  [
+   "Can it fix a replay from a crashed game?",
+   "Yes, when at least one complete chunk of replay data was written. Repair saves a copy that ends at the last complete chunk and is marked finished, so it plays up to that point. A crash in the first chunk interval (about 20 s by default) leaves too little to play; the repair says so."
+  ],
+  [
+   "Is my original file safe?",
+   "Yes. Nothing ever writes to the opened file. Repair writes <code>&lt;name&gt;_Repaired.replay</code> next to it and never overwrites an existing file."
+  ],
+  [
+   "Can it play a replay from the middle?",
+   "Yes. Select a checkpoint or an event on the timeline (or double-click an event) and press Play from Selection: Play In Editor starts at that checkpoint, or 2 s before the event."
+  ],
+  [
+   "Does it decode the actors and properties inside the replay?",
+   "No. It reads everything around them (header, versions, chunks, checkpoints, events and their metadata) and lets the engine play the replay itself. Decoding actor data needs the game&#39;s own classes."
+  ],
+  [
+   "How big a replay can it open?",
+   "Tested with a 2.2 GB replay with 90,731 chunks: it opens in about a second, because replay data is never loaded."
+  ],
+  [
+   "My game compresses or encrypts its replays.",
+   "The file info, chunk list, events and checkpoint times are still shown. The check explains which parts are in your game&#39;s own format (replay data and checkpoints; event data when encrypted) and what that means for playback."
+  ],
+  [
+   "Can I open replays from a packaged build?",
+   "Yes, any .replay file can be opened from disk or dropped on the tab. On Windows, the &quot;Packaged game replays&quot; checkbox lists the replays of a packaged build of the current project (%LOCALAPPDATA%\\&lt;Project&gt;\\Saved\\Demos)."
+  ],
+  [
+   "Is anything added to my project or packaged game?",
+   "No. It&#39;s one editor module with no content; it is not included in packaged games."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source, as with every Fab code plugin."
+  ],
+  [
+   "How do I get help or report a bug?",
+   "Email uedondev@gmail.com with the engine version and the text from Copy Report (or the .replay file, if you can share it)."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "Open any .replay file in the editor",
+   "sub": "Header, timeline, checkpoints and all 81 events of a ranked match, and whether it will play here"
+  },
+  {
+   "file": "02_play.webp",
+   "title": "Play it from any moment",
+   "sub": "Pick an event or checkpoint on the timeline: Play In Editor starts 2 s before it"
+  },
+  {
+   "file": "03_repair.webp",
+   "title": "Repair cut-off replays to a copy",
+   "sub": "Cut at the last complete chunk and marked finished. The original file is never changed"
+  },
+  {
+   "file": "04_newer.webp",
+   "title": "Know why a replay won't play",
+   "sub": "A UE 5.8 replay opened in UE 5.4: network version 44 vs 34, so the engine refuses it"
+  },
+  {
+   "file": "05_events.webp",
+   "title": "Every event, searchable",
+   "sub": "Filter by group, id or metadata: 17 headshots out of 81 events"
+  },
+  {
+   "file": "06_header.webp",
+   "title": "Every version that decides playback",
+   "sub": "File, network and engine versions with their GUIDs, changelist, live, compressed and encrypted flags"
+  },
+  {
+   "file": "07_chunks.webp",
+   "title": "Every chunk, down to the byte",
+   "sub": "Offset, size, time and data rate of every data chunk, checkpoint and event in the file"
+  }
+ ],
+ "guideIntro": "<p>Replay File Inspector opens the <code>.replay</code> files recorded by Unreal Engine's replay system in the editor.\nIt shows the replay's header, versions, length, checkpoints and events on a timeline, tells you whether the replay\nwill play in this build of your project and why not, plays it in Play In Editor from any checkpoint or event, and\nrepairs cut-off or crashed recordings to a copy. It reads the file with its own bounds-checked reader and never\nchanges the file you open. It lives under <b>Tools &gt; Replay File Inspector</b> and needs no setup and no\ncontent.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Replay File Inspector</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Replay File Inspector</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin is editor-only: it adds nothing to your project's content and is never included in packaged games. It\nneeds no other plugins.</p>",
+   "headings": [],
+   "summary": "The plugin is editor-only: it adds nothing to your project's content and is never included in packaged games. It needs no other plugins."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Record a replay if you don't have one: start Play In Editor, type <code>demorec MyReplay</code> in the console,\n  play for a while, then type <code>demostop</code>. The file is <code>Saved/Demos/MyReplay.replay</code>.</li>\n  <li>Open <b>Tools &gt; Replay File Inspector</b>. The project's replays are listed on the left.</li>\n  <li>Click a replay. The banner says whether it will play here; the timeline shows its data, checkpoints and events.</li>\n  <li>Click an event or checkpoint on the timeline and press <b>Play from Selection</b> to watch it in Play In Editor.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> drop any <code>.replay</code> file on the tab to open it, for example one a tester sent you.\nSeveral files at once: the first opens and the rest join the list.</p>",
+   "headings": [],
+   "summary": "Tip: drop any .replay file on the tab to open it, for example one a tester sent you. Several files at once: the first opens and the rest join the list."
+  },
+  {
+   "id": "the-inspector-tab",
+   "title": "The inspector tab",
+   "html": "<h3 id=\"replay-list-left\">Replay list (left)</h3>\n<p>The replays in the project's <code>Saved/Demos</code> folder, newest first, with name, file, length and size. A warning\nicon marks files that are cut off or broken. Tick <b>Packaged game replays</b> to list the replays of a packaged Windows\nbuild of this project instead (<code>%LOCALAPPDATA%\\&lt;Project&gt;\\Saved\\Demos</code>). Files you opened from other\nfolders stay at the top of the list. The refresh button lists the folder again; the folder button shows it in your\nfile browser.</p>\n\n<h3 id=\"toolbar\">Toolbar</h3>\n<div class=\"scroll\"><table>\n  <tr><th>Button</th><th>What it does</th></tr>\n  <tr><td>Open... (Ctrl+O)</td><td>Open a <code>.replay</code> file from disk.</td></tr>\n  <tr><td>Reload (F5)</td><td>Read the file again, for example while it is still being recorded.</td></tr>\n  <tr><td>Play</td><td>Play the replay from the start in Play In Editor.</td></tr>\n  <tr><td>Play from Selection</td><td>Play from the time selected on the timeline (see section 5).</td></tr>\n  <tr><td>Standalone</td><td>Play the replay from the start in a separate game process (<code>-game</code> with <code>demoplay</code>).</td></tr>\n  <tr><td>Stop</td><td>End the Play In Editor session playing the replay (shown while one runs).</td></tr>\n  <tr><td>Repair...</td><td>Save a repaired copy (see section 6). Enabled when the file needs it.</td></tr>\n  <tr><td>Export JSON..., Export CSV..., Copy Report</td><td>See section 7.</td></tr>\n  <tr><td>Folder button</td><td>Show the file in your file browser.</td></tr>\n</table></div>\n<p>While a replay is playing, a status line under the toolbar says what is happening (\"Loading the replay's map...\",\n\"Playing ... from 96.4 s in Play In Editor.\") or why playback failed.</p>\n\n<h3 id=\"verdict-banner-and-summary\">Verdict banner and summary</h3>\n<p>The banner gives the answer first: <b>Will play here</b> (green), <b>Should play here, but ...</b> (amber, for\nexample a recording that never finished) or <b>Won't play here: ...</b> (red) with the reason, and a <b>Repair...</b>\nbutton when a repair can help. Under it: the replay's friendly name, path, length (and where its data really ends\nwhen that differs), recording time (UTC), size, map, the engine build it was recorded with, who recorded it (server\nor client, and the platform), the chunk counts and its state (finished, live/unfinished or cut off).</p>\n\n<h3 id=\"timeline\">Timeline</h3>\n<p>From the top: the data rate of each replay data chunk (bar height is bytes per second; the peak is shown on the\nleft), the checkpoints, and one lane per event group with its event count (the five busiest groups, then \"Other\nevents\"). Hover over the timeline to see the time and what is under the cursor. Click to select a time, an event or\na checkpoint; the selection is written under the timeline with the time Play from Selection will start at. When a\nfile is cut off or never finished, the part after its data ends is shaded and marked \"data ends\".</p>\n\n<h3 id=\"views-ctrl-1-to-ctrl-5\">Views (Ctrl+1 to Ctrl+5)</h3>\n<div class=\"scroll\"><table>\n  <tr><th>View</th><th>Shows</th></tr>\n  <tr><td>Will it play here?</td><td>Each check from section 4 with a pass, info, warning or fail icon and the reason.</td></tr>\n  <tr><td>Events</td><td>Every event the game added while recording (<code>AddEvent</code> / <code>AddOrUpdateEvent</code>): time, group, metadata, id and data size. Type in the filter box to search groups, ids and metadata; pick one group with the menu on the right. Double-click an event to play from 2 s before it.</td></tr>\n  <tr><td>Chunks</td><td>Every chunk in file order: number, byte offset, type (header, replay data, checkpoint, event), size, time and details (data rate, checkpoint id, event group and metadata).</td></tr>\n  <tr><td>Header</td><td>Every field of the file info and the replay (demo) header: file and header versions with their custom version GUIDs and names, network version, changelist, engine version, package versions, maps and when they load, header flags, game-specific data and recording settings.</td></tr>\n  <tr><td>Problems</td><td>What is wrong in the file structure, each with its byte offset.</td></tr>\n</table></div>",
+   "headings": [
+    {
+     "id": "replay-list-left",
+     "text": "Replay list (left)"
+    },
+    {
+     "id": "toolbar",
+     "text": "Toolbar"
+    },
+    {
+     "id": "verdict-banner-and-summary",
+     "text": "Verdict banner and summary"
+    },
+    {
+     "id": "timeline",
+     "text": "Timeline"
+    },
+    {
+     "id": "views-ctrl-1-to-ctrl-5",
+     "text": "Views (Ctrl+1 to Ctrl+5)"
+    }
+   ],
+   "summary": "The replays in the project's Saved/Demos folder, newest first, with name, file, length and size. A warning icon marks files that are cut off or broken. Tick Packaged game replays to list the replays of a packaged Windows build of this project instead (%LOCALAPPDATA%\\<Project>\\Saved\\Demos). Files you opened from other folders stay at the top of the list. The refresh button lists the folder again; the folder button shows it in your file browser."
+  },
+  {
+   "id": "will-it-play-here",
+   "title": "Will it play here?",
+   "html": "<p>When the engine opens a replay it checks the file and refuses it if any check fails, often with a message that\ndoesn't say why (\"Demo file is corrupt\"). The inspector runs the same checks against your project before you press\nPlay:</p>\n<div class=\"scroll\"><table>\n  <tr><th>Check</th><th>Fails when</th></tr>\n  <tr><td>Replay file</td><td>The file isn't a replay (wrong magic number) or is nearly empty.</td></tr>\n  <tr><td>Complete file</td><td>The file is cut off in the middle of a chunk (the recording stopped while writing, or the copy is incomplete). A replay marked live, whose recording never finished, is a warning: it plays as a live replay up to its last saved data.</td></tr>\n  <tr><td>File structure</td><td>A second header chunk, a repeated checkpoint id, overlapping replay data, or encryption without a key.</td></tr>\n  <tr><td>File format</td><td>The file's format versions are newer than this build's, missing or invalid.</td></tr>\n  <tr><td>Replay header</td><td>No header chunk, a damaged header, or a header older than any version Unreal Engine 5 plays (version 13).</td></tr>\n  <tr><td>Network versions</td><td>The replay was recorded with a newer EngineNetworkVersion, GameNetworkVersion or Replay version than this build. A replay plays only on the same or a newer build. The engine reports this as \"Demo file is corrupt\".</td></tr>\n  <tr><td>Map</td><td>The replay's map isn't in this project (a later map it travels to is a warning).</td></tr>\n  <tr><td>Compression and encryption</td><td>The file is compressed or encrypted and the project uses the engine's default replay streamer, which can't read it. A warning when your project uses its own streamer (see section 8).</td></tr>\n  <tr><td>Engine, Replay lists, Game data, Recording flags</td><td>Information only: the engine build the replay was recorded with, the network version and changelist (they don't stop playback, but in-game replay lists built with <code>EnumerateStreams</code> leave non-matching replays out), game-specific header data (your game code can still refuse a replay there) and recording settings.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "When the engine opens a replay it checks the file and refuses it if any check fails, often with a message that doesn't say why (\"Demo file is corrupt\"). The inspector runs the same checks against your project before you press Play:"
+  },
+  {
+   "id": "playing-a-replay",
+   "title": "Playing a replay",
+   "html": "<ul>\n  <li><b>Play</b> starts Play In Editor and plays the replay from the start.</li>\n  <li><b>Play from Selection</b> starts at the selected checkpoint, at 2 s before a selected event (so you see what led\n  up to it), or at a time you clicked on the timeline. Double-clicking an event in the Events view does the same.</li>\n  <li><b>Standalone</b> launches the project as a game (<code>-game -windowed</code>) and plays the replay from the start\n  with <code>demoplay</code>. A file whose path has spaces or commas is first copied to <code>Saved/Demos</code> as\n  <code>ReplayInspector_&lt;name&gt;.replay</code>, because <code>demoplay</code> takes the replay as one word.</li>\n</ul>\n<p>Playback uses the engine's own replay system (<code>UReplaySubsystem::PlayReplay</code>, then\n<code>GotoTimeInSeconds</code>), so you see exactly what your game would show. If the engine refuses the replay, the\nstatus line shows the reason within a few seconds, for example \"the replay's map couldn't be loaded (Result=LoadMap):\nit isn't in this project\" or the engine's line about a newer EngineNetworkVersion. If the checks already say the\nreplay won't play, you are asked before playback starts.</p>",
+   "headings": [],
+   "summary": "Playback uses the engine's own replay system (UReplaySubsystem::PlayReplay, then GotoTimeInSeconds), so you see exactly what your game would show. If the engine refuses the replay, the status line shows the reason within a few seconds, for example \"the replay's map couldn't be loaded (Result=LoadMap): it isn't in this project\" or the engine's line about a newer EngineNetworkVersion. If the checks already say the replay won't play, you are asked before playback starts."
+  },
+  {
+   "id": "repairing-a-replay",
+   "title": "Repairing a replay",
+   "html": "<p>A game that crashes or is killed while recording leaves a replay that is marked live, and often a last chunk that\nwas only half written. The engine refuses a cut-off file outright. <b>Repair...</b> shows what it will do, then saves\na copy next to the file as <code>&lt;name&gt;_Repaired.replay</code> (<code>_Repaired2</code> and so on if that exists)\nand opens it. The copy:</p>\n<ul>\n  <li>ends at the last complete chunk;</li>\n  <li>is marked finished, with its length set to where its data ends;</li>\n  <li>has a second header chunk and repeated checkpoint ids cleared, the way the engine clears chunks it rewrites.</li>\n</ul>\n<p>The copy is read back and must pass every check before it replaces the temporary file. The opened file is never\nwritten to, and an existing file is never overwritten.</p>\n<p>Repair refuses, and says why, when there is nothing to keep: no complete header, an unreadable replay header,\noverlapping data, or no complete chunk of replay data. It warns when only one chunk of replay data is left from a file\nthat was cut off or never finished: the engine loads such a replay's map but doesn't start it. That happens when the\ngame crashed within the first chunk interval (about 20 s by default).</p>",
+   "headings": [],
+   "summary": "A game that crashes or is killed while recording leaves a replay that is marked live, and often a last chunk that was only half written. The engine refuses a cut-off file outright. Repair... shows what it will do, then saves a copy next to the file as <name>_Repaired.replay (_Repaired2 and so on if that exists) and opens it. The copy:"
+  },
+  {
+   "id": "export-and-reports",
+   "title": "Export and reports",
+   "html": "<ul>\n  <li><b>Export JSON...</b> writes everything read from the file: file info, replay header, levels, every chunk, every\n  event with its metadata, the problems, and the results of the checks.</li>\n  <li><b>Export CSV...</b> writes one row per chunk (offset, type, size, times, group, id, metadata) for spreadsheets.</li>\n  <li><b>Copy Report</b> copies a plain-text summary (versions, checks, problems) to the clipboard, ready to paste into\n  a bug report.</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "big-compressed-and-encrypted-replays",
+   "title": "Big, compressed and encrypted replays",
+   "html": "<p><b>Big files.</b> The replay data itself is never loaded: the reader follows the chunk list and reads only the small\nparts it shows. A 2.2 GB replay with 90,731 chunks opened in about a second in our tests, reading 1.6% of the file,\nand its repair took 2 s. The timeline draws at most one bar or marker per pixel, so long replays with thousands of\nevents stay fast.</p>\n<p><b>Compressed or encrypted replays.</b> The engine has hooks for compression and encryption in its local file\nstreamer but no implementation: only a game's own streamer writes such files. In them, the replay data and\ncheckpoints are in the game's own format (compressed and/or encrypted), and event data too when encrypted. The file\ninfo, the replay header, the chunk list, and the ids, groups, metadata and times of events and checkpoints are not,\nso the inspector shows all of those. The Size shows the data's size on disk and uncompressed, and the\n\"Compression and encryption\" check explains what this means for playback in your project. A finished encrypted\nreplay keeps its key in the file; the cipher is your game's.</p>",
+   "headings": [],
+   "summary": "Big files. The replay data itself is never loaded: the reader follows the chunk list and reads only the small parts it shows. A 2.2 GB replay with 90,731 chunks opened in about a second in our tests, reading 1.6% of the file, and its repair took 2 s. The timeline draws at most one bar or marker per pixel, so long replays with thousands of events stay fast."
+  },
+  {
+   "id": "reference-console-commands-and-c-api",
+   "title": "Reference: console commands and C++ API",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Command</th><th>What it does</th></tr>\n  <tr><td><code>ReplayInspector.Open [&lt;path.replay&gt;]</code></td><td>Opens the tab, and the file if given.</td></tr>\n  <tr><td><code>ReplayInspector.Play &lt;path.replay&gt; [&lt;seconds&gt;]</code></td><td>Plays the file in Play In Editor, from a time if given.</td></tr>\n  <tr><td><code>ReplayInspector.Check &lt;path.replay&gt;</code></td><td>Logs what is in the file and the result of the checks (also works in commandlets).</td></tr>\n</table></div>\n<p>Your own editor tools can use the same code. Add <code>\"ReplayInspector\"</code> to your editor module's\ndependencies and include the public headers (all in the <code>ReplayInspector</code> namespace):</p>\n<div class=\"scroll\"><table>\n  <tr><th>Header</th><th>Functions</th></tr>\n  <tr><td><code>ReplayFile.h</code></td><td><code>ReadReplayFile(Path, Out)</code>, <code>ReadReplayBytes(Bytes, Out)</code> fill an <code>FReplayFile</code> (file info, demo header, chunks, issues); <code>DescribeReplay(File)</code>.</td></tr>\n  <tr><td><code>ReplayCompatibility.h</code></td><td><code>CheckCompatibility(File, GetCurrentEnvironment())</code> returns an <code>FCompatibilityReport</code> with <code>WillPlay()</code>, <code>Summary()</code> and each check.</td></tr>\n  <tr><td><code>ReplayRepair.h</code></td><td><code>NeedsRepair</code>, <code>CanRepair</code>, <code>PreviewRepair</code>, <code>MakeRepairedPath</code>, <code>RepairReplayToCopy(Source, Dest, Result)</code>, <code>RepairReplayBytes</code>.</td></tr>\n  <tr><td><code>ReplayExport.h</code></td><td><code>ExportJson</code>, <code>ExportChunksCsv</code>, <code>MakeTextReport</code>, <code>GetDataRate</code>, <code>FormatBytes</code>, <code>FormatTimeMS</code>.</td></tr>\n  <tr><td><code>ReplayPlayback.h</code></td><td><code>FReplayPlayback::Get().StartInPIE(Path, Seconds)</code>, <code>LaunchStandalone</code>, <code>Stop</code>, <code>GetState</code>, <code>OnStateChanged</code>.</td></tr>\n</table></div>\n<pre>#include \"ReplayFile.h\"\n#include \"ReplayCompatibility.h\"\n\nReplayInspector::FReplayFile Replay;\nif (ReplayInspector::ReadReplayFile(Path, Replay))\n{\n    const ReplayInspector::FCompatibilityReport Report =\n        ReplayInspector::CheckCompatibility(Replay, ReplayInspector::GetCurrentEnvironment());\n    UE_LOG(LogTemp, Display, TEXT(\"%s\"), *Report.Summary());\n}</pre>",
+   "headings": [],
+   "summary": "Your own editor tools can use the same code. Add \"ReplayInspector\" to your editor module's dependencies and include the public headers (all in the ReplayInspector namespace):"
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"i-don-t-see-my-replays-in-the-list\">I don't see my replays in the list.</h3>\n<p>The list shows the project's <code>Saved/Demos</code> folder. Replays from a packaged Windows build are under\n<code>%LOCALAPPDATA%\\&lt;Project&gt;\\Saved\\Demos</code>: tick <b>Packaged game replays</b>. Anything else, open with\n<b>Open...</b> or drop the file on the tab. Replays kept in memory or on an HTTP replay server are not files and can't\nbe listed.</p>\n<h3 id=\"the-engine-says-demo-file-is-corrupt-but-the-inspector-reads-the-file-fine\">The engine says \"Demo file is corrupt\", but the inspector reads the file fine.</h3>\n<p>Look at the <b>Network versions</b> check: the replay was most likely recorded with a newer engine or game build.\nThe engine reports a newer network version as a corrupt file. Play it in the same or a newer build.</p>\n<h3 id=\"play-does-nothing-the-viewport-stays-empty\">Play does nothing / the viewport stays empty.</h3>\n<p>Read the status line under the toolbar: it says what failed. The most common reasons are a map that isn't in this\nproject and a replay from a newer build; the Will it play here? view shows both before you press Play.</p>\n<h3 id=\"can-it-fix-every-broken-replay\">Can it fix every broken replay?</h3>\n<p>It saves everything up to the last complete chunk of replay data. If the game crashed before the first chunk was\nwritten (about 20 s into the recording by default), there is nothing left to play, and the repair says so.</p>\n<h3 id=\"does-it-show-the-actors-and-properties-inside-the-replay\">Does it show the actors and properties inside the replay?</h3>\n<p>No. It reads everything around them (header, versions, chunks, checkpoints, events and their metadata) and lets\nthe engine play the replay. Decoding actor data needs your game's own classes.</p>\n<h3 id=\"my-game-s-replays-are-compressed-or-encrypted\">My game's replays are compressed or encrypted.</h3>\n<p>See section 8: everything except the replay data and checkpoint contents is still shown, and the check explains\nwhat is in your game's format.</p>",
+   "headings": [
+    {
+     "id": "i-don-t-see-my-replays-in-the-list",
+     "text": "I don't see my replays in the list."
+    },
+    {
+     "id": "the-engine-says-demo-file-is-corrupt-but-the-inspector-reads-the-file-fine",
+     "text": "The engine says \"Demo file is corrupt\", but the inspector reads the file fine."
+    },
+    {
+     "id": "play-does-nothing-the-viewport-stays-empty",
+     "text": "Play does nothing / the viewport stays empty."
+    },
+    {
+     "id": "can-it-fix-every-broken-replay",
+     "text": "Can it fix every broken replay?"
+    },
+    {
+     "id": "does-it-show-the-actors-and-properties-inside-the-replay",
+     "text": "Does it show the actors and properties inside the replay?"
+    },
+    {
+     "id": "my-game-s-replays-are-compressed-or-encrypted",
+     "text": "My game's replays are compressed or encrypted."
+    }
+   ],
+   "summary": "The list shows the project's Saved/Demos folder. Replays from a packaged Windows build are under %LOCALAPPDATA%\\<Project>\\Saved\\Demos: tick Packaged game replays. Anything else, open with Open... or drop the file on the tab. Replays kept in memory or on an HTTP replay server are not files and can't be listed."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, what you did and what happened, and the text from <b>Copy Report</b>. If you\ncan share the <code>.replay</code> file, attach it too (replays can contain player names: only send files you are\nallowed to share).</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: replay viewer with timeline, events, chunks and header; \"Will it play here?\" checks; Play In\n  Editor from a checkpoint or event and standalone playback; repair to a copy; JSON, CSV and text export; packaged\n  build replay folder; console commands and C++ API.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: replay viewer with timeline, events, chunks and header; \"Will it play here?\" checks; Play In\n  Editor from a checkpoint or event and standalone playback; repair to a copy; JSON, CSV and text export; packaged\n  build replay folder; console commands and C++ API.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "date": "2026-12-01"
+  }
+ ],
+ "source": "ReplayInspector"
+}

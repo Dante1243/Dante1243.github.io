@@ -1,0 +1,313 @@
+{
+ "order": 11,
+ "slug": "build-error-doctor",
+ "status": "pending",
+ "cats": [
+  "Debugging",
+  "Editor"
+ ],
+ "rel": [
+  "blueprint-status-scanner",
+  "crash-inspector"
+ ],
+ "problem": "My C++ build fails with errors I don't understand",
+ "name": "Build Error Doctor",
+ "version": "1.0.0",
+ "fab": "",
+ "color": "#FF4D5E",
+ "kind": "editor",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64"
+ ],
+ "pitch": "Unresolved external symbol? Build Error Doctor explains your C++ compile and link errors in plain English, tells you which module to add, and adds it to your Build.cs.",
+ "storeTitle": "Build Error Doctor - Plain-English Explanations for 2,700+ C++ Build Errors, with One-Click Fixes",
+ "short": "Unresolved external symbol? Build Error Doctor explains your C++ compile, link, UHT, UBT and packaging errors in plain English (2,700+ messages), tells you which module to add, and adds it to your Build.cs. It reads Live Coding, Visual Studio and packaging builds, groups hundreds of errors under their real cause, and shows every change as a diff before it writes anything.",
+ "shortHtml": "Unresolved external symbol? Build Error Doctor explains your C++ compile, link, UHT, UBT and packaging errors in plain English (2,700+ messages), tells you which module to add, and adds it to your Build.cs. It reads Live Coding, Visual Studio and packaging builds, groups hundreds of errors under their real cause, and shows every change as a diff before it writes anything.",
+ "intro": [
+  "Stop decoding linker errors. Build Error Doctor reads the build output, finds the cause, and tells you what to change.",
+  "<b>Build Error Doctor</b> adds a results panel to the editor (Tools &gt; Programming &gt; Build Error Doctor, and the Compile button&#39;s drop-down). After a failed Live Coding compile it explains the errors within a second; for builds from Visual Studio, Rider, the command line or packaging, click Explain Last Build."
+ ],
+ "features": [
+  {
+   "h": "Missing modules",
+   "p": "An index of the engine&#39;s import libraries knows which module exports each symbol, so &quot;unresolved external symbol FGameplayTag::RequestGameplayTag&quot; becomes &quot;Add GameplayTags to MyGame.Build.cs&quot;, with the fix. Engine plugins that must be enabled, plugins installed from Fab, and your own project plugins are covered too."
+  },
+  {
+   "h": "Link errors",
+   "p": "Functions declared but never defined, UFUNCTIONs without a body, BlueprintNativeEvent _Implementation missing, classes not exported from your own module (adds the MYMODULE_API macro), templates defined in a .cpp, functions defined twice in a header (adds inline), missing FObjectInitializer constructors."
+  },
+  {
+   "h": "Compile errors",
+   "p": "Unknown types (the right #include and the module it lives in), base classes that aren&#39;t defined, include paths that are wrong or private, generated headers, unity-build name clashes, redefinitions."
+  },
+  {
+   "h": "Unreal Header Tool and UnrealBuildTool",
+   "p": ".generated.h not last, missing GENERATED_BODY, pointers to non-UObject types, unknown modules or plugins, a plugin module not listed in its .uplugin, another build or Live Coding already running."
+  },
+  {
+   "h": "Hundreds of errors, one cause",
+   "p": "Follow-on errors are grouped under the error that caused them: a class deriving from ACharacter without its include gives 26 errors and 2 cards. 4,501 errors are analysed in under half a second."
+  },
+  {
+   "h": "2,700+ explained messages",
+   "p": "Beyond the cases it fixes, a catalog checked against the Microsoft and Clang compilers&#39; own message tables and the UnrealHeaderTool, UnrealBuildTool and AutomationTool sources of every engine version from 5.4 to 5.8: 1,255 MSVC compiler errors and warnings (templates, lambdas, overrides, constexpr, C++20 concepts and designated initializers), 131 linker errors and warnings, 642 Clang errors and warning flags and 13 LLVM linker errors (Android and Linux packaging), 100 Build.cs, MSBuild and toolchain errors, 316 Unreal Header Tool messages (UPROPERTY, UFUNCTION, specifiers, replication, delegates, interfaces, FieldNotify) and 257 UnrealBuildTool, packaging, cook, editor startup, crash and Blueprint runtime messages (missing Visual Studio components or Windows SDK, server targets on the launcher engine, editor-only classes in cooked content, assertion failures, Accessed None)."
+  },
+  {
+   "h": "More ways in",
+   "p": "Paste a build log, open a log file, or copy the whole report as text for a teammate or a forum post."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "Every fix shows a colored line diff first; nothing is written until you click Apply.",
+    "A backup of every changed file is kept in Saved/BuildErrorDoctor/Backups, and Undo Last Fix puts it back.",
+    "It only edits files of your project: never engine files, Intermediate, Binaries or Saved.",
+    "Read-only files are checked out through your source control provider when one is connected.",
+    "Files in encodings it can&#39;t round-trip exactly are left alone, with a &quot;make this change by hand&quot; message.",
+    "Editor-only: nothing is added to your packaged game."
+   ]
+  }
+ ],
+ "setup": "<b>No setup: enable the plugin, restart, and compile.</b> It builds its engine index in the background on first use.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>BuildErrorDoctor</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "1 UCLASS (settings); the rest is plain C++ (18 headers, 22 source files)"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64)"
+  ],
+  [
+   "Supported target build platforms",
+   "N/A (editor-only, not included in packaged games)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Runs in the Windows editor. It reads the Microsoft C++ compiler and linker (MSVC), and Clang and the LLVM linker, which build Android and Linux targets from Windows. No other plugins required."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; Programming &gt; Build Error Doctor, or the drop-down next to the Compile button (Build Error Doctor, Explain Last Build). After a failed Live Coding compile a notification with Show appears."
+  ],
+  [
+   "I built from Visual Studio or Rider. Does it see that build?",
+   "Yes. Click Explain Last Build: it reads UnrealBuildTool&#39;s own log of the last build of this project. When the editor starts after a failed build, it tells you too (Editor Preferences &gt; Plugins &gt; Build Error Doctor &gt; Check the Last Build at Startup)."
+  ],
+  [
+   "Does it change my files without asking?",
+   "No. Every fix opens a diff of the exact change; nothing is written until you click Apply. A backup is saved first, and Undo Last Fix restores it."
+  ],
+  [
+   "Which files can it change?",
+   "Only files of the open project: your Build.cs, .uproject, .uplugin, headers and source files. Never engine files or Intermediate, Binaries and Saved."
+  ],
+  [
+   "Does it work with source control?",
+   "Yes. A read-only file is checked out through the connected source control provider (Perforce, Git, Plastic, whichever the editor uses) before it is changed."
+  ],
+  [
+   "Can it explain a log someone sent me?",
+   "Yes. Use Paste Log or Open Log File in the panel&#39;s toolbar. Copy as Text gives you the whole report to paste back."
+  ],
+  [
+   "What if I get hundreds of errors?",
+   "It groups errors that follow from one cause (a missing include, an undefined base class) under that cause, so you fix the first card and the rest go away. 4,501 errors are analysed in under half a second."
+  ],
+  [
+   "Does it know modules from plugins I bought on Fab?",
+   "Yes, for code plugins installed in the engine (Engine/Plugins/Marketplace) and plugins in your project. It also tells you when the plugin has to be enabled first."
+  ],
+  [
+   "Can I stop it opening after every failed compile?",
+   "Editor Preferences &gt; Plugins &gt; Build Error Doctor &gt; After a Failed Compile: open the panel, show a notification (default), or do nothing."
+  ],
+  [
+   "Does it work on Mac or Linux?",
+   "The plugin runs in the Windows editor. It does explain Clang and LLVM linker errors, so packaging for Android or Linux from Windows is covered, and Clang output pasted from another machine is explained too."
+  ],
+  [
+   "Is anything added to my game?",
+   "No. It is a single editor-only module with no content; packaged games don&#39;t include it."
+  ],
+  [
+   "How do I get help or report an error it doesn&#39;t explain?",
+   "Email uedondev@gmail.com with the engine version and the build log (Copy as Text in the panel, or Saved/Logs and UnrealBuildTool&#39;s Log.txt)."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "Link errors, explained in plain English",
+   "sub": "One Live Coding compile: 9 errors, 5 causes, each with its fix"
+  },
+  {
+   "file": "02_menu.webp",
+   "title": "Explain any build, not only Live Coding",
+   "sub": "Explain Last Build reads UnrealBuildTool's log: Visual Studio, Rider or the command line"
+  },
+  {
+   "file": "03_diff.webp",
+   "title": "See the exact change before it's made",
+   "sub": "Nothing is written until you click Apply; a copy goes to Saved/BuildErrorDoctor/Backups first"
+  },
+  {
+   "file": "04_cascade.webp",
+   "title": "Many errors, one real cause",
+   "sub": "7 errors from one missing include: the fix first, the 6 follow-on errors grouped below it"
+  },
+  {
+   "file": "05_done.webp",
+   "title": "Every fix can be undone",
+   "sub": "GameplayTags added to LCGame.Build.cs; Undo Last Fix puts the backup back"
+  },
+  {
+   "file": "06_pasted.webp",
+   "title": "Explain a log from anywhere",
+   "sub": "Paste output from Visual Studio, Rider, a CI job or a forum post"
+  },
+  {
+   "file": "07_options.webp",
+   "title": "Works the way you do",
+   "sub": "After a failed compile: open the panel, show a notification, or do nothing"
+  }
+ ],
+ "guideIntro": "<p>Build Error Doctor reads the output of your C++ builds and explains each problem in plain English: which module to add to your Build.cs, which #include is missing, which function was declared but never written. Where the fix is a small text change, it offers a button that shows you the exact change as a diff, keeps a backup, and can undo it. It explains Live Coding compiles automatically, and builds from Visual Studio, Rider, the command line or packaging with one click. It analyses 34 kinds of compile, link, Unreal Header Tool and UnrealBuildTool errors in depth, explains 2,714 compiler, linker, Build.cs, Unreal Header Tool, UnrealBuildTool, packaging, cook, editor startup, crash and Blueprint runtime messages (MSVC, Clang and the LLVM linker), and groups follow-on errors under the error that caused them.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Build Error Doctor</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your C++ project, go to <b>Edit &gt; Plugins</b>, search for <b>Build Error Doctor</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin is editor-only: it adds nothing to your project's content, needs no other plugins, and is never included in packaged games. On first use it indexes the engine's import libraries in the background (about 10 to 20 seconds); later starts load the index from a cache.</p>\n<p class=\"note\"><b>Windows editor.</b> Build Error Doctor runs in the Windows editor. It reads the Microsoft C++ compiler and linker (MSVC), which Unreal uses for Windows, and Clang and the LLVM linker, which Unreal uses for Android and Linux builds made from Windows.</p>",
+   "headings": [],
+   "summary": "The plugin is editor-only: it adds nothing to your project's content, needs no other plugins, and is never included in packaged games. On first use it indexes the engine's import libraries in the background (about 10 to 20 seconds); later starts load the index from a cache."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Write some code that uses an engine class whose module isn't in your Build.cs, for example <code>FGameplayTag::RequestGameplayTag(TEXT(\"A.B\"))</code> in a module that doesn't list GameplayTags.</li>\n  <li>Compile with Live Coding (<b>Ctrl+Alt+F11</b>, or the Compile button at the bottom right of the editor).</li>\n  <li>When the compile fails, a notification says <b>Build Error Doctor: 1 problem explained</b>. Click <b>Show</b>.</li>\n  <li>The panel shows <b>Add GameplayTags to MyGame.Build.cs</b> with a button for the fix. Click it, read the diff, and click <b>Apply</b>.</li>\n  <li>Compile again.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> you can open the panel at any time from <b>Tools &gt; Programming &gt; Build Error Doctor</b>, or from the drop-down next to the Compile button.</p>",
+   "headings": [],
+   "summary": "Tip: you can open the panel at any time from Tools > Programming > Build Error Doctor, or from the drop-down next to the Compile button."
+  },
+  {
+   "id": "the-results-panel",
+   "title": "The results panel",
+   "html": "<p>The panel shows the last analysed build: where it came from (Live Coding, a build log, pasted text), when, how many problems were explained from how many errors and warnings, and the build's result.</p>\n<p>Each problem is a <b>card</b>:</p>\n<ul>\n  <li><b>Title</b>: what to do, for example <i>Add Json to MyGame.Build.cs</i> or <i>#include \"GameFramework/Character.h\" for the base class ACharacter</i>.</li>\n  <li><b>Confidence</b>: <b>Certain</b> (exact evidence: the symbol is in that module's library, or the header is at that path), <b>Likely</b> (strong evidence: for example the class lives in that module) or <b>Possible cause</b> (the most likely explanation; check it).</li>\n  <li><b>Explanation</b> in plain English, and a link to the file and line (opens in your IDE).</li>\n  <li><b>Fix buttons</b> when the change is safe to make for you (see chapter 4).</li>\n  <li><b>Details and log</b>: the original compiler or linker lines behind the card.</li>\n  <li>The copy icon copies that one card as text.</li>\n</ul>\n<p><b>Follow-on errors.</b> One mistake often produces many errors: a class that derives from ACharacter without including its header gives errors for every override, every Super call and the generated code. Build Error Doctor puts the cause first (with its fix) and collects the errors that follow from it into one card, <i>N more errors that probably follow from the problems above</i>. Fix the first cards and build again; most follow-on errors go away.</p>\n<p>Cards are ordered by build stage: UnrealBuildTool, Unreal Header Tool, includes, types, other compile errors, link errors, then follow-on errors and warnings. Thousands of errors are analysed in well under a second.</p>\n<p>If a later compile succeeds, the panel says so (<i>A later compile succeeded, so these problems may be fixed already</i>).</p>\n<p>Toolbar: <b>Explain Last Build</b>, <b>Paste Log...</b>, <b>Open Log File...</b>, <b>Copy as Text</b> (the whole report, for a teammate or a forum post) and <b>Options</b>.</p>",
+   "headings": [],
+   "summary": "The panel shows the last analysed build: where it came from (Live Coding, a build log, pasted text), when, how many problems were explained from how many errors and warnings, and the build's result."
+  },
+  {
+   "id": "fixes-backups-and-undo",
+   "title": "Fixes, backups and undo",
+   "html": "<p>A fix button never writes straight away. It opens a preview with the file name and a colored line diff of the exact change. Nothing is written until you click <b>Apply</b>.</p>\n<ul>\n  <li>Before writing, the file is copied to <code>Saved/BuildErrorDoctor/Backups/&lt;time&gt;/</code> in your project.</li>\n  <li>The button then reads <i>Done: ...</i> and the panel shows <b>Undo Last Fix</b>, which puts the backup back (only if you haven't changed the file since).</li>\n  <li>Only files of the open project are changed: your Build.cs, .uproject, .uplugin, headers and source files. Never engine files, and never anything in Intermediate, Binaries or Saved.</li>\n  <li>A read-only file is checked out through your source control provider when one is connected in the editor.</li>\n  <li>The file is written only if it still holds the text shown in the preview, and only if its encoding can be kept exactly (UTF-8 with or without BOM, UTF-16). Otherwise you get a <i>make this change by hand</i> message.</li>\n</ul>\n<p>Fixes it can make: add a module to a Build.cs, rename a module dependency, enable a plugin in the .uproject or .uplugin, add a <code>MYMODULE_API</code> macro, add or correct an <code>#include</code>, add <code>inline</code>, move the <code>.generated.h</code> include last, add the <code>.generated.h</code> include, add <code>GENERATED_BODY()</code>.</p>\n<p class=\"note\"><b>After adding a module:</b> compile again. On Unreal Engine 5.8 Live Coding picks up the Build.cs change without restarting the editor; if a compile still can't find the module, close the editor and build from your IDE.</p>",
+   "headings": [],
+   "summary": "A fix button never writes straight away. It opens a preview with the file name and a colored line diff of the exact change. Nothing is written until you click Apply."
+  },
+  {
+   "id": "builds-outside-the-editor",
+   "title": "Builds outside the editor",
+   "html": "<ul>\n  <li><b>Explain Last Build</b> (panel toolbar, or the Compile button's drop-down) reads UnrealBuildTool's own log of the newest build of this project, whether it ran from Visual Studio, Rider, Build.bat, Live Coding or packaging (Platforms > Package Project, whose build log AutomationTool keeps in its own folder). Output Log text copied while packaging (lines starting with <i>UATHelper:</i>) can also be pasted as it is.</li>\n  <li><b>Startup check</b>: when the editor starts after a failed build, a notification tells you how many problems it had. The same problems are announced only once.</li>\n  <li><b>Paste Log...</b> takes text from Visual Studio's Output window (not the Error List), Rider's build output, UnrealBuildTool's console, a CI log or a forum post. Paths in the log are matched to the open project, so fixes work when the log is from this project.</li>\n  <li><b>Open Log File...</b> reads a saved log (.txt, .log or UnrealBuildTool's .json).</li>\n</ul>\n<p class=\"muted\">UnrealBuildTool keeps very few old logs, and every build of any project on the machine replaces them. Explain Last Build is reliable for the last build or two; for older builds, save or paste the log.</p>",
+   "headings": [],
+   "summary": "UnrealBuildTool keeps very few old logs, and every build of any project on the machine replaces them. Explain Last Build is reliable for the last build or two; for older builds, save or paste the log."
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Editor Preferences &gt; Plugins &gt; Build Error Doctor</b> (also in the panel's <b>Options</b> menu). Saved per user and per project.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Options (default)</th></tr>\n  <tr><td>After a Failed Compile</td><td>What happens when a Live Coding compile fails.</td><td>Open the Build Error Doctor panel / <b>Show a notification</b> / Do nothing</td></tr>\n  <tr><td>Check the Last Build at Startup</td><td>When the editor starts, read the last build of this project and say if it had problems (once per set of problems).</td><td><b>On</b> / Off</td></tr>\n</table></div>\n<p>The Options menu also opens the backups folder and UnrealBuildTool's log folder.</p>",
+   "headings": [],
+   "summary": "Edit > Editor Preferences > Plugins > Build Error Doctor (also in the panel's Options menu). Saved per user and per project."
+  },
+  {
+   "id": "reference-what-it-explains",
+   "title": "Reference: what it explains",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Kind</th><th>Typical message</th><th>What Build Error Doctor says (fix)</th></tr>\n  <tr><td>Module missing from Build.cs</td><td>LNK2019 / LNK2001 unresolved external symbol</td><td>Add <i>Module</i> to <i>YourModule</i>.Build.cs (fix). Engine modules, engine plugins (with \"enable the plugin\" when needed), plugins installed from Fab and your project plugins. When several modules export the symbol, it lists them.</td></tr>\n  <tr><td>Declared but never defined</td><td>LNK2019</td><td>Where it is declared, and that no .cpp defines it.</td></tr>\n  <tr><td>UFUNCTION without a body</td><td>LNK2019 from exec... in generated code</td><td>Write the body (Blueprints call it through generated code).</td></tr>\n  <tr><td>BlueprintNativeEvent _Implementation missing</td><td>LNK2001 ..._Implementation</td><td>Write the _Implementation function.</td></tr>\n  <tr><td>GENERATED_UCLASS_BODY constructor</td><td>LNK2019 FObjectInitializer constructor</td><td>Use GENERATED_BODY(), or define the constructor.</td></tr>\n  <tr><td>Your class not exported</td><td>LNK2019 from another module of your project</td><td>Add <code>MYMODULE_API</code> to the class (fix).</td></tr>\n  <tr><td>Engine function not exported</td><td>LNK2019</td><td>It can't be called from your module; use another API.</td></tr>\n  <tr><td>Export mismatch</td><td>LNK2019 for a function marked _API</td><td>Headers and libraries don't match (mixed engine versions or a stale build).</td></tr>\n  <tr><td>Template defined in a .cpp</td><td>LNK2019 <i>TFoo&lt;int&gt;::Bar</i></td><td>Where the definition is; move it to the header or add an explicit instantiation.</td></tr>\n  <tr><td>Defined twice</td><td>LNK2005 + LNK1169</td><td>A function with a body in a header: add <code>inline</code> (fix).</td></tr>\n  <tr><td>Include not found</td><td>C1083</td><td>The right path (fix), the module to add (fix), a private header, a .generated.h that wasn't generated, or a header that doesn't exist.</td></tr>\n  <tr><td>Precompiled header missing</td><td>c1xx: fatal error C1083 ... .pch</td><td>A project path with non-English letters (move the project), or a stale or failed precompiled header (which Intermediate folder to delete).</td></tr>\n  <tr><td>Unknown or incomplete type</td><td>C2027, C2065, C2143, C3646, C4430, C2504</td><td>The header to include (fix) and its module (fix); only forward-declared types; undefined base classes.</td></tr>\n  <tr><td>Unity build clash</td><td>C2084 in another file</td><td>Two .cpp files in one unity file define the same helper; rename one or make it a named namespace.</td></tr>\n  <tr><td>Redefinition</td><td>C2084, C2371, C2374, C2011, C2086</td><td>Where both definitions are.</td></tr>\n  <tr><td>Unreal Header Tool</td><td>Error: ...</td><td>.generated.h not last (fix), missing .generated.h include (fix), missing GENERATED_BODY (fix), unknown type, UPROPERTY pointer to a non-UObject.</td></tr>\n  <tr><td>UnrealBuildTool</td><td>Could not find definition for module, plugin not found / not listed</td><td>A misspelled module (rename fix), a plugin that isn't installed or enabled (fix), a plugin dependency missing from the .uplugin (fix), another build or Live Coding already running.</td></tr>\n  <tr><td>Packaging and cooking</td><td>UATHelper: Packaging (Windows): ..., AutomationTool exiting with ExitCode=..., LogCook: Error: ...</td><td>The real error inside the packaging output; what the AutomationTool exit code means; cook errors such as missing content, references to private objects and Blueprints or materials that fail to compile.</td></tr>\n  <tr><td>2,714 other messages</td><td>Any MSVC error or warning code (C1xxx-C7xxx, LNK), Clang errors and warning flags (-Wunused-variable ...), LLVM linker errors (ld.lld: undefined symbol), CS/MSB codes from Build.cs files and Visual Studio, Unreal Header Tool, UnrealBuildTool and AutomationTool messages, engine log errors at editor startup, during the cook, in crashes and Blueprint runtime errors (Accessed None)</td><td>A plain-English title and what usually causes it in an Unreal project, with the original line. The catalog is checked against the MSVC and Clang message tables and against UnrealHeaderTool, UnrealBuildTool and AutomationTool of every engine version from 5.4 to 5.8.</td></tr>\n  <tr><td>Warnings</td><td>A build with warnings and no errors</td><td>The warnings it knows are explained, one card per kind with every place it appears. Next to errors, warnings stay out of the way.</td></tr>\n  <tr><td>Anything else</td><td></td><td>Errors it has no rule for still get a card (compile errors grouped per file), with the original lines.</td></tr>\n</table></div>\n<p>Console commands: <code>BuildErrorDoctor.Open</code>, <code>BuildErrorDoctor.ExplainLastBuild</code>, <code>BuildErrorDoctor.ExplainFile &lt;path&gt;</code>, <code>BuildErrorDoctor.Report</code> (writes the current report to the Output Log).</p>",
+   "headings": [],
+   "summary": "Console commands: BuildErrorDoctor.Open, BuildErrorDoctor.ExplainLastBuild, BuildErrorDoctor.ExplainFile <path>, BuildErrorDoctor.Report (writes the current report to the Output Log)."
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"nothing-happens-after-a-failed-live-coding-compile\">Nothing happens after a failed Live Coding compile.</h3>\n<p>Check <b>Edit &gt; Editor Preferences &gt; Plugins &gt; Build Error Doctor &gt; After a Failed Compile</b>; \"Do nothing\" turns the notification off. You can always open the panel and click <b>Explain Last Build</b>.</p>\n<h3 id=\"explain-last-build-shows-an-older-build-or-no-build-found\">Explain Last Build shows an older build, or \"no build found\".</h3>\n<p>UnrealBuildTool keeps only the newest one or two logs for all projects on the machine. If you built another project since, rebuild this one, or paste the build output with <b>Paste Log...</b>.</p>\n<h3 id=\"the-fix-button-is-missing-on-a-card\">The fix button is missing on a card.</h3>\n<p>Fixes are offered only for files of the open project, and not for generated code. For a log pasted from another project, the explanation is shown without fixes.</p>\n<h3 id=\"make-this-change-by-hand\">\"Make this change by hand\".</h3>\n<p>The file's encoding can't be kept exactly (for example a code-page file), or the file changed after the preview. Make the change shown in the card yourself.</p>\n<h3 id=\"the-engine-index-status-says-it-is-still-building\">The engine index status says it is still building.</h3>\n<p>The first time, it indexes the engine's import libraries in the background. Explanations that need it wait for it; later starts load it from a cache.</p>\n<h3 id=\"does-it-work-on-mac-or-linux\">Does it work on Mac or Linux?</h3>\n<p>The plugin runs in the Windows editor. It explains Clang and LLVM linker errors too, so packaging for Android or Linux from Windows is covered, and Clang output pasted from another machine is explained.</p>",
+   "headings": [
+    {
+     "id": "nothing-happens-after-a-failed-live-coding-compile",
+     "text": "Nothing happens after a failed Live Coding compile."
+    },
+    {
+     "id": "explain-last-build-shows-an-older-build-or-no-build-found",
+     "text": "Explain Last Build shows an older build, or \"no build found\"."
+    },
+    {
+     "id": "the-fix-button-is-missing-on-a-card",
+     "text": "The fix button is missing on a card."
+    },
+    {
+     "id": "make-this-change-by-hand",
+     "text": "\"Make this change by hand\"."
+    },
+    {
+     "id": "the-engine-index-status-says-it-is-still-building",
+     "text": "The engine index status says it is still building."
+    },
+    {
+     "id": "does-it-work-on-mac-or-linux",
+     "text": "Does it work on Mac or Linux?"
+    }
+   ],
+   "summary": "Check Edit > Editor Preferences > Plugins > Build Error Doctor > After a Failed Compile; \"Do nothing\" turns the notification off. You can always open the panel and click Explain Last Build."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found an error it doesn't explain, or explains wrongly? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version and the build output (<b>Copy as Text</b> in the panel, plus the original lines from the card's <b>Details and log</b>, or UnrealBuildTool's Log.txt).</p>",
+   "headings": [],
+   "summary": "Found an error it doesn't explain, or explains wrongly? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: in-depth analysis of 34 kinds of C++ compile, link, Unreal Header Tool and UnrealBuildTool errors, and plain-English explanations for 2,714 compiler, linker, Build.cs, Unreal Header Tool, UnrealBuildTool, packaging, cook, editor startup, Blueprint runtime and crash messages (MSVC, Clang and the LLVM linker); warnings explained when a build has no errors; packaging output (UATHelper, AutomationTool); fixes with diff preview, backup and undo; Live Coding, Explain Last Build, startup check, Paste Log and Open Log File.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8 on Windows.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: in-depth analysis of 34 kinds of C++ compile, link, Unreal Header Tool and UnrealBuildTool errors, and plain-English explanations for 2,714 compiler, linker, Build.cs, Unreal Header Tool, UnrealBuildTool, packaging, cook, editor startup, Blueprint runtime and crash messages (MSVC, Clang and the LLVM linker); warnings explained when a build has no errors; packaging output (UATHelper, AutomationTool); fixes with diff preview, backup and undo; Live Coding, Explain Last Build, startup check, Paste Log and Open Log File.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8 on Windows.</li>\n</ul>",
+   "date": "2026-12-01"
+  }
+ ],
+ "source": "BuildErrorDoctor"
+}

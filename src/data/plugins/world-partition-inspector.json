@@ -1,0 +1,339 @@
+{
+ "order": 14,
+ "slug": "world-partition-inspector",
+ "status": "pending",
+ "cats": [
+  "World Partition",
+  "Debugging"
+ ],
+ "rel": [
+  "streaming-preloader",
+  "level-heatmap"
+ ],
+ "problem": "I can't tell why an actor is or isn't loaded",
+ "name": "World Partition Inspector",
+ "version": "1.0.0",
+ "fab": "",
+ "color": "#9BE22D",
+ "kind": "both",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Click any actor and see its World Partition cell, data layers, HLOD and exactly why it is or isn't loaded: predicted in the editor before you play, live while you play.",
+ "storeTitle": "World Partition Inspector - See Why Any Actor Is or Isn't Loaded",
+ "short": "Click any actor and see its World Partition cell, data layers, HLOD and exactly why it is or isn't loaded: predicted in the editor before you press Play, live while you play. A map of every cell, a streaming recorder, and console commands for development builds.",
+ "shortHtml": "Click any actor and see its World Partition cell, data layers, HLOD and exactly why it is or isn&#39;t loaded: predicted in the editor before you press Play, live while you play. A map of every cell, a streaming recorder, and console commands for development builds.",
+ "intro": [
+  "An actor doesn&#39;t show up in game, or something loads that shouldn&#39;t, and World Partition doesn&#39;t tell you why. Select the actor and read the answer in one sentence.",
+  "<b>World Partition Inspector</b> adds a tab under <b>Tools &gt; World Partition Inspector</b> (also on the actor&#39;s right-click menu: <b>Why Is It (Not) Loaded?</b>):"
+ ],
+ "features": [
+  {
+   "h": "Actor",
+   "p": "A verdict for the selected actor (Loaded / Not loaded, or Loads / Doesn&#39;t load at the start in the editor) with the reason in plain words: in range of a streaming source, out of range (with the distance and the loading range), a data layer that is unloaded, no streaming source targeting its grid, always loaded, in no runtime cell (editor-only), and more. Below it: the cell and its grid, the streaming sources, the data layers and their states, the HLOD layer, and the actor itself. Copy the whole report as text."
+  },
+  {
+   "h": "In the editor, before you play",
+   "p": "Predictions from actor descriptors, nothing gets loaded: which cell an actor will go to and whether it loads with the player at the player starts, or at the level viewport&#39;s camera. Search actors by label or name, loaded or not."
+  },
+  {
+   "h": "Live in Play In Editor",
+   "p": "The real streaming state, refreshed as you play. In multiplayer PIE, pick the server or any client; a server&#39;s own rules are explained (without server streaming it loads every cell)."
+  },
+  {
+   "h": "Map",
+   "p": "Every cell of a grid, coloured by state, with its content bounds, the streaming sources and their loading range, the explained actor and its cell. Zoom, pan, and click any spot to see every cell over it in every grid, HLOD layers included, and why each one loads or doesn&#39;t."
+  },
+  {
+   "h": "Streaming recorder",
+   "p": "Record while you play: loaded and activated cells over time, the peaks, and the slowest cells to load."
+  },
+  {
+   "h": "Biggest cells",
+   "p": "By actor count in every grid, with a memory estimate of loaded cells while playing."
+  },
+  {
+   "h": "Setup mistakes",
+   "p": "An HLOD layer that no HLOD setup of the actor&#39;s grid lists (so it is dropped), a runtime grid that doesn&#39;t exist (the actor goes to the default grid), data layers that start unloaded."
+  },
+  {
+   "h": "Level instances",
+   "p": "Embedded instances&#39; actors (renamed with the instance&#39;s id in game) are found and predicted; actors of standalone instances are explained through their instance."
+  },
+  {
+   "h": "Console commands",
+   "p": "<code>wpi.Explain &lt;actor&gt;</code>, <code>wpi.ExplainHere</code>, <code>wpi.ExplainAt X Y</code>, <code>wpi.Cells</code>, <code>wpi.Biggest</code> and <code>wpi.Record</code> print the same answers in PIE, <code>-game</code> and packaged development builds."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to be safe on real projects",
+   "items": [
+    "Read-only: it never changes streaming, cells, data layers or your map. It doesn&#39;t even call the engine queries that write to the cells&#39; cached state; ranges are computed with the engine&#39;s own rules.",
+    "Measured on a generated map with 12,000 actors in 5,285 cells: the editor prediction takes about 50 ms, a live refresh while playing about 4 ms, and the recorder about 0.3 ms per frame.",
+    "The runtime module is excluded from Shipping builds; the editor module never ships."
+   ]
+  }
+ ],
+ "setup": "<b>No setup.</b> Enable the plugin, open a World Partition map, then Tools &gt; World Partition Inspector, and select an actor.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>WPInspector</code> (Runtime, excluded from Shipping), <code>WPInspectorEditor</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "9 classes and 18 public structs (1 UObject class: the recorder&#39;s world subsystem)"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Windows, macOS, Linux development builds (console commands); not included in"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Editor predictions need the World Partition Runtime Hash Set with its default grid type"
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; World Partition Inspector, or right-click an actor in the level or the Outliner &gt; Why Is It (Not) Loaded? You can also run <code>wpi.OpenInspector &lt;actor&gt;</code> in the console."
+  ],
+  [
+   "Does it load anything or change my map?",
+   "No. In the editor it reads actor descriptors only; nothing is loaded, and the plugin never changes streaming, cells, data layers or actors."
+  ],
+  [
+   "What does &quot;predicted&quot; mean in the editor?",
+   "The inspector builds the runtime cells the way the engine will for Play (the grid&#39;s cell rule, content bounds, data layers) and tests them against the player starts, or the level viewport&#39;s camera if you pick it. In Play it shows the real state."
+  ],
+  [
+   "My actor doesn&#39;t load. What can it tell me?",
+   "The reason in one sentence: out of range (how far, and the loading range), an unloaded data layer (which one), no streaming source targeting its grid, editor-only, or a server that loads everything. The cell, sources, data layers and HLOD are listed below it."
+  ],
+  [
+   "Does it work with multiple grids, HLOD and data layers?",
+   "Yes: every runtime grid has its own map, the location pick lists every grid and HLOD layer over a spot, and data layers are shown with their initial (editor) or current (Play) state."
+  ],
+  [
+   "Does it work in multiplayer?",
+   "In multiplayer PIE you pick the server or a client from the toolbar. A server without server streaming loads every cell its data layers allow, and the inspector says so."
+  ],
+  [
+   "What about level instances?",
+   "Embedded level instances&#39; actors are found and predicted like the world&#39;s own actors (in game they get the instance&#39;s id in their names). Actors of standalone level instances are explained through the instance actor."
+  ],
+  [
+   "Can I use it in a packaged game?",
+   "In development builds, yes: the <code>wpi.*</code> console commands (wpi.Explain, wpi.ExplainHere, wpi.ExplainAt, wpi.Cells, wpi.Biggest, wpi.Record). The runtime module is not included in Shipping builds."
+  ],
+  [
+   "How big a world can it handle?",
+   "Measured on 12,000 actors in 5,285 cells: about 50 ms for the editor prediction and about 4 ms per live refresh."
+  ],
+  [
+   "Which engine versions and platforms?",
+   "UE 5.4 to 5.8, on Windows, macOS and Linux."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source, as with every Fab code plugin."
+  ],
+  [
+   "How do I get help or report a bug?",
+   "Email uedondev@gmail.com with the engine version and the text from Copy Report (the clipboard button on the actor card)."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "Why isn't it loaded? One click.",
+   "sub": "Cell, grid, data layers, HLOD and streaming sources, predicted before you press Play"
+  },
+  {
+   "file": "02_live.webp",
+   "title": "Live while you play",
+   "sub": "1498 m from the player, loading range 256 m. The map shows every cell's state as it streams"
+  },
+  {
+   "file": "03_location.webp",
+   "title": "Click any spot, see every cell",
+   "sub": "Every grid and HLOD layer over that spot, and why each one loads or doesn't"
+  },
+  {
+   "file": "04_recording.webp",
+   "title": "Record streaming as you play",
+   "sub": "Loaded and activated cells over time, the peak, and the slowest cells to load"
+  },
+  {
+   "file": "05_mistake.webp",
+   "title": "Catch setup mistakes early",
+   "sub": "This actor asks for a runtime grid the world doesn't have: you see where it really goes"
+  },
+  {
+   "file": "06_console.webp",
+   "title": "Console commands in development builds",
+   "sub": "wpi.Explain, wpi.ExplainHere, wpi.Cells and wpi.Record work in PIE, -game and packaged development builds"
+  },
+  {
+   "file": "07_scale.webp",
+   "title": "Built for big worlds",
+   "sub": "12,000 actors in 5,285 cells: the editor prediction takes about 50 ms"
+  }
+ ],
+ "guideIntro": "<p>World Partition Inspector tells you why an actor is, or isn't, loaded. Select an actor and the inspector shows\nits World Partition cell, grid, data layers, HLOD layer and streaming sources, with the reason in one sentence.\nIn the editor the answer is a prediction from actor descriptors (nothing gets loaded); while you play it is the\nlive state. A map shows every cell of a grid, a recorder captures streaming while you play, and <code>wpi.*</code>\nconsole commands give the same answers in development builds. The plugin is read-only: it never changes your map\nor how it streams.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>World Partition Inspector</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>World Partition Inspector</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin has two modules: <b>WPInspectorEditor</b> (the tab; editor only) and <b>WPInspector</b> (the queries\nand the console commands). The runtime module is included in development builds of your game and excluded from\nShipping builds. The plugin adds no content and needs no other plugins.</p>",
+   "headings": [],
+   "summary": "The plugin has two modules: WPInspectorEditor (the tab; editor only) and WPInspector (the queries and the console commands). The runtime module is included in development builds of your game and excluded from Shipping builds. The plugin adds no content and needs no other plugins."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Open a World Partition map.</li>\n  <li>Open <b>Tools &gt; World Partition Inspector</b>, or right-click an actor in the level or the Outliner and choose <b>Why Is It (Not) Loaded?</b></li>\n  <li>Select an actor. The <b>Actor</b> page shows whether it loads when play starts, and why.</li>\n  <li>Press <b>Play</b>. The tab switches to the live state (the <b>LIVE</b> chip in the toolbar) and refreshes as you move.</li>\n  <li>Click anywhere on the map to see every cell over that spot.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> the clipboard button on the actor card copies the whole report as text, ready for a bug report or a chat.</p>",
+   "headings": [],
+   "summary": "Tip: the clipboard button on the actor card copies the whole report as text, ready for a bug report or a chat."
+  },
+  {
+   "id": "the-inspector-tab",
+   "title": "The inspector tab",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Part</th><th>What it shows</th></tr>\n  <tr><td>Toolbar</td><td><b>PREDICTION</b> (editor) or <b>LIVE</b> (playing), the map name, the play world to inspect in multiplayer PIE, <b>Player at: Player starts | Camera</b> (editor), and Refresh.</td></tr>\n  <tr><td>Side panel</td><td>Four pages: <b>Actor</b>, <b>Location</b>, <b>Recording</b>, <b>Cells</b>.</td></tr>\n  <tr><td>Map</td><td>One grid at a time (pick it at the top left of the map), with its cell size and loading range.</td></tr>\n  <tr><td>Status line</td><td>A summary: in the editor the number of actor descriptors, cells and cells that load at the start; while playing the cells by state and the streaming sources.</td></tr>\n</table></div>\n<p>The tab follows the editor selection, refreshes when you open another map or start and stop playing, and\nrefreshes live (every half second) while you play.</p>\n\n<h3 id=\"prediction-editor-and-live-play\">Prediction (editor) and live (Play)</h3>\n<p>In the editor, nothing is loaded. The inspector reads the actor descriptors, builds the runtime cells the way\nthe engine will for Play, and tests them against the player starts. Switch <b>Player at</b> to <b>Camera</b> to\ntest against the level viewport's camera instead; the answer follows the camera as you fly around.</p>\n<p>While playing, the inspector reads the real cells and streaming sources of the play world.</p>",
+   "headings": [
+    {
+     "id": "prediction-editor-and-live-play",
+     "text": "Prediction (editor) and live (Play)"
+    }
+   ],
+   "summary": "The tab follows the editor selection, refreshes when you open another map or start and stop playing, and refreshes live (every half second) while you play."
+  },
+  {
+   "id": "the-actor-page",
+   "title": "The actor page",
+   "html": "<p>Select an actor, or type its label or name in the search box (unloaded actors and actors inside embedded level\ninstances can be found by label too). <b>Use selection</b> explains the actor selected in the level or the Outliner.</p>\n<p>The card at the top gives the verdict:</p>\n<div class=\"scroll\"><table>\n  <tr><th>State</th><th>Meaning</th></tr>\n  <tr><td>LOADS AT THE START / DOESN'T LOAD AT THE START</td><td>Editor prediction, with a player at the player starts (or the camera).</td></tr>\n  <tr><td>LOADED / NOT LOADED</td><td>Live, while playing.</td></tr>\n</table></div>\n<p>Next to it, the reason in a few words, and below the full sentence. The reasons:</p>\n<div class=\"scroll\"><table>\n  <tr><th>Reason</th><th>What it means</th></tr>\n  <tr><td>In range of a streaming source</td><td>A streaming source (usually the player) is within the grid's loading range of the actor's cell.</td></tr>\n  <tr><td>Out of range of every source</td><td>No source is within range; the sentence gives the closest source's distance and the loading range.</td></tr>\n  <tr><td>A data layer is unloaded</td><td>A runtime data layer of the cell is Unloaded (initially, in the editor; now, while playing).</td></tr>\n  <tr><td>No source targets its grid</td><td>The streaming sources are limited to other grids (target grids).</td></tr>\n  <tr><td>Always loaded / In the persistent level</td><td>The actor isn't spatially loaded, or was spawned at runtime.</td></tr>\n  <tr><td>In no runtime cell</td><td>Editor-only actors and actors filtered out of streaming never load in game. An embedded level instance actor is also here: in game its actors stream one by one instead.</td></tr>\n  <tr><td>Loading / Unloading</td><td>Streaming is on its way (Play).</td></tr>\n  <tr><td>The server loads every cell / keeps it loaded</td><td>A server without server streaming loads every cell its data layers allow; with server streaming but no streaming out it never unloads what it loaded.</td></tr>\n  <tr><td>Streaming is off</td><td>World Partition streaming is disabled for this world: everything loads with it.</td></tr>\n</table></div>\n<p>The groups below the card (click a header to fold it):</p>\n<ul>\n  <li><b>Cell</b> &#8211; the cell's grid coordinates and level, its actor count, and the grid's settings. An actor that asks for a runtime grid that doesn't exist is shown in the default grid, with a note.</li>\n  <li><b>Streaming</b> &#8211; each streaming source: its distance to the cell's content, the range, in or out of range.</li>\n  <li><b>Data layers</b> &#8211; each data layer with its state.</li>\n  <li><b>HLOD</b> &#8211; the actor's HLOD layer (or the world's default) and the HLOD setup that lists it. If no HLOD setup of the actor's grid lists the layer, streaming generation drops it, and the inspector says so. While playing: the HLOD actors built from the cell that are in the world.</li>\n  <li><b>Actor</b> &#8211; class, spatially loaded or not, loaded in the editor or not, level instance details, and the runtime name when it differs.</li>\n</ul>",
+   "headings": [],
+   "summary": "Select an actor, or type its label or name in the search box (unloaded actors and actors inside embedded level instances can be found by label too). Use selection explains the actor selected in the level or the Outliner."
+  },
+  {
+   "id": "the-map-and-the-location-page",
+   "title": "The map and the location page",
+   "html": "<p>The map shows one grid. Cells are coloured by state:</p>\n<div class=\"scroll\"><table>\n  <tr><th>Colour</th><th>Editor</th><th>Play</th></tr>\n  <tr><td>Green</td><td>Loads at the start</td><td>Activated (loaded and visible)</td></tr>\n  <tr><td>Amber</td><td>&#8211;</td><td>Loaded, not visible</td></tr>\n  <tr><td>Grey</td><td>Doesn't load</td><td>Unloaded</td></tr>\n  <tr><td>Purple</td><td>A data layer of the cell starts unloaded</td><td>&#8211;</td></tr>\n</table></div>\n<p>The shaded box inside a cell is its content: what streaming sources are tested against. Larger cells (higher\nlevels, for big actors) are drawn as outlines tagged L1, L2, L3. A purple dot in a corner marks a cell with data\nlayers. Circles are the streaming sources' loading range; the yellow marker is the explained actor and its cell.</p>\n<p><b>Scroll</b> to zoom, <b>drag</b> to pan, <b>double-click</b> or <b>Fit</b> to fit everything, <b>Find actor</b>\nto center on the explained actor. Hover a cell for its details.</p>\n<p><b>Click</b> a spot to open the <b>Location</b> page: every cell over that spot, in every grid and HLOD layer,\nwith its state and why.</p>",
+   "headings": [],
+   "summary": "The map shows one grid. Cells are coloured by state:"
+  },
+  {
+   "id": "recording-streaming",
+   "title": "Recording streaming",
+   "html": "<p>While playing, open the <b>Recording</b> page and press <b>Record</b>, then move around. The chart shows loaded,\nactivated and loading cells over time; the page lists the number of loads and unloads, the peak, and the slowest\ncells to load. Press <b>Stop</b> to keep the result on screen.</p>",
+   "headings": [],
+   "summary": "While playing, open the Recording page and press Record, then move around. The chart shows loaded, activated and loading cells over time; the page lists the number of loads and unloads, the peak, and the slowest cells to load. Press Stop to keep the result on screen."
+  },
+  {
+   "id": "biggest-cells",
+   "title": "Biggest cells",
+   "html": "<p>The <b>Cells</b> page lists the cells with the most actors, in every grid. While playing it also gives a rough\nmemory estimate of each loaded cell (its actors, components and the meshes they use).</p>",
+   "headings": [],
+   "summary": "The Cells page lists the cells with the most actors, in every grid. While playing it also gives a rough memory estimate of each loaded cell (its actors, components and the meshes they use)."
+  },
+  {
+   "id": "multiplayer-level-instances-and-multiple-grids",
+   "title": "Multiplayer, level instances and multiple grids",
+   "html": "<ul>\n  <li><b>Multiplayer PIE</b> &#8211; with a server and clients in one process, pick which world to inspect in the toolbar (Server, Listen server, Client 1, ...).</li>\n  <li><b>Embedded level instances</b> &#8211; their actors join your world's grids. In game their names get the instance's id appended (for example <code>MyCube_8028229bc08692e8</code>); the inspector finds them by their editor name or label and shows the runtime name. In the editor they get predicted cells like your own actors.</li>\n  <li><b>Standalone level instances</b> &#8211; their level streams in when the instance actor's cell loads, so their actors are explained through the instance actor.</li>\n  <li><b>Multiple grids</b> &#8211; every runtime grid (runtime partition) has its own map; streaming sources that target only some grids are taken into account.</li>\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "console-commands",
+   "title": "Console commands",
+   "html": "<p>These work in Play In Editor, in <code>-game</code> and in packaged development builds (not Shipping). Typed in\nthe editor's console while playing, they inspect the play world.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Command</th><th>What it does</th><th>Options (defaults)</th></tr>\n  <tr><td><code>wpi.Explain &lt;actor name&gt; [...]</code></td><td>Why each actor is (or isn't) loaded: its cell, grid, data layers and streaming sources.</td><td>Object names. Packaged builds can only name the cell of a loaded actor.</td></tr>\n  <tr><td><code>wpi.ExplainHere</code></td><td>The cells over the player's view point, and why each is (or isn't) loaded.</td><td>&#8211;</td></tr>\n  <tr><td><code>wpi.ExplainAt &lt;X&gt; &lt;Y&gt; [&lt;Z&gt;]</code></td><td>The cells over a world location.</td><td>&#8211;</td></tr>\n  <tr><td><code>wpi.Cells</code></td><td>Cells by grid and state, and the streaming sources.</td><td>&#8211;</td></tr>\n  <tr><td><code>wpi.Biggest [&lt;count&gt;] [memory]</code></td><td>The biggest cells by actor count, or by memory estimate (loaded cells).</td><td>count 10</td></tr>\n  <tr><td><code>wpi.Record start [&lt;interval s&gt;] | stop | report [&lt;count&gt;]</code></td><td>Record streaming; the report lists the slowest cell loads.</td><td>interval 0.25 s, count 10</td></tr>\n  <tr><td><code>wpi.OpenInspector [&lt;actor&gt;] [at=X:Y] [page=actor|location|recording|cells]</code></td><td>Editor only: open the tab on an actor, a location or a page.</td><td>&#8211;</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "These work in Play In Editor, in -game and in packaged development builds (not Shipping). Typed in the editor's console while playing, they inspect the play world."
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"the-tab-says-this-map-doesn-t-use-world-partition\">The tab says \"This map doesn't use World Partition\".</h3>\n<p>The map isn't a World Partition map: its actors load with their level. Open a World Partition map.</p>\n<h3 id=\"the-editor-gives-no-prediction-for-my-actor-its-cell-can-t-be-predicted\">The editor gives no prediction for my actor (\"its cell can't be predicted\").</h3>\n<p>Predictions need the World Partition Runtime Hash Set with its default grid type (Runtime Partition LHGrid), the\ndefault for new maps since UE 5.4. Maps converted from UE 5.0 &#8211; 5.3 may still use the older Runtime Spatial\nHash, which gets no prediction.</p>\n<h3 id=\"the-prediction-says-it-loads-but-in-game-it-doesn-t\">The prediction says it loads, but in game it doesn't.</h3>\n<p>The prediction places the player at the player starts (or the camera). Something else may change streaming at\nruntime: data layers activated or deactivated by your game, other streaming sources, or a different start\nlocation. Press Play and look at the live answer: it gives the actual reason.</p>\n<h3 id=\"wpi-explain-says-cell-can-t-be-named-in-my-packaged-build\">wpi.Explain says \"cell can't be named\" in my packaged build.</h3>\n<p>Packaged builds keep no list of the actors in unloaded cells, so an unloaded actor can't be matched to its cell\nby name. Use <code>wpi.ExplainHere</code> or <code>wpi.ExplainAt X Y</code> to explain the location instead.</p>\n<h3 id=\"does-it-slow-down-my-editor-or-game\">Does it slow down my editor or game?</h3>\n<p>Measured on a generated map with 12,000 actors in 5,285 cells: about 50 ms for the editor prediction, about\n4 ms per live refresh while playing (every half second), and about 0.3 ms per frame while recording. Nothing\nruns unless the tab is open or a command is used.</p>\n<h3 id=\"does-it-change-anything-in-my-project\">Does it change anything in my project?</h3>\n<p>No. The plugin only reads: it never changes streaming, cells, data layers or actors.</p>",
+   "headings": [
+    {
+     "id": "the-tab-says-this-map-doesn-t-use-world-partition",
+     "text": "The tab says \"This map doesn't use World Partition\"."
+    },
+    {
+     "id": "the-editor-gives-no-prediction-for-my-actor-its-cell-can-t-be-predicted",
+     "text": "The editor gives no prediction for my actor (\"its cell can't be predicted\")."
+    },
+    {
+     "id": "the-prediction-says-it-loads-but-in-game-it-doesn-t",
+     "text": "The prediction says it loads, but in game it doesn't."
+    },
+    {
+     "id": "wpi-explain-says-cell-can-t-be-named-in-my-packaged-build",
+     "text": "wpi.Explain says \"cell can't be named\" in my packaged build."
+    },
+    {
+     "id": "does-it-slow-down-my-editor-or-game",
+     "text": "Does it slow down my editor or game?"
+    },
+    {
+     "id": "does-it-change-anything-in-my-project",
+     "text": "Does it change anything in my project?"
+    }
+   ],
+   "summary": "The map isn't a World Partition map: its actors load with their level. Open a World Partition map."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, what you did, what happened, and the text from Copy Report (the clipboard\nbutton on the actor card) or the output of <code>wpi.Explain</code>.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: actor verdicts (editor prediction and live Play), cell map per grid, location pick across grids and HLOD layers, streaming recorder, biggest cells, data layer and HLOD checks, multiplayer PIE world picker, embedded and standalone level instances, console commands for development builds.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7, 5.8.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0-0",
+     "text": "1.0.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0.0",
+   "html": "<ul>\n  <li>First release: actor verdicts (editor prediction and live Play), cell map per grid, location pick across grids and HLOD layers, streaming recorder, biggest cells, data layer and HLOD checks, multiplayer PIE world picker, embedded and standalone level instances, console commands for development builds.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7, 5.8.</li>\n</ul>",
+   "date": "2026-12-01"
+  }
+ ],
+ "source": "WPInspector"
+}
