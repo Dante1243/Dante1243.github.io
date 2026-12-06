@@ -43,8 +43,6 @@ A save is a list of named, typed values. Changing a name or a type in the class 
 
 A save written by a newer engine version than the one loading it uses versions the older build does not know.
 
-A save that loads with lost values looks the same to the game as a save that loads correctly.
-
 ## Detecting the file format
 
 Some games compress their saves, put their own header in front of them or encrypt them. Save Game Inspector identifies the format before it reads the file:

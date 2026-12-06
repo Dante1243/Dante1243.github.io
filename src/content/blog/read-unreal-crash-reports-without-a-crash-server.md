@@ -6,7 +6,7 @@ tags: ["Debugging", "C++"]
 plugin: crash-inspector
 ---
 
-When an Unreal game crashes on Windows, it writes a crash folder with a minidump, an XML file and usually a log. The callstack in a player's crash report is a list of module names and addresses. This post describes what is in the folder, how to match a PDB to a crash, and how the Crash Inspector plugin reads crash reports in the editor.
+When an Unreal game crashes on Windows, it writes a crash folder with a minidump, an XML file and usually a log. The callstack in a player's crash report is a list of module names and addresses. Only the PDB from the build that crashed turns those into correct function names and lines. The Crash Inspector plugin finds that PDB and reads crash reports in the editor.
 
 ## Background
 

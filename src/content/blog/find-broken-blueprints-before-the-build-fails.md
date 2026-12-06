@@ -10,7 +10,7 @@ The editor compiles a Blueprint when it loads it. A Blueprint that was broken by
 
 ## Background
 
-After an engine upgrade or a large refactor, some of our Blueprints were broken. We found them one at a time when someone opened them. We also had packaged builds fail because of one broken Blueprint among hundreds. Before this plugin, we found broken Blueprints when the build failed.
+After an engine upgrade or a large refactor, some of our Blueprints were broken. We found them one at a time when someone opened them. We also had packaged builds fail because of one broken Blueprint among hundreds.
 
 ![Without a scan, a breaking change is found when the build fails days later. With a scan after the change, it is found and fixed the same day](../../assets/blog/blueprint-status-scanner/02_timeline.webp)
 

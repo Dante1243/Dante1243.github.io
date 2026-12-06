@@ -6,7 +6,7 @@ tags: ["Editor", "Performance"]
 plugin: bulk-asset-actions
 ---
 
-The Property Matrix sets a property on many assets at once. Generating LODs, adding collision, removing material slots and renaming assets are operations, and the Property Matrix does not run them. The Bulk Asset Actions plugin runs such operations on a selection of assets. Generate LODs is the example used here.
+The Property Matrix sets a property on many assets at once. Generating LODs, adding collision, removing material slots and renaming assets are operations, and the Property Matrix does not run them. The Bulk Asset Actions plugin runs such operations on a selection of assets.
 
 ## Background
 

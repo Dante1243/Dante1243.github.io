@@ -39,8 +39,6 @@ In the plugin's demo world on our test PC, the destination was ready 0 to 1.5 se
 
 ![Time until the destination was ready for teleports of 250 m, 1 km, 1.4 km and 2 km, three teleports each. Medians of 0.0, 0.1, 0.6 and 0.1 seconds, with two first visits at 1.3 and 1.5 seconds, all below a 2 second line](../../assets/blog/streaming-preloader/03_load-time.webp)
 
-The move has to wait for the destination to be loaded on each machine that needs it.
-
 ## How Preload And Teleport works
 
 Streaming Preloader has a **Preload And Teleport** node that replaces the teleport call. It does the following:

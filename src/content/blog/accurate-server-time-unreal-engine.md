@@ -6,7 +6,7 @@ tags: ["Multiplayer", "C++"]
 plugin: precise-net-clock
 ---
 
-Lag compensation, synced cooldowns and countdowns need a client to know the current time on the server. This post explains how `GetServerWorldTimeSeconds` works, why its value is behind on a client, how much error remains after adding half the ping, and how the Precise Net Clock plugin estimates server time.
+Lag compensation, synced cooldowns and countdowns need a client to know the current time on the server. On a client, `GetServerWorldTimeSeconds` is behind by about half the round trip, and adding half the ping still left 9 to 13 ms of error in our measurements. The Precise Net Clock plugin estimates server time to within about a millisecond.
 
 ## Background
 

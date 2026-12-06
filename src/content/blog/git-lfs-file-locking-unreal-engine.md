@@ -6,7 +6,7 @@ tags: ["Source Control", "Editor"]
 plugin: team-git
 ---
 
-Unreal assets are binary files, and Git cannot merge two versions of one. When two people edit the same `.uasset`, one of them loses their work. Git LFS file locking prevents that. This post covers how locking works, why taking locks from the editor freezes it, and how the Team Git plugin takes locks in the background.
+Unreal assets are binary files, and Git cannot merge two versions of one. When two people edit the same `.uasset`, one of them loses their work. Git LFS file locking prevents that. A revision control plugin that waits for the lock server freezes the editor during each checkout. The Team Git plugin takes locks in the background.
 
 ## Background
 
@@ -58,7 +58,7 @@ if (UnsentRequests > 0 && RunningBatches.Num() < MaxBatchesInFlight && Now >= Ne
 }
 ```
 
-A single request is sent on the next tick. Requests that arrive close together are collected and sent as one batch. Two batches can run at the same time, so a small checkout does not wait for a large one to finish.
+Two batches can run at the same time, so a small checkout does not wait for a large one to finish.
 
 ![200 assets checked out and writable while their locks are taken in the background](../../assets/plugins/team-git/02_checkout.webp)
 

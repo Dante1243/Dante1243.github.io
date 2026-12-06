@@ -6,7 +6,7 @@ tags: ["Multiplayer", "Online"]
 plugin: online-session-doctor
 ---
 
-A session that does not show up in a search usually produces no error on screen. The engine falls back to another subsystem, removes lobbies from the results or ignores a setting, and reports it in a log line. This post lists common causes, with the place in the engine source for each one, and describes how the Online Session Doctor plugin reports them.
+A session that does not show up in a search usually produces no error on screen. The engine falls back to another subsystem, removes lobbies from the results or ignores a setting, and reports it in a log line. The Online Session Doctor plugin checks the configuration and the running game for these causes.
 
 ## Background
 

@@ -6,7 +6,7 @@ tags: ["Multiplayer", "Replication", "Debugging", "C++"]
 plugin: replication-debugger
 ---
 
-When a multiplayer game sends too much data, you need to know which actor sends it and which property or RPC is responsible. This post lists what the engine's tools show, describes how the Live Replication Debugger plugin shows bandwidth per actor during play, and explains a C++ technique it uses to read a private engine member.
+When a multiplayer game sends too much data, you need to know which actor sends it and which property or RPC is responsible. The engine's tools show totals during play, or per-actor detail in a recording afterwards. The Live Replication Debugger plugin shows bandwidth per actor, property and RPC while you play.
 
 ## Background
 
@@ -80,9 +80,7 @@ template struct TPrivateAccess<FCollectorEventCountTag, &FNetTraceCollector::Eve
 
 The C++ standard does not apply access checks to names used in an explicit template instantiation. The last line can therefore take the address of the private member `&FNetTraceCollector::EventCount` and pass it as a template argument. The instantiated template defines the friend function `GetPrivate`, which returns that member pointer. Code that can see the tag type can call `GetPrivate` and read the value through the pointer.
 
-If Epic renames `EventCount` or changes its type, this code stops compiling. It cannot read the wrong memory. The plugin also checks the trace event layout with `static_assert` and compiles this path only for engine versions with a known layout.
-
-This is a workaround for a missing public API. It belongs in one place in the code, so that an engine change breaks one file.
+The plugin also checks the trace event layout with `static_assert` and compiles this path only for engine versions with a known layout.
 
 ## Cost
 

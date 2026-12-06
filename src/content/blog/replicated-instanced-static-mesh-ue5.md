@@ -6,7 +6,7 @@ tags: ["Multiplayer", "Replication", "C++"]
 plugin: replicated-ism
 ---
 
-Instanced Static Mesh (ISM) and Hierarchical Instanced Static Mesh (HISM) components do not replicate. An instance added or removed on the server stays on the server. This post explains why, why a multicast RPC with an instance index does not fix it, and how the Replicated ISMs plugin replicates instance changes.
+Instanced Static Mesh (ISM) and Hierarchical Instanced Static Mesh (HISM) components do not replicate. An instance added or removed on the server stays on the server. A multicast RPC that sends the instance index does not fix it. The Replicated ISMs plugin replicates the changes, including to players who join later.
 
 ## Background
 
@@ -79,7 +79,7 @@ if (Yaw == -1800) Yaw = 1800;
 if (Roll == -1800) Roll = 1800;
 ```
 
-Rotation is stored in tenths of a degree, so `1800` is 180°. The engine can return -180° or 180° for the same rotation, for example after the owning actor is rotated. Without this step the instance stops matching the transform it was recorded with, and a later remove or move is applied to the wrong entry.
+Rotation is stored in tenths of a degree, so `1800` is 180°. Without this step the instance stops matching the transform it was recorded with, and a later remove or move is applied to the wrong entry.
 
 ## Transform quantization
 
