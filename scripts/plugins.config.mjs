@@ -27,7 +27,8 @@ export const PLUGINS = [
     rel: ['team-git', 'blueprint-status-scanner'], problem: 'I need to change a setting on hundreds of assets', color: '#FF7A00' },
   { slug: 'streaming-preloader', repo: 'StreamingPreloader', fab: 'e9d81ab8-38c9-41ee-896a-c61fc99fbbab', cats: ['World Partition'], status: 'live',
     rel: ['level-heatmap', 'precise-net-clock'], problem: 'Players fall through the world after a teleport' },
-  // In Fab review since 2026-12-06. When Fab approves one, add its listing id (fab:) and set status: 'live'.
+  // In Fab review (the first four since 2026-12-06, AI Pathfinding Doctor since 2026-12-08).
+  // When Fab approves one, add its listing id (fab:) and set status: 'live'.
   { slug: 'build-error-doctor', repo: 'BuildErrorDoctor', cats: ['Debugging', 'Editor'], status: 'pending',
     rel: ['blueprint-status-scanner', 'crash-inspector'], problem: "My C++ build fails with errors I don't understand" },
   { slug: 'editor-startup-doctor', repo: 'EditorStartupDoctor', cats: ['Performance', 'Editor'], status: 'pending',
@@ -36,7 +37,9 @@ export const PLUGINS = [
     rel: ['replication-debugger', 'save-game-inspector'], problem: "A replay file won't play" },
   { slug: 'world-partition-inspector', repo: 'WPInspector', cats: ['World Partition', 'Debugging'], status: 'pending',
     rel: ['streaming-preloader', 'level-heatmap'], problem: "I can't tell why an actor is or isn't loaded" },
+  { slug: 'ai-pathfinding-doctor', repo: 'PathfindingDoctor', cats: ['AI', 'Debugging'], status: 'pending',
+    rel: ['world-partition-inspector', 'level-heatmap'], problem: "My AI won't move and I can't tell why" },
 ];
 
 // In development: shown only in the Coming soon strip, from their .uplugin name and description.
-export const SOON = [];
+export const SOON = ['AntiWallhackCuller', 'RubberBandDebugger', 'MontageDebugger', 'PerceptionDebugger'];

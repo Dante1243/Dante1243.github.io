@@ -148,7 +148,7 @@
   ],
   [
    "How many assets can I run it on?",
-   "Hundreds or thousands. Long runs show a progress bar with a Cancel button (500 textures take well under a second)."
+   "Hundreds or thousands. Long runs show a progress bar with a Cancel button. Run time depends on the action and the asset size. In our tests on UE 5.8, changing 500 textures (512 x 512) to BC7 compression took about 21 s, adding a name prefix to 500 assets took about 40 s, and generating LODs for 500 meshes (9,800 triangles each) took about 3.3 minutes."
   ],
   [
    "Which engine versions and platforms are supported?",

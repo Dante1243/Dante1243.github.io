@@ -89,7 +89,7 @@ All 11 are live on Fab (Streaming Preloader was approved on 2026-12-03). Fab lis
 | Team Git | `team-git` | Editor | Editor | TeamGit | 7e09091f-9d51-469d-a95a-42daa5fa72df |
 | Bulk Asset Actions | `bulk-asset-actions` | Editor | Editor | UltimateAssetActionLibrary | d6dcfc01-6503-4c9c-a836-51a1f883b067 |
 
-Waiting for Fab approval (submitted 2026-12-06, `status: 'pending'`): synced like the live plugins, but shown only as cards in the Coming soon section on Products, with a newsletter signup. They get product and docs pages when Fab approves them: add the listing id from the seller page and set `status: 'live'`. A test build with all four set to live built every page with no broken links.
+Waiting for Fab approval (`status: 'pending'`; the first four submitted 2026-12-06, AI Pathfinding Doctor 2026-12-08): synced like the live plugins, but shown only as cards in the Coming soon section on Products, with a newsletter signup. They get product and docs pages when Fab approves them: add the listing id from the seller page and set `status: 'live'`. A test build with the first four set to live built every page with no broken links.
 
 | Plugin | Slug | Category | Kind | Repo folder |
 |---|---|---|---|---|
@@ -97,8 +97,9 @@ Waiting for Fab approval (submitted 2026-12-06, `status: 'pending'`): synced lik
 | Editor Startup Doctor | `editor-startup-doctor` | Performance, Editor | Editor | EditorStartupDoctor |
 | Replay File Inspector | `replay-file-inspector` | Debugging | Editor | ReplayInspector |
 | World Partition Inspector | `world-partition-inspector` | World Partition, Debugging | Editor + Runtime | WPInspector |
+| AI Pathfinding Doctor | `ai-pathfinding-doctor` | AI, Debugging | Editor + Runtime | PathfindingDoctor |
 
-No plugins are in development (`SOON` is empty), and the Coming soon section is hidden when it has nothing to show. MadmaxBP (in the UltimateAssetActionLibrary repo) is not listed.
+Plugins still being built are not listed (`SOON` is empty), and the Coming soon section is hidden when it has nothing to show. MadmaxBP (in the UltimateAssetActionLibrary repo) is not listed.
 
 "Find a plugin by problem" on the home page groups these by the question a visitor arrives with, for example "My multiplayer game lags", "Players are crashing and I can't read the reports", "My level runs slowly", "Saves are getting corrupted".
 
