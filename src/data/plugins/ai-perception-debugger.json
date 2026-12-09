@@ -1,0 +1,334 @@
+{
+ "order": 17,
+ "slug": "ai-perception-debugger",
+ "status": "pending",
+ "cats": [
+  "AI",
+  "Debugging"
+ ],
+ "rel": [
+  "ai-pathfinding-doctor",
+  "montage-debugger"
+ ],
+ "problem": "My AI can't see or hear the player",
+ "name": "AI Perception Debugger",
+ "version": "1.0.0",
+ "fab": "",
+ "color": "#22D3EE",
+ "kind": "both",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Your AI can't see the player? AI Perception Debugger tells you why in plain English: out of range, outside the cone, behind a wall, filtered by team, never registered, no noise reported, the stimulus expired, with the numbers and the fix for each.",
+ "storeTitle": "AI Perception Debugger - 42 Reasons Your AI Can't See, Hear or Sense a Target",
+ "short": "Your AI can't see the player? AI Perception Debugger tells you why in plain English: out of range, outside the view cone, behind a wall, filtered by team, never registered as a stimuli source, no noise reported or the stimulus expired, with the numbers and the fix for each. Check any AI and target in the editor, watch every AI while you play, and check every AI class in your project at once.",
+ "shortHtml": "Your AI can&#39;t see the player? AI Perception Debugger tells you why in plain English: out of range, outside the view cone, behind a wall, filtered by team, never registered as a stimuli source, no noise reported or the stimulus expired, with the numbers and the fix for each. Check any AI and target in the editor, watch every AI while you play, and check every AI class in your project at once.",
+ "intro": [
+  "Stop guessing why your AI ignores the player. Pick an AI and a target, and AI Perception Debugger tells you what stops it from perceiving it, sense by sense, with the evidence and how to fix it.",
+  "<b>AI Perception Debugger</b> adds a tab to the editor (Tools &gt; AI Perception Debugger) with three pages, a console command for Play In Editor, and Blueprint nodes. It works with the engine&#39;s AI Perception component and all six of its senses. While you play it reads the perception system itself: the engine&#39;s own sight results, its listener and stimuli source entries, and the noise, damage, touch, team and prediction events as they are reported."
+ ],
+ "features": [
+  {
+   "h": "Point Check",
+   "p": "Pick an AI (its pawn or its AI controller) and a target from the level, the selection, or your pawn and the AI under your crosshair while playing. Check one sense or all of them. You get every reason, worst first, each with its evidence (distances, angles, radii, teams, the blocking actor and component, the events seen) and a fix, and the viewport shows the AI&#39;s eye, its view cone and ranges, the sight trace and where it was blocked. In the editor it estimates from the AI&#39;s class defaults; while playing it reads the real perception data."
+  },
+  {
+   "h": "42 reasons it can name",
+   "p": "; Sight: out of Sight Radius or Lose Sight Radius (Point Of View Backward Offset included), closer than Near Clipping Radius, outside the view cone (the angle is 3D, so height counts, and it says how far up or to the side), behind an actor on the sight trace channel (named, with the component), a target&#39;s CanBeSeenFrom saying no or never answering, the engine&#39;s last result being older than this frame.; Teams: Detection By Affiliation with the actual attitude, a target with no team, a team set only on the pawn&#39;s controller (sight asks the pawn), teams changed at runtime without the perception system being told, hearing and touch comparing team ids (two actors with no team are friends).; Stimuli sources: a target that isn&#39;t registered for the sense, a stimuli source component that doesn&#39;t register it (Auto Register off, sense not listed), a registration still pending, a target unregistered at runtime.; Hearing: no noise reported with the target as Instigator, noises without an Instigator (the engine drops them), a noise beyond Hearing Range x Loudness or beyond its own Max Range, a noise filtered by team.; Damage, touch, team and prediction: no event reported, events sent to another actor, a damage event with Damage Amount 0 (the Blueprint node&#39;s default, which the engine never counts as sensed), a perception component on the pawn that these events can never reach, a team event for another team or out of range.; The AI itself: a pawn that never gets its AI controller (Auto Possess AI set for placed pawns on one that is spawned, or the other way round), no AI Perception component, no senses, a sense not configured or disabled, a component the perception system doesn&#39;t know, nothing bound to On Target Perception Updated, a sight config changed at runtime but not applied, impossible config values, a stimulus that expired (Max Age, Forget Stale Actors).; The world: no AI system (a client world in multiplayer, World Settings), players-only mode, a replaced perception system class."
+  },
+  {
+   "h": "Live (PIE)",
+   "p": "Every AI with a perception component, its senses and how many actors it perceives. Select one to see each of its targets (what it knows about and the players&#39; pawns, closest first) with the sense that perceives it or the main reason it doesn&#39;t; select a target for all the reasons, drawn in the game view. A log lists every sense gained, lost or expired while you watch. In multiplayer it reads the server&#39;s world, where perception runs."
+  },
+  {
+   "h": "Project Check",
+   "p": "One click checks every AI controller and pawn class with an AI Perception component, C++ and Blueprint: senses missing or starting disabled, impossible ranges, a Lose Sight Radius smaller than the Sight Radius, the component on the pawn (and the event senses that can never work there), sight or hearing that will drop the default player pawn because of teams, a player pawn that sight never registers, and Blueprints that bind no perception event. Double-click a class to open its Blueprint; Copy Report gives it all as text."
+  },
+  {
+   "h": "PerceptionDebugger.Explain",
+   "p": "Type it in the console while playing: it explains the AI under your crosshair (or the one you name) and your pawn, on screen and in the Output Log, draws it, and opens the Live page on it."
+  },
+  {
+   "h": "Blueprint nodes",
+   "p": "(AI &gt; Perception Debugger) - Explain Perception, Get Main Reason, To String (Perception Diagnosis) and To String (Perception Reason), for your own debug screens or logs. They also work in packaged games."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Safe on real projects",
+   "items": [
+    "Read-only: it never changes perception state, teams, sense configs or your level. It reads the perception system and traces the level, as the engine&#39;s sight test does.",
+    "Light: one check of all six senses takes about 20 microseconds; with 50 AIs and 10 targets, checking every pair takes 10 ms, and the Live page refreshes in under half a millisecond, 4 times a second. Nothing runs while the tab is closed.",
+    "The event capture runs only in Play In Editor and Development builds, and can be turned off. In Shipping nothing runs unless you call the nodes, and nothing is drawn."
+   ]
+  }
+ ],
+ "setup": "",
+ "tech": [
+  [
+   "Code modules",
+   "<code>PerceptionDebugger</code> (Runtime), <code>PerceptionDebuggerEditor</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "2 UCLASS (Blueprint function library, settings), 4 USTRUCT, 2 UENUM"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), Mac, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Win64, Mac, Linux"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Works with the engine&#39;s AI Perception component and its six senses (sight, hearing, damage, touch, team, prediction); custom senses get the generic checks (configured, enabled, last stimulus). Mass AI and other perception systems that don&#39;t use the AI Perception component aren&#39;t covered. Built and tested on Windows; the Mac and Linux builds are code-checked. Uses the engine&#39;s AIModule; no other plugins required."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; AI Perception Debugger (or the console command PerceptionDebugger.Open). The Blueprint nodes are under AI &gt; Perception Debugger."
+  ],
+  [
+   "My AI doesn&#39;t see the player. What do I do first?",
+   "Press Play, look at the AI and type PerceptionDebugger.Explain in the console. Or open the tab&#39;s Live page, click the AI and then your pawn in its target list. The first reason is the one that stops it."
+  ],
+  [
+   "Why does it say my player is &quot;Neutral&quot; or &quot;Friendly&quot;?",
+   "Sight asks the AI&#39;s team agent (usually the AI controller) for its attitude towards the target actor itself. A pawn without IGenericTeamAgentInterface is Neutral to it, even when its controller has a team. Hearing and touch compare team ids instead, and the engine&#39;s default treats two actors with no team as friends. The reason says which case it is and what to change."
+  ],
+  [
+   "Does it change my AI, teams or level?",
+   "No. It only reads: it never changes perception state, teams, sense configs or actors."
+  ],
+  [
+   "Why is the editor check an &quot;estimate&quot;?",
+   "Outside play there is no perception system yet, so Point Check works from the AI&#39;s class defaults and the level as placed: registration, teams, range, cone and the sight trace. Teams or configs set at runtime, hearing, the event senses and memory need Play In Editor."
+  ],
+  [
+   "Does it work with Behavior Trees, State Trees and my own C++?",
+   "Yes. It looks at the AI Perception component and the perception system, whatever reads them."
+  ],
+  [
+   "Does it work in multiplayer?",
+   "Yes. Perception runs on the server, so the Point Check, the Live page and the Explain command read the server&#39;s world in Play In Editor, and say so."
+  ],
+  [
+   "Does it work in a packaged game?",
+   "The Blueprint node Explain Perception does, for your own debug screens or logs; drawing and the event history are left out of Shipping builds. The tab, the Project Check and the live view are editor tools."
+  ],
+  [
+   "Will it slow down my game?",
+   "No. A check takes about 20 microseconds, the Live page reads 4 times a second only while it&#39;s open, and the event capture only copies the events the senses are about to process."
+  ],
+  [
+   "Which engine versions and platforms?",
+   "Unreal Engine 5.4 to 5.8, on Windows, Mac and Linux."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source of both modules."
+  ],
+  [
+   "How do I get help or report a wrong answer?",
+   "Email uedondev@gmail.com with the engine version, the reasons (the Copy button on a reason, Copy Report on the Project Check, or the Output Log after PerceptionDebugger.Explain) and, if you can, a screenshot."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_pointcheck.webp",
+   "title": "Why can't my AI see the player?",
+   "sub": "Pick an AI and a target: every reason, its numbers and the fix, drawn in the viewport"
+  },
+  {
+   "file": "02_live.webp",
+   "title": "Every AI, live while you play",
+   "sub": "What each AI perceives, the main reason for the rest, and every sense gained or lost"
+  },
+  {
+   "file": "03_explain.webp",
+   "title": "Look at an AI, type one command",
+   "sub": "PerceptionDebugger.Explain: the reasons drawn in the game, written to the log, shown on the Live page"
+  },
+  {
+   "file": "04_projectcheck.webp",
+   "title": "Check every AI class at once",
+   "sub": "Missing senses, impossible ranges, teams that drop the player, events nobody binds"
+  },
+  {
+   "file": "05_teams.webp",
+   "title": "Team problems, spelled out",
+   "sub": "Affiliation, attitudes, a team only on the controller, teams changed at runtime"
+  },
+  {
+   "file": "06_blueprint.webp",
+   "title": "A Blueprint node for your own debug tools",
+   "sub": "Explain Perception, in the editor and in packaged games"
+  },
+  {
+   "file": "07_cone.webp",
+   "title": "42 reasons, each with its evidence and a fix",
+   "sub": "Range, 3D view cone, walls, teams, registration, noises, events, memory"
+  }
+ ],
+ "guideIntro": "<p>Your AI can't see the player? AI Perception Debugger tells you why. Pick an AI and a target, and it lists every reason the AI does or doesn't perceive it, sense by sense, worst first, each with its evidence (distances, angles, radii, teams, the blocking actor, the events reported) and a fix, and draws it in the viewport. It works with the engine's AI Perception component and its six senses: sight, hearing, damage, touch, team and prediction. It lives in <b>Tools &gt; AI Perception Debugger</b>, with three pages (Point Check, Live, Project Check), a console command for Play In Editor and Blueprint nodes. It never changes anything: it only reads.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>AI Perception Debugger</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>AI Perception Debugger</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin has two modules. <code>PerceptionDebuggerEditor</code> is the tab and is never in a packaged game. <code>PerceptionDebugger</code> is a small runtime module with the diagnosis and the Blueprint nodes, so a game Blueprint that calls them still packages; in Shipping builds nothing runs unless you call the nodes, and nothing is drawn. It uses the engine's AIModule; no other plugin is needed, and it adds no content to your project.</p>",
+   "headings": [],
+   "summary": "The plugin has two modules. PerceptionDebuggerEditor is the tab and is never in a packaged game. PerceptionDebugger is a small runtime module with the diagnosis and the Blueprint nodes, so a game Blueprint that calls them still packages; in Shipping builds nothing runs unless you call the nodes, and nothing is drawn. It uses the engine's AIModule; no other plugin is needed, and it adds no content to your project."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Open <b>Tools &gt; AI Perception Debugger</b> (or type <code>PerceptionDebugger.Open</code> in the console).</li>\n  <li>On the <b>Point Check</b> page, select your AI (its pawn or its AI controller) and the actor it should see in the level, and click <b>Use Selection</b>. Or pick them in the <b>AI</b> and <b>Target</b> boxes and click <b>Check</b>.</li>\n  <li>Read the reasons, worst first. Click the magnifier on a reason (or double-click it) to move the viewport camera there. The viewport shows the AI's eye, its view cone and ranges, and the sight trace (green up to a hit, red after it).</li>\n  <li>Press <b>Play</b>. Look at the AI and type <code>PerceptionDebugger.Explain</code> in the console: it explains why that AI does or doesn't perceive your pawn, using the real perception data, and opens the <b>Live</b> page on it.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> In the editor the check is an <b>estimate</b> from the AI's class defaults and the level as placed. Teams or configs set at runtime, hearing, the event senses and memory need Play In Editor: check again while playing for the live answer.</p>",
+   "headings": [],
+   "summary": "Tip: In the editor the check is an estimate from the AI's class defaults and the level as placed. Teams or configs set at runtime, hearing, the event senses and memory need Play In Editor: check again while playing for the live answer."
+  },
+  {
+   "id": "point-check",
+   "title": "Point Check",
+   "html": "<p>Why does (or doesn't) this AI perceive this target?</p>\n<ul>\n  <li><b>AI</b>: an AI controller, or a pawn with an AI controller (class) or its own AI Perception component. The box lists only those.</li>\n  <li><b>Target</b>: any actor in the level.</li>\n  <li><b>Sense</b>: All senses (the AI's configured senses), or one of Sight, Hearing, Damage, Touch, Team, Prediction.</li>\n  <li><b>Use Selection</b>: two selected actors become the AI and the target (the AI first, whatever order you selected them in). One selected actor becomes the AI if it is one, else the target.</li>\n  <li><b>Player and Crosshair</b> (while playing): the target is your pawn, and the AI the one under your crosshair (within 12 degrees and 100 m).</li>\n  <li><b>Check</b> runs the check; <b>Clear Drawing</b> removes the drawing from the viewport.</li>\n</ul>\n<p>The summary line says whether the target is perceived and by which senses, with the error and warning counts, and whether it was live (with the time it took) or an editor estimate. The line under it gives each sense's state: perceived, not now (last sensed N s ago), never, or off. Then the reasons, each with a <b>Copy</b> button.</p>\n<p>Actors picked in the editor are checked through their copies in the play world while you play, so you can pick once and check again in play.</p>\n<p><b>Drawing</b>: the eye (cyan sphere and arrow), the view cone at Sight Radius and a circle at Lose Sight Radius (both include Point Of View Backward Offset, as the engine measures them), the Near Clipping Radius (orange), the sight trace (green, red past a hit), the hearing range (yellow) and recent noises from the target, and each problem's spot (red for errors, orange for warnings). In the editor the drawing stays until the next check or Clear Drawing; in play it lasts Draw Duration (Settings).</p>",
+   "headings": [],
+   "summary": "Why does (or doesn't) this AI perceive this target?"
+  },
+  {
+   "id": "live-pie",
+   "title": "Live (PIE)",
+   "html": "<p>While you play in the editor, the Live page shows every AI with an AI Perception component (on its controller or its pawn):</p>\n<ul>\n  <li><b>AI list</b>: each AI, its senses (turned-off ones marked \"off\"), how many actors it <b>Perceives</b> now (an active stimulus) and how many it <b>Knows</b> (perceived or remembered). The filter box matches AI names and senses.</li>\n  <li><b>Targets</b> of the selected AI: what it has perception data about, every player's pawn, and a target you picked, closest first (up to Max Targets Per AI). Each shows the senses that perceive it, or the main reason it isn't perceived.</li>\n  <li><b>Details</b> of the selected target: all its reasons, kept current, and drawn in the game view.</li>\n  <li><b>Log</b>: every sense gained, lost or expired, with the game time. Tick <b>Log: selected AI only</b> to see one AI; <b>Clear Log</b> empties it. When you open the page mid-play, it logs what is perceived at that moment as gained, and only changes after that.</li>\n</ul>\n<p>The page reads the perception system 4 times a second while it is shown and binds nothing on your AIs. In multiplayer Play In Editor it reads the server's world, where perception runs, and says so. When you stop playing, the last session's rows stay until you play again.</p>",
+   "headings": [],
+   "summary": "While you play in the editor, the Live page shows every AI with an AI Perception component (on its controller or its pawn):"
+  },
+  {
+   "id": "project-check",
+   "title": "Project Check",
+   "html": "<p><b>Check Project</b> looks at the class defaults of every AI controller and pawn class with an AI Perception component, C++ and Blueprint (it loads the Blueprints of AI controllers and pawns), and the default player pawn (Project Settings &gt; Maps &amp; Modes &gt; Default GameMode's Default Pawn Class). It reports:</p>\n<ul>\n  <li>a component with no senses, or senses that start disabled;</li>\n  <li>a Sight Radius or Peripheral Vision Half Angle of zero, a Hearing Range of zero, a Lose Sight Radius smaller than the Sight Radius;</li>\n  <li>the component on a pawn class instead of the AI controller, and the damage, touch and prediction senses that can never work there;</li>\n  <li>sight or hearing that will drop the default player pawn because of the teams in the class defaults;</li>\n  <li>a player pawn that sight never registers (when Auto Register All Pawns As Sources is off and it has no stimuli source for sight);</li>\n  <li>Blueprints that bind none of the component's perception events.</li>\n</ul>\n<p>Findings are grouped by class, classes with errors first. Double-click a class header (or click its edit button) to open its Blueprint. <b>Copy Report</b> copies everything as text. Teams are worked out from class defaults: if your code sets teams at runtime, check in Play In Editor.</p>",
+   "headings": [],
+   "summary": "Check Project looks at the class defaults of every AI controller and pawn class with an AI Perception component, C++ and Blueprint (it loads the Blueprints of AI controllers and pawns), and the default player pawn (Project Settings > Maps & Modes > Default GameMode's Default Pawn Class). It reports:"
+  },
+  {
+   "id": "the-explain-console-command",
+   "title": "The Explain console command",
+   "html": "<p><code>PerceptionDebugger.Explain [AI] [target]</code></p>\n<ul>\n  <li>While playing, with no names: the AI under your crosshair (or the selected one) and your pawn.</li>\n  <li>In the editor, with no names: the selected AI and the other selected actor.</li>\n  <li>With names: actor labels or names, exact first, then the first label that contains the text (for example <code>PerceptionDebugger.Explain Guard</code> explains the first AI whose label contains \"Guard\", and your pawn).</li>\n</ul>\n<p>It prints the verdict and the failure reasons on screen, writes the full text to the Output Log (category <code>LogPerceptionDebuggerEditor</code>), draws the check, and opens the tab: the Live page with that AI and target selected while playing, the Point Check in the editor. <code>PerceptionDebugger.Open</code> just opens the tab.</p>",
+   "headings": [],
+   "summary": "PerceptionDebugger.Explain [AI] [target]"
+  },
+  {
+   "id": "blueprint-nodes",
+   "title": "Blueprint nodes",
+   "html": "<p>Under <b>AI &gt; Perception Debugger</b>. They work in packaged games too (no drawing and no event history in Shipping).</p>\n<div class=\"scroll\"><table>\n  <tr><th>Node</th><th>What it does</th></tr>\n  <tr><td><b>Explain Perception</b></td><td>AI (an AI controller or its pawn; defaults to self), Target, and optionally one Sense and Draw Debug (under the arrow). Returns true if the target is perceived now; Result holds the reasons, worst first, the state of each sense and what to draw.</td></tr>\n  <tr><td><b>Get Main Reason</b></td><td>The worst reason of a result (false if there is none).</td></tr>\n  <tr><td><b>To String (Perception Diagnosis)</b></td><td>The whole result as text, one reason per line, for Print String or a log.</td></tr>\n  <tr><td><b>To String (Perception Reason)</b></td><td>One reason as \"Error (Sight): title. evidence. Fix: ...\".</td></tr>\n</table></div>\n<p>A reason has an <b>Id</b> (the Reference below), a <b>Severity</b> (Error: the target isn't perceived by that sense because of it; Warning: likely a problem; Info: context), the <b>Sense</b> it is about, a <b>Title</b>, the <b>Evidence</b>, the <b>Fix</b>, its <b>Locations</b> and the <b>Actor</b> it is about. In C++, <code>FPerceptionDiagnosis::Run(AI, Target, Sense)</code> does the same.</p>",
+   "headings": [],
+   "summary": "Under AI > Perception Debugger. They work in packaged games too (no drawing and no event history in Shipping)."
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; AI Perception Debugger</b> (or the Settings button on the tab):</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Draw Duration</td><td>How long a check stays drawn while playing (in the editor it stays until the next check).</td><td>10 s</td></tr>\n  <tr><td>Capture Events</td><td>Record the noise, damage, touch, team and prediction events reported in Play In Editor and Development builds, so the checks can say which events arrived. Reads only; never in Shipping. Applies to worlds started after the change.</td><td>On</td></tr>\n  <tr><td>Event History Seconds</td><td>How long recorded events are kept; the checks say \"no event in the last N seconds\" with this N.</td><td>30 s</td></tr>\n  <tr><td>Max Targets Per AI</td><td>Targets checked for the selected AI on the Live page, closest first.</td><td>16</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > AI Perception Debugger (or the Settings button on the tab):"
+  },
+  {
+   "id": "reference-every-reason",
+   "title": "Reference: every reason",
+   "html": "<p>The Id is what Blueprint and C++ see; the tab shows the title, which names the actors involved.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Id</th><th>What it means</th></tr>\n  <tr><td colspan=\"2\"><b>The world</b></td></tr>\n  <tr><td>Invalid Input</td><td>No AI or no target, the two aren't in the same world, or the target is the AI itself.</td></tr>\n  <tr><td>No AI System</td><td>The world has no AI system (a client world in multiplayer, Enable AI System off in World Settings) or no perception system.</td></tr>\n  <tr><td>Players Only</td><td>The world is in players-only mode, so the perception system doesn't tick.</td></tr>\n  <tr><td>Editor Estimate</td><td>No game is running: the result is worked out from class defaults (info).</td></tr>\n  <tr><td>Custom Perception System</td><td>Perception System Class is a subclass of the engine's; its results can differ (info).</td></tr>\n  <tr><td colspan=\"2\"><b>The AI</b></td></tr>\n  <tr><td>No AI Controller</td><td>The pawn has no AI controller, so the AI Perception component on it doesn't exist: Auto Possess AI is Placed in World on a pawn spawned during play (or Spawned on a placed one), Disabled, or Auto Possess Player is set.</td></tr>\n  <tr><td>No Perception Component</td><td>Neither the AI controller nor the pawn has an AI Perception component.</td></tr>\n  <tr><td>No Senses Configured</td><td>The component's Senses Config list is empty, so it never registers.</td></tr>\n  <tr><td>Sense Not Configured</td><td>The sense you checked has no config on the component.</td></tr>\n  <tr><td>Sense Disabled</td><td>The sense is configured but turned off (Starts Enabled off, or Set Sense Enabled).</td></tr>\n  <tr><td>Listener Not Registered</td><td>The perception system has no entry for the component (unregistered, not begun play, being destroyed), or no sight sense.</td></tr>\n  <tr><td>Component On Pawn</td><td>The component is on the pawn: damage, touch and prediction events can't reach it, and the AI controller doesn't see it.</td></tr>\n  <tr><td>Nobody Listens</td><td>Nothing is bound to On Target Perception Updated, On Target Perception Info Updated or On Perception Updated.</td></tr>\n  <tr><td>Config Not Applied</td><td>The sight config changed at runtime, but the perception system still uses the old values (call Request Stimuli Listener Update).</td></tr>\n  <tr><td>Bad Sense Config</td><td>Project Check: values that can't work, such as a zero radius or angle, or a Lose Sight Radius smaller than the Sight Radius.</td></tr>\n  <tr><td>Custom Sense</td><td>A sense other than the engine's six: only the generic checks apply (info).</td></tr>\n  <tr><td colspan=\"2\"><b>The target as a stimuli source</b></td></tr>\n  <tr><td>Not Registered</td><td>The target isn't a stimuli source for the sense (not a pawn and no stimuli source component), or something unregistered it.</td></tr>\n  <tr><td>Stimuli Source Not Registering</td><td>Its AI Perception Stimuli Source has Auto Register as Source off, or doesn't list the sense.</td></tr>\n  <tr><td>Registration Pending</td><td>The target was just created; it is registered on the perception system's next tick.</td></tr>\n  <tr><td colspan=\"2\"><b>Teams</b></td></tr>\n  <tr><td>Filtered By Affiliation</td><td>Sight's Detection By Affiliation drops the target: the AI's attitude towards it (Hostile, Neutral, Friendly) isn't one it detects.</td></tr>\n  <tr><td>Team Only On Controller</td><td>The target pawn's team is set on its controller only; sight asks the pawn itself, so it is Neutral.</td></tr>\n  <tr><td>Team Changed Not Rebuilt</td><td>Teams changed at runtime but the perception system wasn't told (call Request Stimuli Listener Update).</td></tr>\n  <tr><td colspan=\"2\"><b>Sight</b></td></tr>\n  <tr><td>Sight Out Of Range</td><td>Farther than Sight Radius (Lose Sight Radius if it was seen), measured from the eye pulled back by Point Of View Backward Offset.</td></tr>\n  <tr><td>Sight Too Close</td><td>Closer than Near Clipping Radius.</td></tr>\n  <tr><td>Sight Outside Cone</td><td>Outside Peripheral Vision Half Angle; the angle is 3D, so height counts.</td></tr>\n  <tr><td>Sight Blocked</td><td>The sight trace (Default Sight Collision Channel) from the AI's eye to the target's location hits another actor (named).</td></tr>\n  <tr><td>Sight Interface Says No</td><td>The target (or one of its components on 5.5+) implements IAISightTargetInterface, and its CanBeSeenFrom says no.</td></tr>\n  <tr><td>Sight Decided At Runtime</td><td>In the editor: the target's CanBeSeenFrom decides, which only runs in play (info).</td></tr>\n  <tr><td>Sight Result Stale</td><td>The engine's last sight test of the pair differs from this frame's (it tests pairs over several frames).</td></tr>\n  <tr><td>Sight Pending</td><td>The engine waits for CanBeSeenFrom's answer, or for an asynchronous trace.</td></tr>\n  <tr><td colspan=\"2\"><b>Hearing</b></td></tr>\n  <tr><td>No Noise Reported</td><td>No noise event with the target as Instigator in the event history (hearing only senses Report Noise Event and Make Noise).</td></tr>\n  <tr><td>Noise No Instigator</td><td>Noises near the target were reported without an Instigator; the engine drops them.</td></tr>\n  <tr><td>Noise Out Of Range</td><td>The last noise was beyond Hearing Range x Loudness, or beyond the noise's own Max Range x Loudness.</td></tr>\n  <tr><td>Noise Filtered By Team</td><td>Hearing compares team ids, and the attitude isn't one the hearing config detects.</td></tr>\n  <tr><td colspan=\"2\"><b>Damage, touch, team and prediction</b></td></tr>\n  <tr><td>No Event Reported</td><td>No event about the target in the event history (or, in the editor, these need play).</td></tr>\n  <tr><td>Event Listener Not Found</td><td>The component is on the pawn, so damage, touch and prediction events never reach it.</td></tr>\n  <tr><td>Event For Another Receiver</td><td>Events about the target named another actor as the damaged actor, touch receiver or requestor.</td></tr>\n  <tr><td>Damage Amount Zero</td><td>The damage event had Damage Amount 0 (the Report Damage Event node's default). The engine never counts a stimulus without strength as sensed, though On Target Perception Updated fires.</td></tr>\n  <tr><td>Team Event Wrong Team</td><td>The team event was broadcast for another team id.</td></tr>\n  <tr><td>Team Event Out Of Range</td><td>The team event's range doesn't reach this AI.</td></tr>\n  <tr><td>Event Filtered By Team</td><td>Touch compares team ids, and the attitude isn't one the touch config detects.</td></tr>\n  <tr><td colspan=\"2\"><b>Memory and the result</b></td></tr>\n  <tr><td>Stimulus Expired</td><td>The target was sensed, but the stimulus is older than the sense's Max Age.</td></tr>\n  <tr><td>Perceived</td><td>The target is perceived by this sense, with why (range, angle, trace, the last event and its age).</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "The Id is what Blueprint and C++ see; the tab shows the title, which names the actors involved."
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"i-don-t-see-the-tab\">I don't see the tab.</h3>\n<p>Check that the plugin is enabled in Edit &gt; Plugins and the editor was restarted. The tab is in Tools &gt; AI Perception Debugger; <code>PerceptionDebugger.Open</code> opens it too.</p>\n<h3 id=\"my-ai-isn-t-in-the-ai-box-or-the-live-page\">My AI isn't in the AI box or the Live page.</h3>\n<p>It needs an AI Perception component on its AI controller or its pawn. In the editor, a pawn counts when its AI Controller Class has one and Auto Possess AI isn't Disabled. AIs in unloaded World Partition cells don't exist yet.</p>\n<h3 id=\"why-is-my-player-neutral\">Why is my player \"Neutral\"?</h3>\n<p>Sight asks the AI's team agent (normally the AI controller) for its attitude towards the target actor itself. A pawn that doesn't implement IGenericTeamAgentInterface is Neutral, even if its controller has a team. Implement the interface on the pawn class, or tick Detect Neutrals.</p>\n<h3 id=\"my-ai-hears-the-player-although-sight-filters-the-player-out\">My AI hears the player although sight filters the player out.</h3>\n<p>Hearing and touch compare team ids, not attitudes. The engine's default treats two different ids as enemies and the same id as friends, so an AI controller with no team (255) and a player with no team (255) are friends to hearing, and a team 1 AI hears a player with no team. The reasons spell this out.</p>\n<h3 id=\"it-says-no-noise-from-was-reported-but-my-character-makes-footsteps\">It says \"No noise from ... was reported\", but my character makes footsteps.</h3>\n<p>Hearing only senses noise events: Report Noise Event, or an actor's Make Noise (its Noise Instigator, or the actor itself, becomes the noise's Instigator). Sounds, footstep effects and animations don't report any by themselves. The Instigator must be the actor that should be heard.</p>\n<h3 id=\"the-editor-check-says-the-target-would-be-seen-but-in-play-it-isn-t\">The editor check says the target would be seen, but in play it isn't.</h3>\n<p>The editor check is an estimate from class defaults. Check again while playing: teams set at runtime, a CanBeSeenFrom implementation or a config changed by code show up there.</p>\n<h3 id=\"does-it-work-in-multiplayer\">Does it work in multiplayer?</h3>\n<p>Yes. Perception runs on the server, so the checks read the server's world in Play In Editor. A check run on a client's actors says there is no AI system there.</p>\n<h3 id=\"does-it-cost-performance\">Does it cost performance?</h3>\n<p>A check of all six senses takes about 20 microseconds. With 50 AIs and 10 targets, checking every pair takes about 10 ms, and the Live page refreshes in under half a millisecond, 4 times a second, only while it is shown. The event capture copies the events the senses are about to process, once a frame, in Play In Editor and Development builds; turn it off in Settings if you don't need it.</p>\n<h3 id=\"what-isn-t-covered\">What isn't covered?</h3>\n<p>Custom senses get the generic checks (configured, enabled, last stimulus). A subclass of an engine sense with its own logic is checked as the engine sense. Mass AI and other perception systems that don't use the AI Perception component aren't covered. One AI Perception component per actor is read (the first found).</p>",
+   "headings": [
+    {
+     "id": "i-don-t-see-the-tab",
+     "text": "I don't see the tab."
+    },
+    {
+     "id": "my-ai-isn-t-in-the-ai-box-or-the-live-page",
+     "text": "My AI isn't in the AI box or the Live page."
+    },
+    {
+     "id": "why-is-my-player-neutral",
+     "text": "Why is my player \"Neutral\"?"
+    },
+    {
+     "id": "my-ai-hears-the-player-although-sight-filters-the-player-out",
+     "text": "My AI hears the player although sight filters the player out."
+    },
+    {
+     "id": "it-says-no-noise-from-was-reported-but-my-character-makes-footsteps",
+     "text": "It says \"No noise from ... was reported\", but my character makes footsteps."
+    },
+    {
+     "id": "the-editor-check-says-the-target-would-be-seen-but-in-play-it-isn-t",
+     "text": "The editor check says the target would be seen, but in play it isn't."
+    },
+    {
+     "id": "does-it-work-in-multiplayer",
+     "text": "Does it work in multiplayer?"
+    },
+    {
+     "id": "does-it-cost-performance",
+     "text": "Does it cost performance?"
+    },
+    {
+     "id": "what-isn-t-covered",
+     "text": "What isn't covered?"
+    }
+   ],
+   "summary": "Check that the plugin is enabled in Edit > Plugins and the editor was restarted. The tab is in Tools > AI Perception Debugger; PerceptionDebugger.Open opens it too."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or a wrong answer? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, what you checked, the reasons (the Copy button on a reason, Copy Report on the Project Check, or the Output Log after <code>PerceptionDebugger.Explain</code>) and, if you can, a screenshot.</p>",
+   "headings": [],
+   "summary": "Found a bug or a wrong answer? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0\">1.0</h3>\n<ul>\n  <li>First release: Point Check, Live (PIE) page, Project Check, the PerceptionDebugger.Explain and PerceptionDebugger.Open console commands, and 4 Blueprint nodes, for the engine's six perception senses.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8; Windows, Mac and Linux.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0",
+     "text": "1.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0",
+   "html": "<ul>\n  <li>First release: Point Check, Live (PIE) page, Project Check, the PerceptionDebugger.Explain and PerceptionDebugger.Open console commands, and 4 Blueprint nodes, for the engine's six perception senses.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8; Windows, Mac and Linux.</li>\n</ul>",
+   "date": "2026-12-08"
+  }
+ ],
+ "source": "PerceptionDebugger"
+}

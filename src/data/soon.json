@@ -6,13 +6,5 @@
  {
   "name": "Rubber-Banding Debugger",
   "desc": "Tells you why a multiplayer Character rubber-bands: every server movement correction with the error, server and client values side by side, and the likely cause."
- },
- {
-  "name": "Montage Debugger",
-  "desc": "Play Montage did nothing? It tells you why. Live montage log in PIE with a reason for every failed, interrupted or invisible play, a project check for slot setup, and an Explain Montage Blueprint node."
- },
- {
-  "name": "AI Perception Debugger",
-  "desc": "Your AI can't see the player? It tells you why. Point check, live PIE view, project check and an Explain Perception Blueprint node for the engine's AI Perception component."
  }
 ]

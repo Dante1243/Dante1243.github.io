@@ -1,0 +1,326 @@
+{
+ "order": 16,
+ "slug": "montage-debugger",
+ "status": "pending",
+ "cats": [
+  "Animation",
+  "Debugging"
+ ],
+ "rel": [
+  "ai-perception-debugger",
+  "blueprint-status-scanner"
+ ],
+ "problem": "Play Montage does nothing",
+ "name": "Montage Debugger",
+ "version": "1.0.0",
+ "fab": "",
+ "color": "#00B8FF",
+ "kind": "both",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Play Montage did nothing? Montage Debugger tells you why: the slot your Anim Blueprint doesn't have, the state that isn't active, the montage that interrupted it, the stop call that ended it, or the setup the engine refuses, live in Play In Editor and from a project check.",
+ "storeTitle": "Montage Debugger - Why Anim Montages Don't Play, Don't Show or Stop Early",
+ "short": "Play Montage did nothing? Montage Debugger tells you why in plain English: the slot your Anim Blueprint doesn't have, the state that isn't active, the montage that interrupted it, the Blueprint that stopped it, or the setup the engine refuses to play. Every montage play on every character is logged while you play, with the reason and the fix.",
+ "shortHtml": "Play Montage did nothing? Montage Debugger tells you why in plain English: the slot your Anim Blueprint doesn&#39;t have, the state that isn&#39;t active, the montage that interrupted it, the Blueprint that stopped it, or the setup the engine refuses to play. Every montage play on every character is logged while you play, with the reason and the fix.",
+ "intro": [
+  "Stop guessing why your montage does nothing. Press Play, and Montage Debugger lists every montage play on every character with what happened to it and why.",
+  "<b>Montage Debugger</b> adds a tab to the editor (Tools &gt; Montage Debugger) with three pages, two console commands and Blueprint nodes. It reads your montages and compiled Anim Blueprints the way the engine plays them, and watches every anim instance while you play."
+ ],
+ "features": [
+  {
+   "h": "Live (Play In Editor)",
+   "p": "Every montage play on every character: Completed, Interrupted, Refused, Not showing or Stuck, with the reason, the evidence (slots, states, groups, positions) and the fix. It names how it was played and from where (&quot;Play Anim Montage in BP_Hero.Attack&quot;), and what stopped it: the montage that took its slot group, the root motion montage that replaced it, the Blueprint that called Montage Stop, or the anim class that changed under it. Per-character list, search, Problems only, and a server/client picker for multiplayer sessions."
+  },
+  {
+   "h": "32 reasons it can name",
+   "p": "No mesh, no anim instance or no montage; a 0-second montage; duplicate slot tracks or slots from two groups (the engine refuses both); no skeleton; the slot missing from the Anim Blueprint, its node not connected, inside a state that isn&#39;t active, in a branch that&#39;s blended out, or only in a linked layer or the post process Anim Blueprint; Animation Asset mode; a follower mesh (Leader Pose); a mesh that isn&#39;t ticking its pose; Pause Anims; No Skeleton Update; a montage made for another skeleton; a Layered Blend per Bone that only shows some bones; interrupted by the same slot group or by another root motion montage; restarted; stopped by a call; stopped because the anim class or mesh changed; play rate 0; Rate Scale 0; Enable Auto Blend Out off and holding the last frame; Custom Time Dilation 0; not moving; played on the server only; and the Play Montage node&#39;s On Interrupted pin that never runs when the play fails."
+  },
+  {
+   "h": "Explain",
+   "p": "Pick a mesh (or select its actor) and a montage, and check why it wouldn&#39;t play or show, in the editor or while playing. Last Played picks the montage the actor played last."
+  },
+  {
+   "h": "Project Check",
+   "p": "One click reads every montage and Anim Blueprint in a folder: montages the engine refuses to play, montage slots no Anim Blueprint for their skeleton has, slot nodes that aren&#39;t connected to the output, and linked or post process Anim Blueprints that never see the main montages. 1,000 montages and 100 Anim Blueprints take about a second."
+  },
+  {
+   "h": "On screen and in the log",
+   "p": "Refused, invisible and stuck plays are printed while you play. <code>MontageDebugger.Explain</code> in the console explains the selected character, the one you look at, or your pawn."
+  },
+  {
+   "h": "Blueprint nodes",
+   "p": "(Animation &gt; Montage &gt; Montage Debugger) - Explain Montage, Get Last Montage Play and three To String nodes, for your own debug screens or logs. Explain Montage also works in packaged games."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Safe on real projects",
+   "items": [
+    "Read-only: it never changes your montages, Anim Blueprints or animation. The project check only loads and reads.",
+    "Refused Blueprint plays are caught by swapping the entry points of the montage play and stop functions while Play In Editor runs: the same arguments go to the same engine code, and the originals are put back when play ends. One switch in Project Settings turns it off; it never runs in a packaged game.",
+    "Light: about 0.07 ms a frame with 100 characters playing montages."
+   ]
+  }
+ ],
+ "setup": "",
+ "tech": [
+  [
+   "Code modules",
+   "<code>MontageDebugger</code> (Runtime), <code>MontageDebuggerEditor</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "4 UCLASS (Blueprint function library, settings, PIE capture world subsystem, its event listener), 2 USTRUCT, 3 UENUM"
+  ],
+  [
+   "Network replicated",
+   "No"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), Mac, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Win64, Mac, Linux"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "The live capture and the Blueprint hooks work in Play In Editor; the Explain Montage node also works in packaged games. Plays from C++ (including Gameplay Abilities) are recorded with their outcome; a play refused by a C++ call is only seen when the engine logs it (slot setup problems). Built and tested on Windows; the Mac and Linux builds are code-checked. Uses the engine&#39;s AnimGraphRuntime module; no other plugins required."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; Montage Debugger (or the console command MontageDebugger.Open). The Blueprint nodes are under Animation &gt; Montage &gt; Montage Debugger."
+  ],
+  [
+   "My Play Montage returns 0 or does nothing. What do I do first?",
+   "Press Play and open the Live page: the play is listed with its reason, the evidence and the fix. Outside Play In Editor, use the Explain page: pick the mesh and the montage and click Check."
+  ],
+  [
+   "The montage plays but my character doesn&#39;t move. Why?",
+   "Usually the montage&#39;s slot isn&#39;t in the graph that&#39;s drawn: missing from the Anim Blueprint, not connected to the Output Pose, inside a state that isn&#39;t active, or only in a linked layer. The Live page shows it as Not showing and names the slot, the state and the fix."
+  ],
+  [
+   "How does it know which Blueprint played or stopped a montage?",
+   "While Play In Editor runs, it swaps the entry points of the montage play and stop functions for ones that call the same engine code and then record the call. Turn it off in Project Settings &gt; Plugins &gt; Montage Debugger &gt; Hook Blueprint Calls. C++ calls aren&#39;t seen that way."
+  ],
+  [
+   "Does it change my montages, Anim Blueprints or gameplay?",
+   "No. It only reads. The Blueprint hooks pass the same arguments to the same engine functions and are removed when play ends."
+  ],
+  [
+   "Does it work with Gameplay Abilities (Play Montage and Wait) and C++?",
+   "Yes: those plays show on the Live page with their outcome, interruptions and reasons, marked as played from C++. A play that C++ code makes and the engine refuses is only seen when the engine logs it; Explain Montage tells you why."
+  ],
+  [
+   "Does it work in multiplayer?",
+   "Yes, in Play In Editor with a listen or dedicated server and clients: pick the server or a client on the Live page. It flags montages that start on the server but never on a client&#39;s copy."
+  ],
+  [
+   "Does it work in a packaged game?",
+   "The Explain Montage node does, for your own debug screens or logs. The tab, the live capture and the hooks are editor tools and don&#39;t run in packaged games."
+  ],
+  [
+   "Will it slow down Play In Editor?",
+   "About 0.07 ms a frame with 100 characters playing montages. The project check reads 1,000 montages and 100 Anim Blueprints in about a second."
+  ],
+  [
+   "Which engine versions and platforms?",
+   "Unreal Engine 5.4 to 5.8, on Windows, Mac and Linux."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source of both modules."
+  ],
+  [
+   "How do I get help or report a wrong answer?",
+   "Email uedondev@gmail.com with the engine version, the reasons it gave (the Output Log has them) and, if you can, a screenshot of the Live page and your Anim Blueprint&#39;s graph."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_live.webp",
+   "title": "Play Montage did nothing? It tells you why",
+   "sub": "Every montage play on every character while you play, with the reason, the evidence and the fix"
+  },
+  {
+   "file": "02_interrupted.webp",
+   "title": "What stopped it, and who called it",
+   "sub": "Interrupted by the same slot group, a root motion montage, a restart, a stop call or an anim class change"
+  },
+  {
+   "file": "03_refused.webp",
+   "title": "Refused plays, caught from Blueprint",
+   "sub": "Duplicate slot tracks, mixed slot groups, no mesh or anim instance: named with the Blueprint that called it"
+  },
+  {
+   "file": "04_explain.webp",
+   "title": "Why wouldn't this montage show?",
+   "sub": "Explain: pick a mesh and a montage. It reads the Anim Blueprint the way the engine plays it"
+  },
+  {
+   "file": "05_projectcheck.webp",
+   "title": "Check every montage in one click",
+   "sub": "Refused setups, slots no Anim Blueprint has, unconnected slot nodes, linked and post process graphs"
+  },
+  {
+   "file": "06_blueprint.webp",
+   "title": "Blueprint nodes for your own debug screens",
+   "sub": "Explain Montage, Get Last Montage Play and To String. Explain Montage works in packaged games too"
+  },
+  {
+   "file": "07_settings.webp",
+   "title": "Read-only, light, and one switch away",
+   "sub": "Never changes your montages or Anim Blueprints. About 0.07 ms a frame with 100 characters"
+  }
+ ],
+ "guideIntro": "<p>Montage Debugger tells you why an Anim Montage doesn't play, doesn't show or stops early, in plain English: the slot your Anim Blueprint doesn't have, the state that isn't active, the montage that interrupted it, the Blueprint that stopped it, or the setup the engine refuses to play. While you play in the editor it lists every montage play on every character with what happened to it, the evidence and the fix. It lives in <b>Tools &gt; Montage Debugger</b>, with three pages (Live, Explain, Project Check), two console commands and five Blueprint nodes. It can name 32 different reasons, and it never changes your montages, Anim Blueprints or animation.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Montage Debugger</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Montage Debugger</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin has two modules. <b>MontageDebuggerEditor</b> (the tab, the project check, the console commands) is editor-only. <b>MontageDebugger</b> holds the checks, the Play In Editor capture and the Blueprint nodes. It is included in packaged games, but nothing runs there unless you call the Explain Montage node: the capture and the Blueprint hooks only run in Play In Editor. It uses the engine's AnimGraphRuntime module; no other plugins are needed.</p>",
+   "headings": [],
+   "summary": "The plugin has two modules. MontageDebuggerEditor (the tab, the project check, the console commands) is editor-only. MontageDebugger holds the checks, the Play In Editor capture and the Blueprint nodes. It is included in packaged games, but nothing runs there unless you call the Explain Montage node: the capture and the Blueprint hooks only run in Play In Editor. It uses the engine's AnimGraphRuntime module; no other plugins are needed."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>Open <b>Tools &gt; Montage Debugger</b>. The <b>Live</b> page is open.</li>\n  <li>Press <b>Play</b> and do whatever plays your montage (an attack, an ability, an interaction).</li>\n  <li>Each play shows up in the list with its <b>Outcome</b>: Playing, Completed, Interrupted, Refused, Not showing or Stuck. Plays with a problem are marked; tick <b>Problems only</b> to see just those.</li>\n  <li>Click a play. The panel below gives each reason with its evidence (slots, states, groups, positions) and a <b>Fix</b> line, worst first.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> not playing? Use the <b>Explain</b> page: pick the character's mesh (select it in the level and press <b>Use Selected</b>), pick the montage and click <b>Check</b>.</p>",
+   "headings": [],
+   "summary": "Tip: not playing? Use the Explain page: pick the character's mesh (select it in the level and press Use Selected), pick the montage and click Check."
+  },
+  {
+   "id": "live-play-in-editor",
+   "title": "Live (Play In Editor)",
+   "html": "<p>While you play, every montage play on every character is recorded: the time, the character, the montage, the outcome, the main reason and who played it.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Outcome</th><th>Means</th></tr>\n  <tr><td><b>Playing</b></td><td>Still playing.</td></tr>\n  <tr><td><b>Completed</b></td><td>Played to its end and blended out.</td></tr>\n  <tr><td><b>Interrupted</b></td><td>Stopped before its end: another montage took its slot group, a root motion montage replaced it, it was played again (Restarted), a Montage Stop or Stop Anim Montage call stopped it, or the anim class or mesh changed under it. The reason names which.</td></tr>\n  <tr><td><b>Refused</b></td><td>The play call returned 0 and the montage never started: no mesh, no anim instance, no montage, a 0-second montage, duplicate slot tracks, slots from two groups.</td></tr>\n  <tr><td><b>Not showing</b></td><td>It plays, but nothing moves on screen: the slot isn't in the Anim Blueprint, isn't connected, sits in a state that isn't active or a branch that's blended out, is only in a linked layer or the post process Anim Blueprint, or the mesh doesn't update its pose.</td></tr>\n  <tr><td><b>Stuck</b></td><td>It started but doesn't move on: play rate 0, Rate Scale 0, Enable Auto Blend Out off and holding its last frame, Custom Time Dilation 0.</td></tr>\n</table></div>\n<ul>\n  <li><b>Characters</b> (left): every character that played a montage, with the number of plays and problems. Pick one, or <b>All characters</b>.</li>\n  <li><b>Search</b>: filters by character, montage or reason text. <b>Problems only</b> hides plays that went fine.</li>\n  <li><b>Played by</b>: how it was played and from where, for example <i>Play Anim Montage in BP_Hero.Attack</i>, the Play Montage node, or C++ (which includes Gameplay Abilities).</li>\n  <li><b>Select Actor</b> selects the character in the level (eject with F8 to see it); <b>Open Montage</b> opens the montage asset.</li>\n  <li><b>Clear</b> forgets the plays recorded so far in this session (after play ends, the last session's plays on screen).</li>\n  <li>With a server and clients, the world picker at the top switches between the server and each client. On the server, a montage that starts there but never on a client's copy of the character is flagged as <i>played on the server only</i>.</li>\n</ul>\n<p>When play stops, the list stays until the next Play. The bar along the bottom counts the plays and the ones with a problem.</p>\n<p class=\"note\"><b>How it knows which Blueprint played or stopped a montage:</b> while Play In Editor runs, it swaps the entry points of the Blueprint montage functions (Montage Play, Montage Play With Blend In, Montage Play With Blend Settings, Play Anim Montage, the Play Montage node, Montage Stop, Stop Anim Montage) for ones that call the same engine code with the same arguments and then record the call. The originals are put back when play ends. Turn it off with <b>Hook Blueprint Calls</b> in the settings. Without the hooks, plays that start are still recorded; a refused play is only seen when the engine logs it, and its source is unknown.</p>",
+   "headings": [],
+   "summary": "While you play, every montage play on every character is recorded: the time, the character, the montage, the outcome, the main reason and who played it."
+  },
+  {
+   "id": "explain",
+   "title": "Explain",
+   "html": "<p>Works in the editor and while playing:</p>\n<ol>\n  <li><b>Mesh</b>: pick a skeletal mesh component, or select an actor in the level or the Outliner and press <b>Use Selected</b>. While playing, eject (F8) to select a character, or pick it in the Outliner.</li>\n  <li><b>Montage</b>: pick it, or press <b>Last Played</b> for the montage that actor played last in this Play In Editor session.</li>\n  <li><b>Play rate</b> (optional), then <b>Check</b>.</li>\n</ol>\n<p>It reads the montage and the compiled Anim Blueprint the way the engine plays them, and lists every problem, worst first, with its evidence and fix. While playing, it also reads the live state: the active states and blend weights, the play rate, and how the last play of that montage ended. In the editor (not playing) it can't know which state is active, so a slot inside a state machine state gets a note.</p>\n<p>If nothing is found, it says so and points you at the Live page: interruptions, stops and plays that don't move on are only seen while playing.</p>",
+   "headings": [],
+   "summary": "Works in the editor and while playing:"
+  },
+  {
+   "id": "project-check",
+   "title": "Project Check",
+   "html": "<p>On the <b>Project Check</b> page, set the <b>Folder</b> (<code>/Game</code> for the whole project, or a subfolder or plugin folder) and click <b>Check Project</b>. It loads and reads every montage and Anim Blueprint in the folder and its subfolders, and lists:</p>\n<ul>\n  <li>montages the engine refuses to play: a 0-second length, two tracks with the same slot, slots from two slot groups, no skeleton</li>\n  <li>montage slots that no Anim Blueprint for the montage's skeleton has</li>\n  <li>slot nodes that aren't connected to the Output Pose</li>\n  <li>linked Anim Blueprints (Linked Anim Graph and Linked Anim Layer) and post process Anim Blueprints with a slot that the main Anim Blueprint doesn't have: they don't see the main instance's montages</li>\n</ul>\n<p>Tick <b>Include notes</b> to also list notes: montages with auto blend-out off, and skeletons with no Anim Blueprint in the folder. Click a row for its evidence and fix; double-click to open the asset. Nothing is changed or saved. 1,000 montages and 100 Anim Blueprints take about a second.</p>",
+   "headings": [],
+   "summary": "On the Project Check page, set the Folder (/Game for the whole project, or a subfolder or plugin folder) and click Check Project. It loads and reads every montage and Anim Blueprint in the folder and its subfolders, and lists:"
+  },
+  {
+   "id": "console-commands-and-screen-messages",
+   "title": "Console commands and screen messages",
+   "html": "<ul>\n  <li><code>MontageDebugger.Open</code> opens the tab.</li>\n  <li><code>MontageDebugger.Explain</code> explains a montage on screen and in the Output Log. Target: the selected actor, else (while playing) the character you look at, else your pawn. Give a montage name or path, or none for the target's last played montage: <code>MontageDebugger.Explain AM_Attack</code>.</li>\n</ul>\n<p>While playing, refused, not showing and stuck plays are also printed on screen and in the Output Log (category <code>LogMontageDebugger</code>). Turn the screen messages off in the settings; they're always in the Live page and the log.</p>",
+   "headings": [],
+   "summary": "While playing, refused, not showing and stuck plays are also printed on screen and in the Output Log (category LogMontageDebugger). Turn the screen messages off in the settings; they're always in the Live page and the log."
+  },
+  {
+   "id": "blueprint-nodes",
+   "title": "Blueprint nodes",
+   "html": "<p>Under <b>Animation &gt; Montage &gt; Montage Debugger</b>:</p>\n<div class=\"scroll\"><table>\n  <tr><th>Node</th><th>What it does</th></tr>\n  <tr><td><b>Explain Montage</b></td><td>Why doesn't this montage play, show or keep playing on Target? Target is a character (its Mesh, as Play Anim Montage uses), a skeletal mesh component, an anim instance or any actor with a skeletal mesh. Call it right after a play returns 0, or when a montage is interrupted. Returns true if it found a problem; Reasons are worst first. In Play In Editor it adds how the last play of this montage on Target ended. Play Rate is under the node's advanced pins.</td></tr>\n  <tr><td><b>Get Last Montage Play</b></td><td>The last montage play on Target (of Montage, if set) as the Live page recorded it: outcome, how it was played and its reasons. Play In Editor only; false in a packaged game.</td></tr>\n  <tr><td><b>To String (Montage Reasons)</b>, <b>To String (Montage Reason)</b>, <b>To String (Montage Play)</b></td><td>Text for a Print String or a log. They also convert automatically when you connect a reason or a play to a string pin.</td></tr>\n</table></div>\n<p>Each reason has an <b>Id</b>, a <b>Severity</b> (Error, Warning, Info), a <b>Title</b>, the <b>Evidence</b>, the <b>Fix</b> and the <b>Asset</b> it's about. Explain Montage also works in packaged games, for your own debug screens or logs.</p>",
+   "headings": [],
+   "summary": "Under Animation > Montage > Montage Debugger:"
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; Montage Debugger</b> (or the settings link in the tab):</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Capture In PIE</td><td>Record every montage play, interruption and end on every character in Play In Editor (the Live page).</td><td>On</td></tr>\n  <tr><td>Hook Blueprint Calls</td><td>Also catch Blueprint calls to Montage Play, Play Anim Montage, the Play Montage node, Montage Stop and Stop Anim Montage, so a refused play is recorded with its reason and a stop is named. Swaps those functions' native entry points while Play In Editor runs (same arguments, same engine code) and puts them back when it ends. Never in a packaged game.</td><td>On</td></tr>\n  <tr><td>Screen Messages</td><td>Print refused, not showing and stuck montages on screen while playing.</td><td>On</td></tr>\n  <tr><td>Check Server Only</td><td>With a server and clients: flag montages that start on the server but never on a client's copy.</td><td>On</td></tr>\n  <tr><td>Server Only Delay</td><td>How long after a server start to look for the montage on the clients.</td><td>0.5 s</td></tr>\n  <tr><td>Max Records Per Character</td><td>Plays kept per character on the Live page; older ones are dropped.</td><td>30</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > Montage Debugger (or the settings link in the tab):"
+  },
+  {
+   "id": "reference-the-reasons",
+   "title": "Reference: the reasons",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Group</th><th>Reasons</th></tr>\n  <tr><td>Refused (the play returns 0)</td><td>No mesh; no anim instance; no montage; a 0-second montage; two tracks with the same slot; slots from two slot groups; no skeleton; an anim instance that isn't initialized yet.</td></tr>\n  <tr><td>Doesn't show</td><td>The slot isn't in the Anim Blueprint; its node isn't connected to the Output Pose; it's inside a state that isn't active; it's in a branch that's blended out; it's only in a linked layer or linked graph; it's only in the post process Anim Blueprint; the mesh uses Animation Asset mode; a follower mesh (Leader Pose) that copies another mesh's pose; the mesh isn't ticking its pose; Pause Anims; No Skeleton Update; a montage made for another skeleton; a Layered Blend per Bone that only shows some bones (a note, with the filter's bones); an anim class with no graph to read (a note).</td></tr>\n  <tr><td>Stopped early</td><td>Interrupted by a montage in the same slot group; interrupted by another root motion montage; restarted (played again while playing); stopped by a Montage Stop or Stop Anim Montage call (named, with the Blueprint that called it); stopped because the anim class or the mesh changed.</td></tr>\n  <tr><td>Doesn't move on</td><td>Play rate 0; Rate Scale 0; Enable Auto Blend Out off, holding the last frame; Custom Time Dilation 0; not moving for another reason.</td></tr>\n  <tr><td>Multiplayer</td><td>Played on the server only (never on a client's copy).</td></tr>\n  <tr><td>Blueprint</td><td>The Play Montage node's On Interrupted pin never runs when the play fails (use the node's return or Explain Montage instead).</td></tr>\n  <tr><td>Project Check</td><td>Refused montage setups; montage slots in no Anim Blueprint for the skeleton; unconnected slot nodes; linked and post process Anim Blueprints that don't see the main montages; notes for auto blend-out off and skeletons with no Anim Blueprint.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"my-play-montage-returns-0-or-does-nothing-what-do-i-do-first\">My Play Montage returns 0 or does nothing. What do I do first?</h3>\n<p>Press Play and open the Live page: the play is listed with its reason, the evidence and the fix. Outside Play In Editor, use the Explain page.</p>\n<h3 id=\"the-montage-plays-but-my-character-doesn-t-move\">The montage plays but my character doesn't move.</h3>\n<p>Usually the montage's slot isn't in the graph that's drawn: missing from the Anim Blueprint, not connected to the Output Pose, inside a state that isn't active, or only in a linked layer. The Live page shows it as Not showing and names the slot, the state and the fix.</p>\n<h3 id=\"a-play-is-marked-played-from-c-or-the-source-is-unknown\">A play is marked \"played from C++\" or the source is unknown.</h3>\n<p>Plays from C++ (including Gameplay Abilities' Play Montage and Wait) aren't hooked. A C++ play that starts is recorded with its outcome and reasons. A C++ play the engine refuses is only seen when the engine logs it (slot setup problems); call the Explain Montage node or <code>MontageDebugger.Explain</code> after a 0 return. C++ stops are named \"a call from C++ (or one the hooks don't see)\".</p>\n<h3 id=\"the-live-page-stays-empty\">The Live page stays empty.</h3>\n<p>Check that Capture In PIE is on, and that the montage really is played while you play in the editor. The Live page doesn't run in a standalone or packaged game.</p>\n<h3 id=\"another-plugin-also-hooks-the-montage-functions\">Another plugin also hooks the montage functions.</h3>\n<p>While Play In Editor runs, Montage Debugger's hooks replace the other plugin's. Turn Hook Blueprint Calls off if that matters to you.</p>\n<h3 id=\"does-it-change-my-montages-anim-blueprints-or-gameplay\">Does it change my montages, Anim Blueprints or gameplay?</h3>\n<p>No. It only reads. The project check only loads and reads assets, and the hooks pass the same arguments to the same engine functions and are removed when play ends.</p>\n<h3 id=\"will-it-slow-down-play-in-editor\">Will it slow down Play In Editor?</h3>\n<p>About 0.07 ms a frame with 100 characters playing montages.</p>",
+   "headings": [
+    {
+     "id": "my-play-montage-returns-0-or-does-nothing-what-do-i-do-first",
+     "text": "My Play Montage returns 0 or does nothing. What do I do first?"
+    },
+    {
+     "id": "the-montage-plays-but-my-character-doesn-t-move",
+     "text": "The montage plays but my character doesn't move."
+    },
+    {
+     "id": "a-play-is-marked-played-from-c-or-the-source-is-unknown",
+     "text": "A play is marked \"played from C++\" or the source is unknown."
+    },
+    {
+     "id": "the-live-page-stays-empty",
+     "text": "The Live page stays empty."
+    },
+    {
+     "id": "another-plugin-also-hooks-the-montage-functions",
+     "text": "Another plugin also hooks the montage functions."
+    },
+    {
+     "id": "does-it-change-my-montages-anim-blueprints-or-gameplay",
+     "text": "Does it change my montages, Anim Blueprints or gameplay?"
+    },
+    {
+     "id": "will-it-slow-down-play-in-editor",
+     "text": "Will it slow down Play In Editor?"
+    }
+   ],
+   "summary": "Press Play and open the Live page: the play is listed with its reason, the evidence and the fix. Outside Play In Editor, use the Explain page."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or a wrong answer? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, the reasons it gave (the Output Log has them, under <code>LogMontageDebugger</code>) and, if you can, a screenshot of the Live page and of your Anim Blueprint's graph.</p>",
+   "headings": [],
+   "summary": "Found a bug or a wrong answer? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0\">1.0</h3>\n<ul>\n  <li>First release: the Live page (Play In Editor capture of every montage play), Explain, Project Check, the MontageDebugger.Open and MontageDebugger.Explain commands, and five Blueprint nodes.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8; Win64, Mac and Linux.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0",
+     "text": "1.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0",
+   "html": "<ul>\n  <li>First release: the Live page (Play In Editor capture of every montage play), Explain, Project Check, the MontageDebugger.Open and MontageDebugger.Explain commands, and five Blueprint nodes.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8; Win64, Mac and Linux.</li>\n</ul>",
+   "date": "2026-12-08"
+  }
+ ],
+ "source": "MontageDebugger"
+}

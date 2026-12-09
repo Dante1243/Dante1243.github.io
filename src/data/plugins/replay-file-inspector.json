@@ -342,11 +342,11 @@
   {
    "id": "changelog",
    "title": "Changelog",
-   "html": "<h3 id=\"1-0-0\">1.0.0</h3>\n<ul>\n  <li>First release: replay viewer with timeline, events, chunks and header; \"Will it play here?\" checks; Play In\n  Editor from a checkpoint or event and standalone playback; repair to a copy; JSON, CSV and text export; packaged\n  build replay folder; console commands and C++ API.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "html": "<h3 id=\"1-0-0-first-release\">1.0.0 (first release)</h3>\n<ul>\n  <li><b>First release:</b> replay viewer with timeline, events, chunks and header; \"Will it play here?\" checks; Play In\n  Editor from a checkpoint or event and standalone playback; repair to a copy; JSON, CSV and text export; packaged\n  build replay folder; console commands and C++ API.</li>\n  <li><b>Engine versions:</b> Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n  <li><b>C++ API:</b> <code>WillPlay()</code> and <code>FirstFailure()</code> on the compatibility report now link from\n  your own editor modules. Before, calling them from your code failed with an \"unresolved external symbol\" error.</li>\n</ul>",
    "headings": [
     {
-     "id": "1-0-0",
-     "text": "1.0.0"
+     "id": "1-0-0-first-release",
+     "text": "1.0.0 (first release)"
     }
    ],
    "summary": ""
@@ -355,7 +355,7 @@
  "log": [
   {
    "v": "1.0.0",
-   "html": "<ul>\n  <li>First release: replay viewer with timeline, events, chunks and header; \"Will it play here?\" checks; Play In\n  Editor from a checkpoint or event and standalone playback; repair to a copy; JSON, CSV and text export; packaged\n  build replay folder; console commands and C++ API.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n</ul>",
+   "html": "<ul>\n  <li><b>First release:</b> replay viewer with timeline, events, chunks and header; \"Will it play here?\" checks; Play In\n  Editor from a checkpoint or event and standalone playback; repair to a copy; JSON, CSV and text export; packaged\n  build replay folder; console commands and C++ API.</li>\n  <li><b>Engine versions:</b> Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\n  <li><b>C++ API:</b> <code>WillPlay()</code> and <code>FirstFailure()</code> on the compatibility report now link from\n  your own editor modules. Before, calling them from your code failed with an \"unresolved external symbol\" error.</li>\n</ul>",
    "date": "2026-12-01"
   }
  ],

@@ -7,8 +7,8 @@
   "Debugging"
  ],
  "rel": [
-  "world-partition-inspector",
-  "level-heatmap"
+  "ai-perception-debugger",
+  "world-partition-inspector"
  ],
  "problem": "My AI won't move and I can't tell why",
  "name": "AI Pathfinding Doctor",
