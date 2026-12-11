@@ -77,6 +77,13 @@ const ann = SITE.announcement;
   <link rel="alternate" type="application/rss+xml" title="Don Dev plugin updates" href="/changelog/rss.xml">
   {ld.map((x) => <script type="application/ld+json" set:html={JSON.stringify(x)} />)}
   {SITE.goatcounter && <script is:inline async data-goatcounter={`https://${SITE.goatcounter}.goatcounter.com/count`} src="//gc.zgo.at/count.js"></script>}
+  {SITE.googleAnalytics && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.googleAnalytics}`}></script>}
+  {SITE.googleAnalytics && <script is:inline define:vars={{ gaId: SITE.googleAnalytics }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId);
+  </script>}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

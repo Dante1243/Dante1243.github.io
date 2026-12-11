@@ -5,16 +5,18 @@ import { SITE } from '../site.config.mjs';
 const crumbs: [string, string?][] = [['Home', '/'], ['Privacy', '/privacy/']];
 ---
 <Base title="Privacy" description="What this site stores about you: very little." crumbs={crumbs}>
-  <PageHead crumbs={crumbs} title="Privacy" lead="Short version: no cookies, no ads and no tracking across sites." />
+  <PageHead crumbs={crumbs} title="Privacy" lead={SITE.googleAnalytics
+    ? 'Short version: no ads. Google Analytics counts visits and sets cookies to do that.'
+    : 'Short version: no cookies, no ads and no tracking across sites.'} />
   <section class="band">
     <div class="wrap">
       <div class="art">
         <h2 style="margin-top:0">What your browser keeps</h2>
         <p>If you switch to the light theme or close the banner at the top, that choice is saved in your own browser (local storage) so the site remembers it. It is never sent anywhere.</p>
         <h2>Analytics</h2>
-        {SITE.goatcounter
-          ? <p>Page views and clicks on "Get it on Fab" are counted with GoatCounter, which sets no cookies and stores no personal data.</p>
-          : <p>This site has no analytics right now.</p>}
+        {SITE.googleAnalytics && <p>Page views, how visitors found the site and clicks on links to Fab are counted with Google Analytics. It sets cookies in your browser (names starting with <code>_ga</code>) to tell a returning visitor from a new one, and Google processes the data under its <a class="link" href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. You can block it with Google's <a class="link" href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">opt-out add-on</a> or any content blocker.</p>}
+        {SITE.goatcounter && <p>Page views and clicks on "Get it on Fab" are counted with GoatCounter, which sets no cookies and stores no personal data.</p>}
+        {!SITE.googleAnalytics && !SITE.goatcounter && <p>This site has no analytics right now.</p>}
         {SITE.buttondown && <><h2>Newsletter</h2><p>If you subscribe, your email address is stored by Buttondown and used only to send Don Dev updates. Every email has an unsubscribe link.</p></>}
         <h2>Fonts and hosting</h2>
         <p>Fonts are served from this site, not from Google. The site is hosted on GitHub Pages, which may log visitor IP addresses for security; see GitHub's privacy statement.</p>
