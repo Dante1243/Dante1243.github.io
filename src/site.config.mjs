@@ -22,9 +22,9 @@ export const SITE = {
 
   // Thin banner above the header. Set to null to hide it. Change the id to show a new banner to people who dismissed the old one.
   announcement: {
-    id: 'streaming-preloader-live',
-    text: 'New on Fab: Streaming Preloader. Teleport and fast travel in World Partition without falling through the world.',
-    link: '/products/streaming-preloader/',
-    linkText: 'Take a look',
+    id: 'montage-wp-inspector-live',
+    text: "New on Fab: Montage Debugger and World Partition Inspector. Find out why a montage doesn't play, or why an actor isn't loaded.",
+    link: '/products/',
+    linkText: 'See all plugins',
   },
 };

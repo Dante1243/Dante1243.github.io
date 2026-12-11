@@ -1,7 +1,7 @@
 {
- "order": 14,
+ "order": 11,
  "slug": "world-partition-inspector",
- "status": "pending",
+ "status": "live",
  "cats": [
   "World Partition",
   "Debugging"
@@ -13,7 +13,7 @@
  "problem": "I can't tell why an actor is or isn't loaded",
  "name": "World Partition Inspector",
  "version": "1.0.1",
- "fab": "",
+ "fab": "https://www.fab.com/listings/fc0530db-a89c-48a0-ace1-9820f8d63a36",
  "color": "#9BE22D",
  "kind": "both",
  "engines": [

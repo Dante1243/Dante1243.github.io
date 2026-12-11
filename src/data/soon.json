@@ -1,10 +1,1 @@
-[
- {
-  "name": "Anti-Wallhack Net Culler",
-  "desc": "Server-side culling: the server stops replicating an enemy to a client that cannot see them, so wallhacks have nothing to draw."
- },
- {
-  "name": "Rubber-Banding Debugger",
-  "desc": "Tells you why a multiplayer Character rubber-bands: every server movement correction with the error, server and client values side by side, and the likely cause."
- }
-]
+[]

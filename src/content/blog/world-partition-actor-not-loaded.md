@@ -1,10 +1,10 @@
 ---
 title: "Why an actor isn't loaded in World Partition"
 description: "How World Partition decides whether an actor is loaded: grids, cell bounds, streaming sources, data layers and server streaming. What the debug views show, and how to get the reason for one actor."
-date: 2026-12-07T12:03:00Z
+date: 2026-12-11T12:00:00Z
 tags: ["World Partition", "Debugging"]
 plugin: world-partition-inspector
-draft: true
+draft: false
 ---
 
 In a World Partition map, an actor is loaded when its cell is loaded. Whether the cell loads depends on the grid, the streaming sources, the data layers and, on a server, the server streaming settings. The engine's debug views show cells, not actors, and do not give a reason. The World Partition Inspector plugin takes one actor and states whether it is loaded and why.

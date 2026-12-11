@@ -1,7 +1,7 @@
 {
- "order": 16,
+ "order": 12,
  "slug": "montage-debugger",
- "status": "pending",
+ "status": "live",
  "cats": [
   "Animation",
   "Debugging"
@@ -13,7 +13,7 @@
  "problem": "Play Montage does nothing",
  "name": "Montage Debugger",
  "version": "1.0.0",
- "fab": "",
+ "fab": "https://www.fab.com/listings/2ddfb143-6a5f-4417-93fc-c98446c43783",
  "color": "#00B8FF",
  "kind": "both",
  "engines": [

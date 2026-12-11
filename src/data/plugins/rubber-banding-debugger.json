@@ -1,0 +1,352 @@
+{
+ "order": 18,
+ "slug": "rubber-banding-debugger",
+ "status": "pending",
+ "cats": [
+  "Multiplayer",
+  "Debugging"
+ ],
+ "rel": [
+  "replication-debugger",
+  "precise-net-clock"
+ ],
+ "problem": "My multiplayer character snaps back",
+ "name": "Rubber-Banding Debugger",
+ "version": "1.0.0",
+ "fab": "",
+ "color": "#FF4D5E",
+ "kind": "both",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Your multiplayer Character snaps back and you don't know why? Rubber-Banding Debugger catches every movement correction the server sends, puts the server and client values side by side, and names the likely cause: a property set on one side only, a server-only teleport, root motion, a moving base, a hitch, the network.",
+ "storeTitle": "Rubber-Banding Debugger - Find Why Multiplayer Characters Snap Back",
+ "short": "Your multiplayer character snaps back and you don't know why? Rubber-Banding Debugger records every movement correction the server sends, puts the server's and the client's values side by side, and names the likely cause: a property set on one side only, a server-only teleport, root motion, a moving platform, a hitch or the network.",
+ "shortHtml": "Your multiplayer character snaps back and you don&#39;t know why? Rubber-Banding Debugger records every movement correction the server sends, puts the server&#39;s and the client&#39;s values side by side, and names the likely cause: a property set on one side only, a server-only teleport, root motion, a moving platform, a hitch or the network.",
+ "intro": [
+  "Stop guessing why your character rubber-bands. Press Play with a client, and Rubber-Banding Debugger lists every correction the server sent, what was different between the server and the client at that move, and how to fix it.",
+  "<b>Rubber-Banding Debugger</b> adds a tab to the editor (Tools &gt; Rubber-Banding Debugger), drawing in the play window, console commands and Blueprint nodes. It reads the Character Movement Component&#39;s own correction data on the server and on the client, so it needs no subclass, no engine change and nothing sent over the network."
+ ],
+ "features": [
+  {
+   "h": "Every correction, both sides",
+   "p": "The error in cm, the server&#39;s and the client&#39;s location, velocity, movement mode, max speed, time dilation, root motion, movement base and network conditions side by side (differences highlighted), the watched properties that differed, and what happened on each side just before. Copy as Text gives a report for a bug ticket."
+  },
+  {
+   "h": "10 causes it can name, with evidence and a fix",
+   "p": "A movement or Character property that differs between the sides (any editable property of your Character Movement Component or Character, your own subclass&#39;s included, plus extra properties you list, such as a sprint flag set from code); a different movement mode; root motion on one side only or out of step (montages and root motion sources); a move the server made alone (teleport, SetActorLocation, Launch Character, a velocity change or knockback); a moving base or a moving object the capsule touched; a long client frame (a hitch, UE 5.5 and later); lag, loss and jitter; time discrepancy detection; forced updates and forced corrections. Each cause says Certain, Likely or Possible, and when nothing explains a correction it says so, with the raw numbers."
+  },
+  {
+   "h": "Drawing in the play window",
+   "p": "Where the client was (red), where the server put it (green), the snap between them, and a label with the distance and the cause."
+  },
+  {
+   "h": "Live page (Play In Editor)",
+   "p": "Dedicated or listen server with clients in one process, Iris or the classic replication. Search, a button per cause with its count, repeats hidden, CSV export. A notice says when the play settings can&#39;t show both sides (Standalone, the server in another process)."
+  },
+  {
+   "h": "Logs page (packaged builds and playtests)",
+   "p": "Every Development server and client writes its own correction log (one line per correction, no IP addresses). Open the server&#39;s and the clients&#39; logs together: both sides of each correction are matched by player and move, and analysed as in the editor. Names can be anonymised on screen and in the CSV."
+  },
+  {
+   "h": "Console commands",
+   "p": "RubberBandDebugger.Explain (the last correction of every player, in the log), .Toggle, .Open, and variables for capture, drawing, log lines and log files."
+  },
+  {
+   "h": "Blueprint nodes",
+   "p": "(Rubber-Banding Debugger) - Explain Last Correction, Get Correction Stats, To String (Correction Cause) and Is Capture Available, for your own debug screens."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built to stay out of the way",
+   "items": [
+    "Read-only: it never changes movement, network settings or your Characters.",
+    "Light: 0.05 to 0.08 ms a frame on a server with 9 to 16 players at 200 ms, during a test that makes several corrections a second for every player. Memory is capped (5,000 corrections by default, about 3 KB each).",
+    "Log files: about 21 MB an hour for a server and two clients in a stress test with 3 corrections a second; a cap per file is in the settings.",
+    "Compiled out of Shipping builds."
+   ]
+  }
+ ],
+ "setup": "",
+ "tech": [
+  [
+   "Code modules",
+   "<code>RubberBandDebugger</code> (Runtime), <code>RubberBandDebuggerEditor</code> (Editor)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "3 UCLASS (Blueprint function library, settings, world subsystem), 2 USTRUCT, 3 UENUM"
+  ],
+  [
+   "Network replicated",
+   "No (it adds no replicated objects or RPCs; it reads the Character Movement Component&#39;s correction data)"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), Mac, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Win64, Mac, Linux (capture in Development and Debug builds; compiled out of Shipping)"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "Works with Characters that use the Character Movement Component (Mover and custom pawns get a notice instead). Causes are inferred from what differed at the corrected move: most are Likely; Certain is used where the engine itself decides (a different movement mode, a montage on one side, a forced correction). Built and tested on Windows with UE 5.4 and 5.8 (dedicated and listen servers, Iris, separate processes, packaged Development builds); the Mac and Linux builds are code-checked. No other plugins required."
+  ]
+ ],
+ "faq": [
+  [
+   "Where do I find it after installing?",
+   "Tools &gt; Rubber-Banding Debugger, or the console command RubberBandDebugger.Open. Settings are in Project Settings &gt; Plugins &gt; Rubber-Banding Debugger, and the Blueprint nodes under Rubber-Banding Debugger."
+  ],
+  [
+   "The tab stays empty. What do I check?",
+   "Play with at least one client: Net Mode Play As Client (or Play As Listen Server with 2 or more players), Run Under One Process on. With Standalone nothing is ever corrected, and the tab says so. Corrections only happen when the client and the server disagree, so a quiet tab can be good news."
+  ],
+  [
+   "Do I have to change my Character or Character Movement Component?",
+   "No. It reads the engine&#39;s own correction data. Your subclasses and their properties are picked up by reflection; add properties that aren&#39;t editable (a sprint flag set from code, for example) to Extra Properties in the settings."
+  ],
+  [
+   "Does it work in packaged builds and real playtests?",
+   "Yes, in Development builds: the server and every client write a correction log to Saved/RubberBandDebugger. Collect them, open them together on the Logs page, and both sides are matched and analysed. It is compiled out of Shipping builds."
+  ],
+  [
+   "Does it work with dedicated servers, listen servers and Iris?",
+   "Yes. It was tested with dedicated and listen servers, the classic replication and Iris, in one process and as separate processes."
+  ],
+  [
+   "Does it send anything over the network or change my game?",
+   "No. Nothing is replicated or sent, and it never changes movement, network settings or your Characters. Each process only reads its own side."
+  ],
+  [
+   "How sure is the cause?",
+   "Each cause is marked Certain, Likely or Possible. Certain is used where the engine itself decides (a different movement mode, a montage on one side, a forced correction); most are Likely: the difference it found at the corrected move. The evidence line says what it saw."
+  ],
+  [
+   "Will it slow down my game?",
+   "On a server with 16 players at 200 ms, during a test that makes several corrections a second for every player, it took 0.08 ms a frame on average. Memory is capped at 5,000 corrections (about 3 KB each), which you can change in the settings."
+  ],
+  [
+   "How big do the log files get?",
+   "About 0.9 KB per correction and side: 21 MB for an hour of a stress test (a server and two clients, 3 corrections a second). A normal game writes far less. Each file has a size cap (200 MB by default)."
+  ],
+  [
+   "What about player names and privacy?",
+   "Logs contain player names and no IP addresses. Tick Anonymise names on the Logs page to show and export them as Player 1, Player 2 and so on."
+  ],
+  [
+   "Does it work with Mover or custom movement components?",
+   "No, it works with the Character Movement Component. A pawn that isn&#39;t a Character gets a notice in the tab."
+  ],
+  [
+   "Which engine versions and platforms?",
+   "Unreal Engine 5.4 to 5.8, on Windows, Mac and Linux."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source of both modules."
+  ],
+  [
+   "How do I get help or report a wrong cause?",
+   "Email uedondev@gmail.com with the engine version and the correction&#39;s report (select it and click Copy as Text), or the .rbdlog files for a packaged build."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_live.webp",
+   "title": "Why does my character snap back?",
+   "sub": "Every movement correction while you play: the error, the likely cause, the evidence and the fix"
+  },
+  {
+   "file": "02_world_a.webp",
+   "title": "See each correction in the game",
+   "sub": "Red: where the client was. Green: where the server put it back. Yellow: the snap"
+  },
+  {
+   "file": "03_teleport.webp",
+   "title": "Server-only moves, caught",
+   "sub": "A teleport or SetActorLocation the client never did, with how far it moved and when"
+  },
+  {
+   "file": "04_hitch.webp",
+   "title": "Hitches that turn into corrections",
+   "sub": "A long client frame: the client simulated 125 ms of the move, the server more (UE 5.5 and later)"
+  },
+  {
+   "file": "05_logs.webp",
+   "title": "Packaged builds and playtests too",
+   "sub": "Each Development server and client writes a log: open them together and both sides are matched"
+  },
+  {
+   "file": "06_blueprint.webp",
+   "title": "Blueprint nodes for your own debug screens",
+   "sub": "Explain Last Correction and Get Correction Stats, on any player Character"
+  },
+  {
+   "file": "07_settings.webp",
+   "title": "Read-only, light, one switch away",
+   "sub": "Never changes movement or network settings. 0.08 ms a frame on a 16-player server. Not in Shipping"
+  }
+ ],
+ "guideIntro": "<p>Rubber-Banding Debugger tells you why a multiplayer Character snaps back. Every time the server corrects a player's movement, it records the server's and the client's side of that move, puts them next to each other and names the likely cause: a property set on one side only, a different movement mode, root motion, a move the server made alone, a moving base, a hitch on the client, the network, or the server's own checks. Each cause comes with its evidence and a fix. It works in Play In Editor (the <b>Live</b> page) and in packaged Development builds and playtests (correction logs, opened on the <b>Logs</b> page). It reads the Character Movement Component's own correction data: it needs no subclass, sends nothing over the network and never changes movement or network settings.</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Rubber-Banding Debugger</b> and click <b>Install to Engine</b> for your engine version.</li>\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Rubber-Banding Debugger</b> and tick <b>Enabled</b>.</li>\n  <li>Restart the editor when asked.</li>\n</ol>\n<p>The plugin has two modules. <b>RubberBandDebuggerEditor</b> (the tab) is editor-only. <b>RubberBandDebugger</b> holds the capture, the analysis, the log writer and the Blueprint nodes. It is included in packaged games so Development and Debug builds can write correction logs; in <b>Shipping</b> builds the capture is compiled out and nothing runs. No other plugins are needed.</p>",
+   "headings": [],
+   "summary": "The plugin has two modules. RubberBandDebuggerEditor (the tab) is editor-only. RubberBandDebugger holds the capture, the analysis, the log writer and the Blueprint nodes. It is included in packaged games so Development and Debug builds can write correction logs; in Shipping builds the capture is compiled out and nothing runs. No other plugins are needed."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<ol>\n  <li>In the Play button's menu, set <b>Net Mode</b> to <b>Play As Client</b> (1 player is enough) or <b>Play As Listen Server</b> with 2 or more players. Keep <b>Run Under One Process</b> on (the default).</li>\n  <li>Open <b>Tools &gt; Rubber-Banding Debugger</b> and press <b>Play</b>.</li>\n  <li>Play the way that makes your character snap back. Each correction the server sends shows up on the <b>Live</b> page with the time, the player, the error in cm and the likely cause.</li>\n  <li>Click a correction. The panel below shows each cause with how sure it is (Certain, Likely, Possible), the <b>Evidence</b> and a <b>Fix</b>, then the server's and the client's values side by side.</li>\n</ol>\n<p class=\"note\"><b>Tip:</b> a quiet tab is good news: the server only corrects a client that disagrees with it. To see the tool work, type <code>p.NetForceClientAdjustmentPercent 0.05</code> in the console while playing: the server then forces a few corrections, and each is named as such. Set it back to 0 afterwards.</p>",
+   "headings": [],
+   "summary": "Tip: a quiet tab is good news: the server only corrects a client that disagrees with it. To see the tool work, type p.NetForceClientAdjustmentPercent 0.05 in the console while playing: the server then forces a few corrections, and each is named as such. Set it back to 0 afterwards."
+  },
+  {
+   "id": "live-play-in-editor",
+   "title": "Live (Play In Editor)",
+   "html": "<p>While you play with a server and clients in one editor process, both sides of every correction are recorded and matched. The list stays after play ends, until the next Play or <b>Clear</b>.</p>\n<ul>\n  <li><b>Capture</b>: on or off (the same as <code>RubberBandDebugger.Enable</code>).</li>\n  <li><b>Draw in the world</b>: draw each correction in the client's play window (section 4).</li>\n  <li><b>Hide repeats</b>: hide the corrections the server sent again while the first was still on its way to the client (no error was left by then). On by default.</li>\n  <li><b>Clear</b>: forget every correction captured so far, and the notices.</li>\n  <li><b>Export CSV...</b>: every correction shown, with its causes, for a spreadsheet.</li>\n  <li><b>Search</b>: filters by player name or cause text.</li>\n  <li><b>Cause buttons</b> (Property mismatch: 41, Not predicted: 5, ...): one per cause with the number of corrections whose most likely cause it is. Click one to show only those; click it again to show all.</li>\n</ul>\n<div class=\"scroll\"><table>\n  <tr><th>Column</th><th>Means</th></tr>\n  <tr><td>Time</td><td>The server's game time of the correction.</td></tr>\n  <tr><td>Player</td><td>The player's name.</td></tr>\n  <tr><td>Error</td><td>How far the client's position was from the server's, in cm. The server corrects anything over about 1.73 cm (MAXPOSITIONERRORSQUARED, 3 cm&#178;), or any different movement mode.</td></tr>\n  <tr><td>Likely cause</td><td>The most likely cause. <b>Follow-on:</b> in front of it means this correction came within 2 s of an earlier one with a known cause and shows nothing new of its own: the client is still catching up.</td></tr>\n  <tr><td>Confidence</td><td>Certain, Likely or Possible (section 9).</td></tr>\n  <tr><td>Seen on</td><td>Server + client when both sides were recorded; Server or Client when only one side was (its causes are weaker).</td></tr>\n</table></div>\n<p>The details panel of a correction shows:</p>\n<ul>\n  <li>every cause found, most likely first, each with its <b>Evidence</b> (what differed) and <b>Fix</b></li>\n  <li>the <b>Server</b> and <b>Client (its prediction)</b> values at the corrected move: location, velocity, movement mode, max speed, time dilation, root motion montage and position, root motion sources, movement base, network (ping and packet loss), and every watched property that differed. Values that differ are highlighted.</li>\n  <li><b>On the server just before</b> / <b>On the client just before</b>: things that happened shortly before on that side, such as a move the server made outside of the client's moves, a root motion source, a forced update or a long frame</li>\n  <li><b>Copy as Text</b>: the whole correction as text, for a bug report or a forum post</li>\n</ul>\n<h3 id=\"notices\">Notices</h3>\n<p>A yellow bar at the top tells you when the capture can't see something:</p>\n<ul>\n  <li><b>Standalone net mode</b>: there is no server, so nothing is ever corrected.</li>\n  <li><b>The server or the clients run in another process</b> (Run Under One Process off): this editor records only one side of each correction, so the causes are weaker. Turn Run Under One Process on (Editor Preferences &gt; Level Editor &gt; Play &gt; Multiplayer Options), or open the other side's correction log on the Logs page afterwards.</li>\n  <li><b>Only the listen server's own player</b>: the server never corrects its own player. Set Number of Players to 2 or more.</li>\n  <li><b>Not a Character</b>: a pawn that doesn't use the Character Movement Component (Mover, a custom movement system) can't be read.</li>\n  <li><b>Corrections turned off</b>: the movement component ignores client errors (bIgnoreClientMovementErrorChecksAndCorrection), the server accepts the client's position (bServerAcceptClientAuthoritativePosition, or ClientAuthorativePosition in the Game Network Manager), or, on 5.8, the client ignores corrections (bClientIgnoreMovementCorrections).</li>\n</ul>",
+   "headings": [
+    {
+     "id": "notices",
+     "text": "Notices"
+    }
+   ],
+   "summary": "While you play with a server and clients in one editor process, both sides of every correction are recorded and matched. The list stays after play ends, until the next Play or Clear."
+  },
+  {
+   "id": "drawing-in-the-play-window",
+   "title": "Drawing in the play window",
+   "html": "<p>With <b>Draw in the world</b> on, each client draws its own corrections in its play window:</p>\n<ul>\n  <li>a <b>red</b> capsule where the client thought it was</li>\n  <li>a <b>green</b> capsule where the server put it</li>\n  <li>a <b>yellow</b> arrow for the snap between them</li>\n  <li>a label with the distance and the likely cause, and a counter of corrections per player</li>\n</ul>\n<p>Drawings stay for <b>Draw Seconds</b> (4 s by default). They are debug drawing: a packaged Development client draws them too (from its own side only), and Shipping builds never do.</p>",
+   "headings": [],
+   "summary": "With Draw in the world on, each client draws its own corrections in its play window:"
+  },
+  {
+   "id": "logs-packaged-builds-and-playtests",
+   "title": "Logs (packaged builds and playtests)",
+   "html": "<p>Packaged Development builds, standalone games and dedicated servers write a correction log: one line per correction, per side. Each process writes its own file to <code>Saved/RubberBandDebugger</code> of the project (or of the packaged build), named by date, time and process id, for example <code>2026.12.09-14.30.05_12345.rbdlog</code>. Logs contain player names, positions and values, never IP addresses.</p>\n<ol>\n  <li>Play your test: a dedicated server and clients, or a listen server and clients, all Development builds.</li>\n  <li>Collect the server's and the clients' <code>.rbdlog</code> files into one folder.</li>\n  <li>In the tab, open <b>Logs (packaged builds)</b> and click <b>Open Folder...</b> (every .rbdlog in a folder) or <b>Open Logs...</b> (pick files). Or run <code>RubberBandDebugger.Open &lt;folder&gt;</code>.</li>\n</ol>\n<p>Both sides of each correction are matched by player and move and analysed the same way as on the Live page. The bar shows how many server and client sides were read and matched. A file with only one side still shows its corrections, with weaker causes.</p>\n<ul>\n  <li><b>Anonymise names</b>: shows and exports players as Player 1, Player 2... instead of their names (for sharing logs or screenshots).</li>\n  <li><b>Export CSV...</b>: every correction shown, with its causes.</li>\n</ul>\n<p>Size: about 0.9 KB per correction and side. A one-hour stress test with a server and two clients and 3 corrections a second wrote 21 MB in all; a normal game writes far less. Each file stops growing at <b>Max Log File MB</b> (200 MB by default), with a warning in the log. Writing happens on a background thread, so a slow disk doesn't hold up a frame.</p>",
+   "headings": [],
+   "summary": "Packaged Development builds, standalone games and dedicated servers write a correction log: one line per correction, per side. Each process writes its own file to Saved/RubberBandDebugger of the project (or of the packaged build), named by date, time and process id, for example 2026.12.09-14.30.05_12345.rbdlog. Logs contain player names, positions and values, never IP addresses."
+  },
+  {
+   "id": "console-commands-and-variables",
+   "title": "Console commands and variables",
+   "html": "<div class=\"scroll\"><table>\n  <tr><th>Command or variable</th><th>What it does</th></tr>\n  <tr><td><code>RubberBandDebugger.Explain</code></td><td>Writes the last correction of every player to the Output Log: error, causes, evidence and fix.</td></tr>\n  <tr><td><code>RubberBandDebugger.Toggle</code></td><td>Turns capture on or off.</td></tr>\n  <tr><td><code>RubberBandDebugger.Open [folder or .rbdlog files]</code></td><td>Opens the tab (editor). With paths, opens those correction logs on the Logs page.</td></tr>\n  <tr><td><code>RubberBandDebugger.Enable</code> 0/1</td><td>Capture on or off. Setting: Capture.</td></tr>\n  <tr><td><code>RubberBandDebugger.Log</code> 0/1</td><td>Also print every correction and its causes to the Output Log (lines starting with <code>RBD:</code>). Setting: Log Corrections.</td></tr>\n  <tr><td><code>RubberBandDebugger.LogSides</code> 0/1</td><td>Log every captured server and client side (<code>RBDSide:</code> lines) and the capture's cost (<code>RBDCOST:</code> lines). For bug reports.</td></tr>\n  <tr><td><code>RubberBandDebugger.WriteLog</code> 0/1/2</td><td>Correction log files: 0 never, 1 game processes (packaged builds, standalone, the default), 2 game processes and Play In Editor. Setting: Write Log.</td></tr>\n  <tr><td><code>RubberBandDebugger.Draw</code> 0/1</td><td>Draw corrections in the world. Setting: Draw in World.</td></tr>\n  <tr><td><code>RubberBandDebugger.DrawSeconds</code></td><td>How long a correction stays drawn. Setting: Draw Seconds.</td></tr>\n</table></div>\n<p>The variables can also be set on a packaged build's command line, for example <code>-ExecCmds=\"RubberBandDebugger.Draw 0\"</code>, or in DefaultEngine.ini under <code>[SystemSettings]</code>. Something set that way wins over the project settings.</p>",
+   "headings": [],
+   "summary": "The variables can also be set on a packaged build's command line, for example -ExecCmds=\"RubberBandDebugger.Draw 0\", or in DefaultEngine.ini under [SystemSettings]. Something set that way wins over the project settings."
+  },
+  {
+   "id": "blueprint-nodes",
+   "title": "Blueprint nodes",
+   "html": "<p>Under <b>Rubber-Banding Debugger</b> in the Blueprint context menu:</p>\n<div class=\"scroll\"><table>\n  <tr><th>Node</th><th>What it does</th></tr>\n  <tr><td><b>Explain Last Correction</b></td><td>The last correction of a Character in this process: its causes (most likely first), a one-line <b>Summary</b> and <b>Found</b> (false if it hasn't been corrected). Use it in your own debug screen or log, for example after a \"snapped back\" event of your own.</td></tr>\n  <tr><td><b>Get Correction Stats</b></td><td>For a Character: how many corrections, the largest error, the last error (in cm) and the seconds since the last correction (-1 if none).</td></tr>\n  <tr><td><b>To String (Correction Cause)</b></td><td>A cause as text, for a Print String or a log. It converts automatically when you connect a cause to a string pin.</td></tr>\n  <tr><td><b>Is Capture Available</b></td><td>True when this build includes the capture (false in Shipping builds).</td></tr>\n</table></div>\n<p>Each cause has a <b>Cause</b> (the kind, section 9), a <b>Confidence</b>, a <b>Title</b>, the <b>Evidence</b> and the <b>Fix</b>. The nodes work in Play In Editor and in Development builds; in Shipping they return nothing.</p>",
+   "headings": [],
+   "summary": "Under Rubber-Banding Debugger in the Blueprint context menu:"
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; Rubber-Banding Debugger</b> (or <b>Settings...</b> in the tab). They are saved to DefaultGame.ini, so packaged Development builds use the same values.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\n  <tr><td>Capture</td><td>Record server movement corrections of player Characters (Play In Editor, Development and Debug builds).</td><td>On</td></tr>\n  <tr><td>Max Corrections</td><td>Corrections kept in memory for the tab and the Blueprint nodes; the oldest go first. About 3 KB each.</td><td>5000</td></tr>\n  <tr><td>Log Corrections</td><td>Also print every correction and its causes to the Output Log.</td><td>Off</td></tr>\n  <tr><td>Extra Properties</td><td>Names of more properties to compare between the server and the client. Watched by default: every property of the movement component and the Character (and their C++ and Blueprint subclasses) that you can edit in the details panel or set from Blueprint. Add others here, such as a C++ flag your movement component sets from code (<code>bWantsToSprint</code>). Numbers, bools, enums, names, vectors and rotators.</td><td>None</td></tr>\n  <tr><td>Ignored Properties</td><td>Properties never compared, by name.</td><td>None</td></tr>\n  <tr><td>Draw in World</td><td>On each client, draw its own corrections in the world.</td><td>On</td></tr>\n  <tr><td>Draw Seconds</td><td>How long a correction stays drawn.</td><td>4 s</td></tr>\n  <tr><td>Write Log</td><td>When a game process writes its corrections to a log file: Never, Game processes (packaged builds), or Game processes and PIE.</td><td>Game processes</td></tr>\n  <tr><td>Log Folder</td><td>Where log files go. Empty: Saved/RubberBandDebugger of the project. A relative path is relative to the project folder.</td><td>Empty</td></tr>\n  <tr><td>Max Log File MB</td><td>A log file stops growing at this size. 0: no limit.</td><td>200 MB</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > Rubber-Banding Debugger (or Settings... in the tab). They are saved to DefaultGame.ini, so packaged Development builds use the same values."
+  },
+  {
+   "id": "reference-the-causes",
+   "title": "Reference: the causes",
+   "html": "<p>Each correction is analysed from what differed between the server and the client at the corrected move, and from what happened just before on each side. <b>Certain</b> is used where the engine itself decides: a different movement mode, a root motion montage on one side only, a correction forced by <code>p.NetForceClientAdjustmentPercent</code>. <b>Likely</b>: a difference was found at the corrected move, and it explains the error. <b>Possible</b>: something that can cause corrections was going on, but it isn't proof.</p>\n<div class=\"scroll\"><table>\n  <tr><th>Cause</th><th>What it names</th><th>Usual fix</th></tr>\n  <tr><td>Property mismatch</td><td>A watched property differs, for example <i>MaxWalkSpeed is 900 on the server but 600 on the client (changed on the server only)</i>; or a property changed from its class default on one side.</td><td>Set it the same way on the server and the owning client: from a replicated value or a saved move flag, not from code that runs on one side only.</td></tr>\n  <tr><td>Movement mode</td><td>Different movement modes (Walking on one side, Falling on the other); or SetMovementMode on the server outside of the client's moves.</td><td>Change the movement mode from the client's own move or from code that runs on both sides.</td></tr>\n  <tr><td>Root motion</td><td>A root motion montage on one side only or at a different position; root motion sources (ApplyRootMotionSource, ability tasks) on one side or just before.</td><td>Play the montage or apply the source on the owning client too, from the same predicted input.</td></tr>\n  <tr><td>Not predicted</td><td>The server moved the character outside of the client's moves: a teleport or SetActorLocation, Launch Character, or a velocity change (Velocity, AddImpulse, a knockback).</td><td>Do the move on the owning client too, or accept one correction per teleport (that one is expected).</td></tr>\n  <tr><td>Movement base</td><td>Standing on a moving base or on different bases, just leaving a moving platform, carried by a base on the server, touching a moving object.</td><td>Make the platform replicate its movement and move it the same way on the client (or with a timeline started at a replicated server time). Collisions with moving objects are simulated against where each side sees them.</td></tr>\n  <tr><td>Long frame</td><td>A client frame longer than MaxMoveDeltaTime (a hitch): the client simulated less time than the server (UE 5.5 and later; 5.4 caps both sides alike).</td><td>Find what stalls the client (loading, garbage collection, a spike in game code), or raise MaxMoveDeltaTime, or set <code>p.NetServerMaxMoveDeltaTimeScalar</code> to 1.</td></tr>\n  <tr><td>Network conditions</td><td>Lag, packet loss or jitter at the time.</td><td>Some corrections under loss and jitter are normal. Repeat the test without network emulation to tell them apart from code problems.</td></tr>\n  <tr><td>Time discrepancy</td><td>The server is resolving a time discrepancy: the client's clock ran ahead.</td><td>Look for client hitches, a client-only time dilation or a speed hack.</td></tr>\n  <tr><td>Forced update</td><td>The server simulated the character itself because no moves arrived for a while, or <code>p.NetForceClientAdjustmentPercent</code> forced the correction.</td><td>Look for client hitches, loading or lost packets (MAXCLIENTUPDATEINTERVAL). Set the test variable back to 0.</td></tr>\n  <tr><td>No cause found</td><td>Nothing above explains it. The raw numbers are in the evidence and the value table.</td><td>Compare the server and client values; add the properties your movement code uses to Extra Properties.</td></tr>\n</table></div>",
+   "headings": [],
+   "summary": "Each correction is analysed from what differed between the server and the client at the corrected move, and from what happened just before on each side. Certain is used where the engine itself decides: a different movement mode, a root motion montage on one side only, a correction forced by p.NetForceClientAdjustmentPercent. Likely: a difference was found at the corrected move, and it explains the error. Possible: something that can cause corrections was going on, but it isn't proof."
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"the-tab-stays-empty\">The tab stays empty.</h3>\n<p>Play with a client: Net Mode Play As Client, or Play As Listen Server with 2 or more players, and Run Under One Process on. A notice says when the play settings can't show corrections. If your Character really is never corrected, the tab stays empty, which is good news.</p>\n<h3 id=\"a-cause-says-likely-how-sure-is-that\">A cause says \"Likely\". How sure is that?</h3>\n<p>Likely means the plugin found a difference at the corrected move that explains it, such as a property that differs. It doesn't re-run the move to prove it. The evidence line says exactly what it saw.</p>\n<h3 id=\"many-corrections-one-after-another-with-the-same-cause\">Many corrections, one after another, with the same cause.</h3>\n<p>Once a client is off, the server may correct it several times while it catches up. Those show as <b>Follow-on</b>, and the ones the server re-sent before the first arrived are hidden by <b>Hide repeats</b>.</p>\n<h3 id=\"my-sprint-or-another-custom-ability-causes-corrections-but-no-property-mismatch-is-shown\">My sprint (or another custom ability) causes corrections, but no property mismatch is shown.</h3>\n<p>Only editable and Blueprint-visible properties are watched by default. Add the C++ property your movement component uses (for example <code>bWantsToSprint</code>) to Extra Properties.</p>\n<h3 id=\"it-shows-a-small-correction-when-landing\">It shows a small correction when landing.</h3>\n<p>The engine itself sometimes corrects a landing by about 2 cm (a few times an hour). It is listed like any other correction.</p>\n<h3 id=\"does-it-work-with-mover-or-a-custom-movement-component\">Does it work with Mover or a custom movement component?</h3>\n<p>No, it works with the Character Movement Component (and your subclasses of it). Other pawns get a notice.</p>\n<h3 id=\"does-it-work-with-iris-dedicated-servers-and-listen-servers\">Does it work with Iris, dedicated servers and listen servers?</h3>\n<p>Yes, it was tested with all of them, in one editor process and as separate processes (through the log files).</p>\n<h3 id=\"will-it-slow-down-my-game\">Will it slow down my game?</h3>\n<p>On a server with 16 players at 200 ms, during a test that makes several corrections a second for every player, it took 0.08 ms a frame on average (0.05 ms with 9 players on 5.4). Each client took about 0.03 ms. In Shipping builds it is compiled out.</p>\n<h3 id=\"does-it-change-my-game-or-send-anything-over-the-network\">Does it change my game or send anything over the network?</h3>\n<p>No. Each process only reads its own side. Nothing is replicated, and movement, network settings and console variables are never changed by the plugin.</p>",
+   "headings": [
+    {
+     "id": "the-tab-stays-empty",
+     "text": "The tab stays empty."
+    },
+    {
+     "id": "a-cause-says-likely-how-sure-is-that",
+     "text": "A cause says \"Likely\". How sure is that?"
+    },
+    {
+     "id": "many-corrections-one-after-another-with-the-same-cause",
+     "text": "Many corrections, one after another, with the same cause."
+    },
+    {
+     "id": "my-sprint-or-another-custom-ability-causes-corrections-but-no-property-mismatch-is-shown",
+     "text": "My sprint (or another custom ability) causes corrections, but no property mismatch is shown."
+    },
+    {
+     "id": "it-shows-a-small-correction-when-landing",
+     "text": "It shows a small correction when landing."
+    },
+    {
+     "id": "does-it-work-with-mover-or-a-custom-movement-component",
+     "text": "Does it work with Mover or a custom movement component?"
+    },
+    {
+     "id": "does-it-work-with-iris-dedicated-servers-and-listen-servers",
+     "text": "Does it work with Iris, dedicated servers and listen servers?"
+    },
+    {
+     "id": "will-it-slow-down-my-game",
+     "text": "Will it slow down my game?"
+    },
+    {
+     "id": "does-it-change-my-game-or-send-anything-over-the-network",
+     "text": "Does it change my game or send anything over the network?"
+    }
+   ],
+   "summary": "Play with a client: Net Mode Play As Client, or Play As Listen Server with 2 or more players, and Run Under One Process on. A notice says when the play settings can't show corrections. If your Character really is never corrected, the tab stays empty, which is good news."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or a wrong cause? Contact: <b>uedondev@gmail.com</b></p>\n<p>Please include your engine version, the correction's report (select it and click <b>Copy as Text</b>) and, for a packaged build, the <code>.rbdlog</code> files of the server and the client.</p>",
+   "headings": [],
+   "summary": "Found a bug or a wrong cause? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0\">1.0</h3>\n<ul>\n  <li>First release: the Live page (Play In Editor), drawing in the play window, correction logs for packaged Development builds and the Logs page, ten named causes with evidence and fixes, console commands, four Blueprint nodes.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8; Win64, Mac and Linux.</li>\n</ul>",
+   "headings": [
+    {
+     "id": "1-0",
+     "text": "1.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0",
+   "html": "<ul>\n  <li>First release: the Live page (Play In Editor), drawing in the play window, correction logs for packaged Development builds and the Logs page, ten named causes with evidence and fixes, console commands, four Blueprint nodes.</li>\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8; Win64, Mac and Linux.</li>\n</ul>",
+   "date": "2026-12-08"
+  }
+ ],
+ "source": "RubberBandDebugger"
+}

@@ -4,7 +4,7 @@ description: "When Montage_Play refuses a montage, why a playing montage can sho
 date: 2026-12-11T12:01:00Z
 tags: ["Animation", "Debugging"]
 plugin: montage-debugger
-draft: true
+draft: false
 ---
 
 A montage that does nothing on screen has one of three causes. The engine refused to play it, it played without showing because no active Slot node draws it, or something stopped it. A refused play is often silent, and the Play Montage node's On Interrupted pin does not run when the play fails. The Montage Debugger plugin records every montage play in Play In Editor with what happened to it and why.

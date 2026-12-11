@@ -1,0 +1,371 @@
+{
+ "order": 19,
+ "slug": "anti-wallhack-net-culler",
+ "status": "pending",
+ "cats": [
+  "Multiplayer"
+ ],
+ "rel": [
+  "replication-debugger",
+  "online-session-doctor"
+ ],
+ "problem": "Cheaters can see enemies through walls",
+ "name": "Anti-Wallhack Net Culler",
+ "version": "1.0.0",
+ "fab": "",
+ "color": "#7C4DFF",
+ "kind": "runtime",
+ "engines": [
+  "5.4",
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8"
+ ],
+ "plats": [
+  "Win64",
+  "Mac",
+  "Linux"
+ ],
+ "pitch": "Server-side anti-wallhack: the server stops replicating an enemy to a player who can't see them, so ESP and wallhack cheats have nothing to draw. Works with legacy replication, Iris and ReplicationGraph, and reveals enemies before they come into view, even at high ping.",
+ "storeTitle": "Anti-Wallhack Net Culler - Server-Side Wallhack & ESP Protection for Multiplayer",
+ "short": "Your dedicated server stops replicating enemies to players who can't see them, so wallhacks and ESP have nothing to draw. Enemies still arrive before they come into view: tested on legacy replication, Iris and ReplicationGraph, up to a 300 ms round trip, with packet loss and server hitches.",
+ "shortHtml": "Your dedicated server stops replicating enemies to players who can&#39;t see them, so wallhacks and ESP have nothing to draw. Enemies still arrive before they come into view: tested on legacy replication, Iris and ReplicationGraph, up to a 300 ms round trip, with packet loss and server hitches.",
+ "intro": [
+  "Wallhacks can&#39;t show what the server never sends.",
+  "A wallhack or ESP cheat draws enemies through walls because the server sends every enemy&#39;s position to every player. <b>Anti-Wallhack Net Culler</b> is a server-only plugin that tests line of sight between each player and each enemy 20 times a second and stops replicating the enemies a player can&#39;t see. Behind a wall, the enemy&#39;s actor is not on the cheater&#39;s machine at all."
+ ],
+ "features": [
+  {
+   "h": "Every replication path",
+   "p": "Legacy replication (derive your character from <code>AWCCharacter</code>, add one line to your own <code>IsNetRelevantFor</code>, or switch to the included net driver with a few config lines and no code), Iris, and ReplicationGraph. Weapons and other actors attached to a player hide and show with them. Copy-in net driver samples for SteamSockets and EOS are included."
+  },
+  {
+   "h": "Reveals arrive before the enemy is visible",
+   "p": "The test looks ahead by the players&#39; velocity and each player&#39;s own ping, so a peeking enemy is already on the client when it comes around the corner. It also covers jumps and standing up from a crouch (a wall someone could jump and see over hides nobody), packet loss, server hitches, players who just joined, and fast movers (an extra lead per character)."
+  },
+  {
+   "h": "First- and third-person cameras",
+   "p": "A third-person camera sees over low cover and around corners the eyes can&#39;t. The server measures how far each player&#39;s camera reaches (from their camera and spring arm components, nothing the client claims) and also tests from where that camera can be, so camera peeks show the enemy too."
+  },
+  {
+   "h": "Teams",
+   "p": "Teammates are never culled. Team from the component or from the engine&#39;s <code>IGenericTeamAgentInterface</code>."
+  },
+  {
+   "h": "Sounds of hidden enemies",
+   "p": "<code>ReportAudibleEvent</code> sends a hidden enemy&#39;s gunshot or footstep to the players who can hear it, with its position rounded to a 2 m grid, so sound cues keep working without leaking exact positions."
+  },
+  {
+   "h": "Game hooks",
+   "p": "(Blueprint and C++) - <code>ForceReveal</code> (teleports, abilities, opening doors), <code>SetAlwaysVisible</code> (objective carriers), <code>IsHiddenFrom</code>."
+  },
+  {
+   "h": "Tools to check it",
+   "p": "A per-player debug view (development builds) that draws which enemies are hidden from you and the rays the server traced, <code>stat AWC</code>, and setup messages in the log that tell you when your project&#39;s setup can&#39;t work (for example a character class that keeps replicating while hidden)."
+  },
+  {
+   "h": "Settings page",
+   "p": "Project Settings &gt; Plugins &gt; Anti-Wallhack Net Culler: lead, margins, test rate, occluder channel, server time budget, audible events. Every setting is also an <code>awc.*</code> console variable."
+  }
+ ],
+ "groups": [
+  {
+   "h": "Built so it never hides a visible enemy",
+   "items": [
+    "When in doubt, it shows the enemy: a player who just joined, a test the server had no time for, a lossy or hitching connection all mean more lead or no culling, never less.",
+    "Occluders are whatever blocks the Visibility channel: real walls hide players; invisible walls, trigger volumes and glass you set to ignore Visibility don&#39;t.",
+    "Tested with a dedicated server and two clients per run on UE 5.4 and 5.8: corner peeks, windows, doorways, jumps, 0 to 100 ms lag, 5% packet loss, 30 ms jitter, a 300 ms round trip and 200 ms server hitches. In every run the enemy arrived before it could be seen.",
+    "Server cost, 64 players in two teams of 32: about 3 ms per server frame on box collision, 5 ms on static meshes, 7 to 8 ms on instanced meshes. A time budget setting caps it."
+   ]
+  }
+ ],
+ "setup": "<b>Setup: enable the plugin, give your player character the cull target component (or derive it from <code>AWCCharacter</code>), and play on a dedicated server.</b> The user guide covers each replication path.",
+ "tech": [
+  [
+   "Code modules",
+   "<code>AntiWallhackCuller</code> (Runtime)"
+  ],
+  [
+   "Number of Blueprints",
+   "0"
+  ],
+  [
+   "Number of C++ classes",
+   "7"
+  ],
+  [
+   "Network replicated",
+   "Yes"
+  ],
+  [
+   "Supported development platforms",
+   "Windows (Win64), macOS, Linux"
+  ],
+  [
+   "Supported target build platforms",
+   "Windows, macOS, Linux (dedicated and listen servers; the culling runs on the"
+  ],
+  [
+   "Supported engine versions",
+   "5.4, 5.5, 5.6, 5.7, 5.8"
+  ],
+  [
+   "Important notes",
+   "needs the engine plugins ReplicationGraph and OnlineSubsystemUtils (enabled automatically)."
+  ]
+ ],
+ "faq": [
+  [
+   "What does it protect against?",
+   "ESP and wallhack cheats that draw enemies from the replicated data on the client. An enemy behind a wall is not replicated to that player, so there is nothing to read. It does not stop aimbots against enemies the player can actually see, and it does not hide data your game replicates to everyone (PlayerState, a minimap&#39;s positions)."
+  ],
+  [
+   "Will players see enemies pop in?",
+   "No. The server reveals an enemy ahead of time, using both players&#39; velocity, each player&#39;s own ping and a fixed lead, and the tests measure how early every reveal arrives. Open the debug view (<code>awc.Debug.View 1</code>) to watch it."
+  ],
+  [
+   "Which replication systems does it support?",
+   "Legacy replication, Iris and ReplicationGraph, on UE 5.4 to 5.8. On legacy replication either derive your character from <code>AWCCharacter</code>, add one line to your <code>IsNetRelevantFor</code>, or use the included net driver. SteamSockets and EOS games copy in a 10-line driver sample (included)."
+  ],
+  [
+   "Do I need C++?",
+   "No. A Blueprint-only game reparents its character Blueprint to <code>AWCCharacter</code> and plays on a dedicated server. C++ games can add the component and the one-line hook to their own character instead."
+  ],
+  [
+   "How much server CPU does it use?",
+   "Measured with 64 players in two teams of 32 on UE 5.8: about 3 ms per server frame when walls use box collision, 5 ms for static meshes, 7 to 8 ms for instanced meshes, 10 to 15 ms for convex or complex collision. Third-person cameras (a 4 m spring arm) cost about 8.5 ms on box collision and hide fewer enemies, since the camera sees over more cover. The cost grows with the square of the player count. <code>Budget Ms</code> in the settings caps it: pairs that miss their test are shown, not hidden."
+  ],
+  [
+   "What about doors and destructible walls?",
+   "Anything that blocks the Visibility channel hides players while it is there. When a door opens, the next test (at most 50 ms later) reveals who is behind it. Call <code>ForceReveal</code> when the door starts opening to send them at once."
+  ],
+  [
+   "Can players still hear enemies they can&#39;t see?",
+   "Yes, if your game reports the sound with <code>ReportAudibleEvent</code>: players in range who can&#39;t see the source get an <code>OnAudibleEvent</code> with the position rounded to 2 m (setting <code>Audible Precision Cm</code>). Players who can see the source get your normal multicast."
+  ],
+  [
+   "Does it work with teams?",
+   "Teammates are never culled. Set the team on the cull target component or implement the engine&#39;s <code>IGenericTeamAgentInterface</code> on the controller, pawn or PlayerState."
+  ],
+  [
+   "Does it work on listen servers?",
+   "Remote players are protected. The host plays on the server, which has every actor, so the host isn&#39;t."
+  ],
+  [
+   "How do I check it works in my game?",
+   "Play with Net Mode &quot;Play As Client&quot; and run <code>awc.Debug.View 1</code>: enemies hidden from you are drawn red, with the rays the server traced. <code>stat AWC</code> shows the server cost. The Output Log (<code>LogAWC</code>) prints <code>AWCSetup:</code> messages when part of your setup can&#39;t work, for example a character class that keeps replicating while hidden."
+  ],
+  [
+   "Is anything added to the client or the packaged game?",
+   "The culling runs only on the server. Clients get a small component for audible events (and the debug view in development builds). There is no client-side logic for a cheat to switch off."
+  ],
+  [
+   "Is the source code included?",
+   "Yes, the full C++ source."
+  ],
+  [
+   "How do I get help or report a bug?",
+   "Email uedondev@gmail.com with your engine version, replication path (legacy, Iris or ReplicationGraph) and the <code>LogAWC</code> lines from your server log."
+  ]
+ ],
+ "gallery": [
+  {
+   "file": "01_hero.webp",
+   "title": "Nothing for a wallhack to draw",
+   "sub": "Culler off: 63 players in this client's memory, drawn through the pillars. On: 8, the ones in sight"
+  },
+  {
+   "file": "02_debugview.webp",
+   "title": "See what the server decides",
+   "sub": "Debug view: hidden players in red, visible in green, the rays traced. 49 of 63 hidden, 0.25 ms per frame"
+  },
+  {
+   "file": "03_thirdperson.webp",
+   "title": "Third-person cameras covered",
+   "sub": "The eyes are blocked by a 2.6 m wall (red); the point where the camera can swing sees over it (green)"
+  },
+  {
+   "file": "04_heard.webp",
+   "title": "Hidden enemies are still heard",
+   "sub": "A hidden player's shot reaches the client as an audible event, rounded to a 2 m grid, with no body sent"
+  },
+  {
+   "file": "05_town.webp",
+   "title": "Works on real levels",
+   "sub": "64 houses with doors and windows: 44 players in this client's memory without the culler, 7 with it"
+  },
+  {
+   "file": "06_settings.webp",
+   "title": "Every setting in Project Settings",
+   "sub": "Lead, tests per second, budget, camera reach and audible events; each one is also an awc.* console variable"
+  }
+ ],
+ "guideIntro": "<p><b>Wallhacks can't show what the server never sends.</b> Anti-Wallhack Net Culler is a server-only plugin. Twenty\r\ntimes a second it tests line of sight between every player and every enemy, and it stops replicating the enemies a\r\nplayer can't see. An enemy behind a wall is not on that player's machine at all, so an ESP or wallhack cheat has\r\nnothing to draw. Enemies are revealed ahead of time, using both players' velocity and the viewer's ping, so they are\r\nalready on the client when they come around a corner. It works with legacy replication, Iris and ReplicationGraph.\r\nWith 64 players in two teams of 32 it costs about 3 ms per server frame on box collision (UE 5.8).</p>",
+ "docs": [
+  {
+   "id": "installation",
+   "title": "Installation",
+   "html": "<ol>\r\n  <li>In the <b>Epic Games Launcher</b>, open <b>Fab Library</b>, find <b>Anti-Wallhack Net Culler</b> and click <b>Install to Engine</b> for your engine version.</li>\r\n  <li>Open your project, go to <b>Edit &gt; Plugins</b>, search for <b>Anti-Wallhack Net Culler</b> and tick <b>Enabled</b>.</li>\r\n  <li>Restart the editor when asked.</li>\r\n</ol>\r\n<p>The plugin is a runtime module. The culling runs only on the server (a dedicated server, or a listen server for its\r\nremote players); clients get a small component for sound events and, in development builds, the debug view. It adds\r\nno content to your project. It enables two engine plugins it needs: <b>ReplicationGraph</b> and\r\n<b>OnlineSubsystemUtils</b>. C++ projects that call the plugin from code add <code>\"AntiWallhackCuller\"</code> to\r\ntheir module's dependencies in its <code>.Build.cs</code>.</p>",
+   "headings": [],
+   "summary": "The plugin is a runtime module. The culling runs only on the server (a dedicated server, or a listen server for its remote players); clients get a small component for sound events and, in development builds, the debug view. It adds no content to your project. It enables two engine plugins it needs: ReplicationGraph and OnlineSubsystemUtils. C++ projects that call the plugin from code add \"AntiWallhackCuller\" to their module's dependencies in its .Build.cs."
+  },
+  {
+   "id": "quick-start",
+   "title": "Quick start",
+   "html": "<p>A five-minute test in the Third Person template (Blueprint version):</p>\r\n<ol>\r\n  <li>Create a project from the <b>Third Person</b> template and enable the plugin (section 1).</li>\r\n  <li>Open <b>BP_ThirdPersonCharacter</b>, click <b>Class Settings</b> and set <b>Parent Class</b> to <b>AWCCharacter</b>. Compile and save. (AWCCharacter is a Character with the culler built in, so nothing else in the Blueprint changes.)</li>\r\n  <li>Place a few walls in the level, for example cubes from <b>Place Actors &gt; Shapes</b> scaled up. Anything that blocks the <b>Visibility</b> trace channel counts as a wall.</li>\r\n  <li>In the Play options set <b>Number of Players</b> to 2 and <b>Net Mode</b> to <b>Play As Client</b> (the editor then runs a dedicated server for you). Click Play.</li>\r\n  <li>In one game window press the console key (<code>`</code>) and type <code>awc.Debug.View 1</code>.</li>\r\n  <li>Walk the two players to opposite sides of a wall. The other player's capsule turns <b>red</b>: the server no longer sends them to you. Walk out: it turns <b>green</b>, and the player is back before you can see them.</li>\r\n</ol>\r\n<p class=\"note\"><b>Tip:</b> the debug view is a wallhack on purpose (it draws hidden enemies through walls). It works\r\nin PIE and development builds only, never in Shipping, and outside PIE only when the server allows it with\r\n<code>awc.Debug.AllowClients 1</code>. Never allow it on a live server.</p>",
+   "headings": [],
+   "summary": "A five-minute test in the Third Person template (Blueprint version):"
+  },
+  {
+   "id": "how-it-works",
+   "title": "How it works",
+   "html": "<ul>\r\n  <li><b>Targets</b> are actors with the <b>Cull Target</b> component (<code>UAWCCullTargetComponent</code>). <code>AWCCharacter</code> has one. Usually these are your player characters, and bots if you want them culled too.</li>\r\n  <li><b>Viewers</b> are the remote players. A player's eyes are their camera (or their view target's, so a spectator sees what the watched player sees).</li>\r\n  <li>For every viewer and every enemy target, the server traces lines from the viewer's eyes to the target's capsule (plus a margin) on the <b>Visibility</b> channel. When every line is blocked, the target is hidden from that viewer and is not replicated to that player's connection. Teammates are never tested.</li>\r\n  <li><b>Lead.</b> The test is run with both players moved ahead along their velocity by a lead time: a fixed 100 ms, plus the viewer's round-trip ping, plus more for packet loss, server hitches and fast movers. Points on the way are tested too, so a long lead doesn't jump over a window. Characters that can jump (or are crouched) are also tested raised by the height a jump reaches, so a wall someone could jump and look over hides nobody.</li>\r\n  <li><b>Third-person cameras.</b> A camera behind and above the character sees over low cover and around corners the character's eyes can't, and it swings around instantly on the client. The server measures how far each player's camera can be from their eyes (from the character's camera and spring arm components) and also tests from points at that distance: above the head and to either side of the line to the enemy, never through a wall. First-person games measure about 0 and pay nothing extra.</li>\r\n  <li><b>Fail open.</b> Anything uncertain means visible: a player who just joined (2 s, longer until their ping is measured), a pair the server had no time to test, a target not yet replicating, the culler turned off.</li>\r\n  <li><b>Attached actors</b> (a weapon attached to a culled character) hide and show with it.</li>\r\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "setting-up-your-replication-path",
+   "title": "Setting up your replication path",
+   "html": "<p>The plugin finds the replication system at runtime. To see which one your game uses, start a multiplayer session\r\nand look for this line in the server's Output Log:</p>\r\n<pre>LogAWC: Display: AWCPath: Driver=IpNetDriver Path=Legacy Iris=0 ReplicationDriver=None ...</pre>\r\n<p><code>Path=</code> is <b>Legacy</b>, <b>Iris</b> or <b>ReplicationGraph</b>. Every path needs the Cull Target\r\ncomponent on the targets (or <code>AWCCharacter</code> as their parent class). The legacy path needs one more step,\r\nbelow.</p>\r\n\r\n<h3 id=\"4-1-legacy-replication-the-engine-s-default\">4.1 Legacy replication (the engine's default)</h3>\r\n<p>Pick one of these:</p>\r\n<p><b>A. Derive your character from AWCCharacter</b> (Blueprint or C++). Nothing else to do. A Blueprint-only game\r\nreparents its character Blueprint, as in the quick start.</p>\r\n<p><b>B. Keep your own character class</b> (C++): add the component and one line to your\r\n<code>IsNetRelevantFor</code>.</p>\r\n<pre>// MyCharacter.h\r\nvirtual bool IsNetRelevantFor(const AActor* RealViewer, const AActor* ViewTarget, const FVector&amp; SrcLocation) const override;\r\n\r\nUPROPERTY(VisibleAnywhere)\r\nTObjectPtr&lt;class UAWCCullTargetComponent&gt; CullTarget;\r\n\r\n// MyCharacter.cpp\r\n#include \"AWCCullTargetComponent.h\"\r\n#include \"AWCCullerSubsystem.h\"\r\n\r\nAMyCharacter::AMyCharacter()\r\n{\r\n    CullTarget = CreateDefaultSubobject&lt;UAWCCullTargetComponent&gt;(TEXT(\"CullTarget\"));\r\n}\r\n\r\nbool AMyCharacter::IsNetRelevantFor(const AActor* RealViewer, const AActor* ViewTarget, const FVector&amp; SrcLocation) const\r\n{\r\n    return Super::IsNetRelevantFor(RealViewer, ViewTarget, SrcLocation)\r\n        &amp;&amp; UAWCCullerSubsystem::IsNetRelevantFor(this, RealViewer);\r\n}</pre>\r\n<p>(A Blueprint class can also get the component from <b>Add Component</b>: search for \"Cull Target\". The\r\n<code>IsNetRelevantFor</code> line still needs C++ or option C.)</p>\r\n<p><b>C. Use the included net driver, no code.</b> Add the component to your character in Blueprint and select\r\n<code>AWCIpNetDriver</code> in <code>Config/DefaultEngine.ini</code>. This is the engine's own list of net drivers with\r\nonly the game driver changed:</p>\r\n<pre>[/Script/Engine.Engine]\r\n!NetDriverDefinitions=ClearArray\r\n+NetDriverDefinitions=(DefName=\"GameNetDriver\",DriverClassName=\"/Script/AntiWallhackCuller.AWCIpNetDriver\",DriverClassNameFallback=\"/Script/OnlineSubsystemUtils.IpNetDriver\")\r\n+NetDriverDefinitions=(DefName=\"BeaconNetDriver\",DriverClassName=\"/Script/OnlineSubsystemUtils.IpNetDriver\",DriverClassNameFallback=\"/Script/OnlineSubsystemUtils.IpNetDriver\")\r\n+NetDriverDefinitions=(DefName=\"DemoNetDriver\",DriverClassName=\"/Script/Engine.DemoNetDriver\",DriverClassNameFallback=\"/Script/Engine.DemoNetDriver\")</pre>\r\n<p>UE 5.4's own list has no BeaconNetDriver line; leave it out there. If your project already has a\r\nNetDriverDefinitions block (an online subsystem's setup often adds one), change only its GameNetDriver line instead.\r\nThe server log then shows <code>Driver=AWCIpNetDriver</code>.</p>\r\n<p><b>D. SteamSockets or EOS.</b> These use their own net drivers, so option C doesn't apply. Copy the matching class\r\nbelow into your game module, add its modules to your <code>.Build.cs</code>, and in the NetDriverDefinitions block your\r\nproject already has for Steam or EOS, change only the GameNetDriver line to point at the new class\r\n(<code>/Script/&lt;YourModule&gt;.AWCSteamSocketsNetDriver</code> or <code>/Script/&lt;YourModule&gt;.AWCNetDriverEOS</code>,\r\nfallback <code>/Script/AntiWallhackCuller.AWCIpNetDriver</code>). Keep the block's other lines.</p>\r\n<p>SteamSockets (<code>.Build.cs</code>: <code>\"SteamSockets\"</code>, <code>\"AntiWallhackCuller\"</code>):</p>\r\n<pre>// AWCSteamSocketsNetDriver.h\r\n#pragma once\r\n\r\n#include \"CoreMinimal.h\"\r\n#include \"SteamSocketsNetDriver.h\"\r\n#include \"AWCCullerSubsystem.h\"\r\n#include \"AWCSteamSocketsNetDriver.generated.h\"\r\n\r\nUCLASS(transient, config = Engine)\r\nclass UAWCSteamSocketsNetDriver : public USteamSocketsNetDriver\r\n{\r\n    GENERATED_BODY()\r\n\r\npublic:\r\n    // A hidden enemy's level counts as \"not loaded\" for that player's connection: no channel, no RPCs.\r\n    virtual bool IsLevelInitializedForActor(const AActor* InActor, const UNetConnection* InConnection) const override\r\n    {\r\n        return Super::IsLevelInitializedForActor(InActor, InConnection) &amp;&amp; UAWCCullerSubsystem::IsActorReadyForConnection(InActor, InConnection);\r\n    }\r\n};</pre>\r\n<p>EOS (<code>.Build.cs</code>: <code>\"SocketSubsystemEOS\"</code>, <code>\"OnlineSubsystemUtils\"</code>,\r\n<code>\"AntiWallhackCuller\"</code>). On UE 5.4 and 5.5 the EOS driver is <code>UNetDriverEOSBase</code> in\r\n<code>\"NetDriverEOSBase.h\"</code>: change those two names.</p>\r\n<pre>// AWCNetDriverEOS.h\r\n#pragma once\r\n\r\n#include \"CoreMinimal.h\"\r\n#include \"NetDriverEOS.h\"\r\n#include \"AWCCullerSubsystem.h\"\r\n#include \"AWCNetDriverEOS.generated.h\"\r\n\r\nUCLASS(transient, config = Engine)\r\nclass UAWCNetDriverEOS : public UNetDriverEOS\r\n{\r\n    GENERATED_BODY()\r\n\r\npublic:\r\n    // A hidden enemy's level counts as \"not loaded\" for that player's connection: no channel, no RPCs.\r\n    virtual bool IsLevelInitializedForActor(const AActor* InActor, const UNetConnection* InConnection) const override\r\n    {\r\n        return Super::IsLevelInitializedForActor(InActor, InConnection) &amp;&amp; UAWCCullerSubsystem::IsActorReadyForConnection(InActor, InConnection);\r\n    }\r\n};</pre>\r\n<p>Any other net driver of your own works the same way: override <code>IsLevelInitializedForActor</code> as above.</p>\r\n\r\n<h3 id=\"4-2-iris\">4.2 Iris</h3>\r\n<p>Nothing beyond the Cull Target component: each target gets an Iris exclusion group, allowed or disallowed per\r\nplayer. One setting is needed for the sound events (section 6) and is good practice with Iris anyway: in\r\n<code>Config/DefaultEngine.ini</code></p>\r\n<pre>[SystemSettings]\r\nnet.SubObjects.DefaultUseSubObjectReplicationList=1</pre>\r\n<p>The server log warns (<code>AWCSetup:</code>) when it is off.</p>\r\n\r\n<h3 id=\"4-3-replicationgraph\">4.3 ReplicationGraph</h3>\r\n<p>Nothing beyond the Cull Target component: while a target is hidden from a player, its cull distance for that\r\nplayer's connection is set to 1 cm. This needs the target's class to be in a node that uses cull distance, such as\r\nthe spatialized grid node, which is where the engine's basic ReplicationGraph and most custom graphs put characters.\r\nA class your graph makes always relevant keeps replicating; the server log names it\r\n(<code>AWCSetup: ... keeps replicating to players who can't see it</code>). ReplicationGraph sends a reveal one to\r\nthree server frames later than the other paths, so it gets 50 ms more lead (<code>awc.ReplicationGraphLeadMs</code>).</p>",
+   "headings": [
+    {
+     "id": "4-1-legacy-replication-the-engine-s-default",
+     "text": "4.1 Legacy replication (the engine's default)"
+    },
+    {
+     "id": "4-2-iris",
+     "text": "4.2 Iris"
+    },
+    {
+     "id": "4-3-replicationgraph",
+     "text": "4.3 ReplicationGraph"
+    }
+   ],
+   "summary": "The plugin finds the replication system at runtime. To see which one your game uses, start a multiplayer session and look for this line in the server's Output Log:"
+  },
+  {
+   "id": "teams",
+   "title": "Teams",
+   "html": "<p>Teammates are never culled. The team comes from:</p>\r\n<ol>\r\n  <li><b>Team Id</b> on the Cull Target component (0 to 254), when set, or</li>\r\n  <li>the engine's <code>IGenericTeamAgentInterface</code> on the player's controller, pawn or PlayerState (left at <b>255</b>, the default).</li>\r\n</ol>\r\n<p>With neither, there are no teams and every other player is an enemy (free for all).</p>",
+   "headings": [],
+   "summary": "Teammates are never culled. The team comes from:"
+  },
+  {
+   "id": "sounds-of-hidden-enemies",
+   "title": "Sounds of hidden enemies",
+   "html": "<p>A hidden enemy's own RPCs are culled with it, so a multicast gunshot or footstep sent from that enemy no longer\r\nreaches players who can't see them. To keep sound cues without leaking exact positions, report the sound on the\r\nserver:</p>\r\n<pre>// Server, when a shot is fired (Blueprint: \"Report Audible Event\" on the Anti-Wallhack culler subsystem)\r\nif (UAWCCullerSubsystem* Culler = GetWorld()-&gt;GetSubsystem&lt;UAWCCullerSubsystem&gt;())\r\n{\r\n    Culler-&gt;ReportAudibleEvent(this, GetActorLocation(), /*LoudnessCm*/ 5000.f, TEXT(\"Gunshot\"));\r\n}</pre>\r\n<p>Every player within <code>LoudnessCm</code> who can't see the source gets an <b>OnAudibleEvent</b> on their\r\ncontroller's <b>Audible Event</b> component (<code>UAWCAudibleEventComponent</code>), with the position rounded to a\r\n2 m grid (setting <b>Audible Precision Cm</b>). Players who can see the source get nothing from it: your own\r\nmulticast reaches them as usual. The server adds the component to every remote player controller. To handle the event\r\nin Blueprint, add an Audible Event component to your PlayerController Blueprint and bind <b>On Audible Event</b>\r\n(Location, Loudness Cm, Type); play a sound or draw a marker there.</p>",
+   "headings": [],
+   "summary": "A hidden enemy's own RPCs are culled with it, so a multicast gunshot or footstep sent from that enemy no longer reaches players who can't see them. To keep sound cues without leaking exact positions, report the sound on the server:"
+  },
+  {
+   "id": "game-hooks",
+   "title": "Game hooks",
+   "html": "<p>All on the culler subsystem (Blueprint: get the <b>AWCCuller Subsystem</b>; C++:\r\n<code>GetWorld()-&gt;GetSubsystem&lt;UAWCCullerSubsystem&gt;()</code>), server side:</p>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Function</th><th>Use it for</th></tr>\r\n  <tr><td><code>ForceReveal(Target, Seconds = 0.5)</code></td><td>Reveals the target to everyone for a while, starting this frame: teleports, dashes and abilities the movement lead can't predict, a door that starts opening, or a \"ping\" that shows an enemy on purpose.</td></tr>\r\n  <tr><td><code>SetAlwaysVisible(Target, bAlwaysVisible)</code></td><td>Never cull this target while set: a flag carrier or VIP everyone sees on the map anyway.</td></tr>\r\n  <tr><td><code>IsHiddenFrom(Target, Viewer)</code></td><td>True while the target (or the target it is attached to) is culled for the player whose controller is Viewer.</td></tr>\r\n  <tr><td><code>ReportAudibleEvent(Source, Location, LoudnessCm = 3000, Type)</code></td><td>Section 6. Returns how many players were sent the event.</td></tr>\r\n</table></div>\r\n<p>For fast movement on a particular character (launch pads, vehicles), set <b>Extra Lead Ms</b> on its Cull Target\r\ncomponent instead of raising the lead for everyone.</p>",
+   "headings": [],
+   "summary": "All on the culler subsystem (Blueprint: get the AWCCuller Subsystem; C++: GetWorld()->GetSubsystem<UAWCCullerSubsystem>()), server side:"
+  },
+  {
+   "id": "checking-that-it-works",
+   "title": "Checking that it works",
+   "html": "<ul>\r\n  <li><b>Debug view</b> (client console): <code>awc.Debug.View 1</code>. Enemies hidden from you are red capsules (drawn through walls), visible ones green; the lines are the rays the server tested (red blocked, green clear). Yellow text at the top of the screen shows the counts. PIE and development builds only; outside PIE the server needs <code>awc.Debug.AllowClients 1</code>.</li>\r\n  <li><b>stat AWC</b> (server console, or a PIE window): the culler's time per frame, pairs, scene traces and cached blocker tests.</li>\r\n  <li><b>Output Log</b>, category <code>LogAWC</code>: the <code>AWCPath:</code> line (driver, path, every setting) at start and whenever a setting changes, and <code>AWCSetup:</code> warnings for setups that can't work (a character class that keeps replicating while hidden, a lead too short for the test rate, Iris without the subobject list).</li>\r\n  <li><b>Log</b> setting (<code>awc.Log 1</code>): a stats line once a second and a line for every visibility change. For testing; a busy server logs many lines a second.</li>\r\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "html": "<p><b>Edit &gt; Project Settings &gt; Plugins &gt; Anti-Wallhack Net Culler</b>, saved in <code>DefaultGame.ini</code>.\r\nEach setting drives an <code>awc.*</code> console variable; the console, the command line and\r\n<code>[SystemSettings]</code> in DefaultEngine.ini override it (useful for testing on a live server).</p>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Setting</th><th>What it does</th><th>Default</th></tr>\r\n  <tr><td>Enabled</td><td>Cull enemies the player can't see. Off: everything replicates as usual. (<code>awc.Enabled</code>)</td><td>On</td></tr>\r\n  <tr><td>Log</td><td>Stats once a second and every visibility change in the log. (<code>awc.Log</code>)</td><td>Off</td></tr>\r\n  <tr><td>Lead Ms</td><td>Fixed lead: both players are moved ahead by velocity &#215; lead before the test. Must be at least 50 + 1000 / Tests Per Second. (<code>awc.LeadMs</code>)</td><td>100</td></tr>\r\n  <tr><td>Ping Scale</td><td>Lead added per ms of the viewer's round-trip ping; 1 = one full round trip. (<code>awc.PingScale</code>)</td><td>1</td></tr>\r\n  <tr><td>Jump Lead</td><td>Characters that can jump (or are crouched) are also tested raised by the height a jump reaches within the lead. (<code>awc.JumpLead</code>)</td><td>On</td></tr>\r\n  <tr><td>Loss Lead</td><td>A connection losing packets gets one more round trip of lead, two above 2% loss. (<code>awc.LossLead</code>)</td><td>On</td></tr>\r\n  <tr><td>Hitch Lead</td><td>After a server frame longer than 50 ms, the lead grows by that frame's length for 10 s. (<code>awc.HitchLead</code>)</td><td>On</td></tr>\r\n  <tr><td>Margin Cm</td><td>Extra width on both sides of a target. (<code>awc.MarginCm</code>)</td><td>30</td></tr>\r\n  <tr><td>Keep Visible Ms</td><td>A target stays visible this long after its last visible test. (<code>awc.KeepVisibleMs</code>)</td><td>250</td></tr>\r\n  <tr><td>Tests Per Second</td><td>Visibility tests per second for each player/enemy pair; 0 = every server frame. (<code>awc.UpdateHz</code>)</td><td>20</td></tr>\r\n  <tr><td>Occluder Channel</td><td>Whatever blocks this trace channel is a wall. With Visibility, BlockAll and BlockAllDynamic block; InvisibleWall, Trigger and Pawn don't. (<code>awc.OccluderChannel</code>)</td><td>Visibility</td></tr>\r\n  <tr><td>Camera Reach Cm</td><td>Third-person cameras: how far from the eyes the camera can be. -1 = measured on the server from the view target's camera and spring arm components. 0 = first person, eyes only. A number = this distance for every player, for cameras the server can't see (Lyra-style camera modes, a camera manager that places the camera, a zoom set only on the client). (<code>awc.CameraReach</code>)</td><td>-1</td></tr>\r\n  <tr><td>Budget Ms</td><td>Most time the tests may take per server frame; 0 = no limit. Over the budget, tests wait for the next frame, and a hidden pair whose test is too old turns visible. (<code>awc.BudgetMs</code>)</td><td>0</td></tr>\r\n  <tr><td>Audible Precision Cm</td><td>Report Audible Event: positions sent to players who can't see the source are rounded to this grid. (<code>awc.AudiblePrecisionCm</code>)</td><td>200</td></tr>\r\n  <tr><td>Add Audible Event Component</td><td>Give every remote player controller an Audible Event component, so the first sound reaches them too. (<code>awc.AudibleEvents</code>)</td><td>On</td></tr>\r\n</table></div>\r\n<p class=\"note\"><b>Lower lead, more culling, more risk.</b> The defaults were tested to reveal every enemy before it can\r\nbe seen, up to a 300 ms round trip, 5% packet loss and 200 ms server hitches. Lowering the lead, the margin or the\r\ntest rate culls a little more but can make enemies arrive late. The server log warns when the lead is too short for\r\nthe test rate.</p>",
+   "headings": [],
+   "summary": "Edit > Project Settings > Plugins > Anti-Wallhack Net Culler, saved in DefaultGame.ini. Each setting drives an awc.* console variable; the console, the command line and [SystemSettings] in DefaultEngine.ini override it (useful for testing on a live server)."
+  },
+  {
+   "id": "console-variables",
+   "title": "Console variables",
+   "html": "<p>The settings above, plus these, which most games never need to change. Set them in <code>[SystemSettings]</code>\r\nin DefaultEngine.ini or on the server's console.</p>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Name</th><th>What it does</th><th>Default</th></tr>\r\n  <tr><td><code>awc.WarmupMs</code></td><td>A player who just joined is sent every enemy for this long, and longer (up to 10 s) until their round trip is measured.</td><td>2000</td></tr>\r\n  <tr><td><code>awc.ReplicationGraphLeadMs</code></td><td>Extra lead on the ReplicationGraph path.</td><td>50</td></tr>\r\n  <tr><td><code>awc.PathStepCm</code></td><td>When a lead path is longer than this, points on the way are tested too (up to 2 more), so a long lead doesn't jump over a window or door. 0 = only now and ahead.</td><td>150</td></tr>\r\n  <tr><td><code>awc.CrossTerms</code></td><td>Test every eye position against every target position (1), or only matching pairs (0, fewer traces).</td><td>1</td></tr>\r\n  <tr><td><code>awc.DistanceSkip</code></td><td>No traces for pairs farther apart than the target's net cull distance + 15 m; the engine's own distance culling decides those.</td><td>1</td></tr>\r\n  <tr><td><code>awc.ReuseStill</code></td><td>Reuse the last answer while neither player moves (a hidden answer only while the same static walls still block).</td><td>1</td></tr>\r\n  <tr><td><code>awc.ReuseMaxMs</code></td><td>With ReuseStill, run a full test at least this often anyway.</td><td>1000</td></tr>\r\n  <tr><td><code>awc.BlockerCache</code></td><td>Each pair remembers the walls that blocked it and tests those first (exact, cheaper than a scene query).</td><td>1</td></tr>\r\n  <tr><td><code>awc.AnalyticBoxes</code></td><td>Cached walls whose collision is only boxes are tested with direct box math.</td><td>1</td></tr>\r\n  <tr><td><code>awc.Parallel</code></td><td>Run the tests on worker threads. Dedicated servers usually have few workers; measured slower.</td><td>0</td></tr>\r\n  <tr><td><code>awc.Debug.View 1|0</code></td><td>Client command: the debug view (section 8).</td><td>&#8211;</td></tr>\r\n  <tr><td><code>awc.Debug.AllowClients</code></td><td>Development builds: players may turn on the debug view. Always allowed in PIE. Never on a live server.</td><td>0</td></tr>\r\n  <tr><td><code>awc.Debug.BotViewers</code></td><td>Testing: AI-controlled targets count as viewers too (to measure the cost of a full match without real clients).</td><td>0</td></tr>\r\n</table></div>",
+   "headings": [],
+   "summary": "The settings above, plus these, which most games never need to change. Set them in [SystemSettings] in DefaultEngine.ini or on the server's console."
+  },
+  {
+   "id": "performance",
+   "title": "Performance",
+   "html": "<p>Measured on UE 5.8 with 64 players in two teams of 32, half of them moving and half holding a spot, server time per frame:</p>\r\n<div class=\"scroll\"><table>\r\n  <tr><th>Walls</th><th>Culler time per server frame</th></tr>\r\n  <tr><td>Box collision</td><td>about 3 ms</td></tr>\r\n  <tr><td>Static meshes (box collision)</td><td>about 5 ms</td></tr>\r\n  <tr><td>Instanced static meshes</td><td>7 to 8 ms</td></tr>\r\n  <tr><td>Convex collision</td><td>10 to 11 ms</td></tr>\r\n  <tr><td>Complex collision used as simple</td><td>13 to 15 ms</td></tr>\r\n</table></div>\r\n<ul>\r\n  <li>The cost grows with the square of the player count: 32 players cost about a quarter of 64.</li>\r\n  <li>A free for all (everyone an enemy of everyone) costs about three times a team match.</li>\r\n  <li><b>Third-person cameras cost more and hide less.</b> With a 4 m spring arm on every character, the same 32 v 32 costs about 8.5 ms on box collision and 10 to 15 ms on static meshes, and fewer enemies are hidden, because the camera can rise above cover the eyes can't see over (an open arena: 17% of pairs hidden instead of 35%; a town of tall buildings: 38% instead of 43%). A third-person free for all with 64 players needs <b>Budget Ms</b> or fewer players.</li>\r\n  <li>Simple collision on walls (boxes) is the cheapest. Complex collision for walls costs the most.</li>\r\n  <li><b>Budget Ms</b> caps the time per frame. Pairs that miss their test are shown, never hidden, so a tight budget costs culling, not safety.</li>\r\n</ul>",
+   "headings": [],
+   "summary": "Measured on UE 5.8 with 64 players in two teams of 32, half of them moving and half holding a spot, server time per frame:"
+  },
+  {
+   "id": "limits",
+   "title": "Limits",
+   "html": "<ul>\r\n  <li><b>Always-relevant data isn't culled.</b> PlayerState (and anything in it, such as minimap positions or health), always-relevant actors and multicasts sent from them reach every player. Keep enemy positions out of them.</li>\r\n  <li><b>Listen servers.</b> The host plays on the server, which has every actor, so only remote players are protected.</li>\r\n  <li><b>Split-screen.</b> Local players who share one connection get every enemy: the server sends both the same data.</li>\r\n  <li><b>No field-of-view culling.</b> Turning around is instant on the client, so enemies behind a player are still sent.</li>\r\n  <li><b>Cameras the server can't see.</b> When your camera is placed by camera modes or a camera manager rather than camera and spring arm components, or players can zoom out on the client only, set <b>Camera Reach Cm</b> to the farthest the camera goes from the eyes. The server log warns (<code>AWCSetup:</code>) when a player's reported camera is well beyond the measured reach.</li>\r\n  <li><b>Targets are capsules.</b> A weapon or limb sticking out of cover beyond the margin isn't tested on its own.</li>\r\n  <li><b>Moving walls.</b> Doors, destructible walls and moving platforms hide players while they block, but the lead covers only the players' motion. An opening door reveals at the next test (up to 50 ms) plus the trip to the client; call <code>ForceReveal</code> when it starts opening.</li>\r\n  <li><b>Join warmup.</b> A player who just joined is sent every enemy for 2 s, up to 10 s until their ping is measured.</li>\r\n  <li><b>Packet loss.</b> A lossy connection gets more lead; a reveal lost three times in a row (about 1 in 8000 at 5% loss) can arrive late.</li>\r\n  <li><b>Server hitches.</b> After a long server frame the lead grows for 10 s; the first hitch after 10 smooth seconds isn't covered.</li>\r\n  <li><b>Not tested:</b> replays and killcams (DemoNetDriver), seamless travel with streaming levels, spectator setups. macOS and Linux builds were not built by the author (the plugin has no platform-specific code).</li>\r\n</ul>",
+   "headings": [],
+   "summary": ""
+  },
+  {
+   "id": "troubleshooting-and-faq",
+   "title": "Troubleshooting & FAQ",
+   "html": "<h3 id=\"an-enemy-never-disappears-behind-walls\">An enemy never disappears behind walls.</h3>\r\n<p>Check, in order: the session runs with a server (PIE Net Mode <b>Play As Client</b>; in <b>Play As Listen\r\nServer</b> the host sees everything; Standalone has no server); the enemy has the Cull Target component; the two\r\nplayers are on different teams; the wall blocks the <b>Visibility</b> channel; 2 s have passed since joining. Then read\r\nthe <code>AWCSetup:</code> lines in the server log. On the legacy path without <code>AWCCharacter</code>, the\r\n<code>IsNetRelevantFor</code> line or the net driver (section 4.1) is required, and the log names any class that keeps\r\nreplicating while hidden.</p>\r\n<h3 id=\"enemies-appear-late-pop-in\">Enemies appear late (pop in).</h3>\r\n<p>With the defaults this shouldn't happen. Check that <b>Lead Ms</b>, <b>Ping Scale</b> and <b>Tests Per Second</b>\r\nare at their defaults and that the log has no lead warning. Teleports, dashes and other sudden moves need\r\n<code>ForceReveal</code> or <b>Extra Lead Ms</b> on that character. Open the debug view to watch when the reveal\r\nhappens.</p>\r\n<h3 id=\"hidden-enemies-gunshots-are-silent\">Hidden enemies' gunshots are silent.</h3>\r\n<p>Their own multicasts are culled with them. Report the sound with <code>ReportAudibleEvent</code> (section 6).</p>\r\n<h3 id=\"the-debug-view-shows-nothing\">The debug view shows nothing.</h3>\r\n<p>It needs a development build or PIE, a client connected to a server, and outside PIE\r\n<code>awc.Debug.AllowClients 1</code> on the server. It is not in Shipping builds.</p>\r\n<h3 id=\"does-it-stop-aimbots\">Does it stop aimbots?</h3>\r\n<p>Only against enemies the player can't see. An enemy in plain view is replicated as usual.</p>\r\n<h3 id=\"does-it-work-with-bots\">Does it work with bots?</h3>\r\n<p>Bots with the Cull Target component are culled like players. Bots are not viewers (they live on the server).</p>\r\n<h3 id=\"can-i-turn-it-off-for-a-match-or-a-game-mode\">Can I turn it off for a match or a game mode?</h3>\r\n<p>Yes: <code>awc.Enabled 0</code> on the server (console, <code>[SystemSettings]</code> in DefaultEngine.ini,\r\nor the Enabled setting). Everything replicates as usual.</p>\r\n<h3 id=\"is-the-source-code-included\">Is the source code included?</h3>\r\n<p>Yes, the full C++ source.</p>",
+   "headings": [
+    {
+     "id": "an-enemy-never-disappears-behind-walls",
+     "text": "An enemy never disappears behind walls."
+    },
+    {
+     "id": "enemies-appear-late-pop-in",
+     "text": "Enemies appear late (pop in)."
+    },
+    {
+     "id": "hidden-enemies-gunshots-are-silent",
+     "text": "Hidden enemies' gunshots are silent."
+    },
+    {
+     "id": "the-debug-view-shows-nothing",
+     "text": "The debug view shows nothing."
+    },
+    {
+     "id": "does-it-stop-aimbots",
+     "text": "Does it stop aimbots?"
+    },
+    {
+     "id": "does-it-work-with-bots",
+     "text": "Does it work with bots?"
+    },
+    {
+     "id": "can-i-turn-it-off-for-a-match-or-a-game-mode",
+     "text": "Can I turn it off for a match or a game mode?"
+    },
+    {
+     "id": "is-the-source-code-included",
+     "text": "Is the source code included?"
+    }
+   ],
+   "summary": "Check, in order: the session runs with a server (PIE Net Mode Play As Client; in Play As Listen Server the host sees everything; Standalone has no server); the enemy has the Cull Target component; the two players are on different teams; the wall blocks the Visibility channel; 2 s have passed since joining. Then read the AWCSetup: lines in the server log. On the legacy path without AWCCharacter, the IsNetRelevantFor line or the net driver (section 4.1) is required, and the log names any class that keeps replicating while hidden."
+  },
+  {
+   "id": "support",
+   "title": "Support",
+   "html": "<p>Found a bug or want a feature? Contact: <b>uedondev@gmail.com</b></p>\r\n<p>Please include your engine version, your replication path (the <code>AWCPath:</code> line), what you did, what\r\nhappened, and the <code>LogAWC</code> lines from your server log.</p>",
+   "headings": [],
+   "summary": "Found a bug or want a feature? Contact: uedondev@gmail.com"
+  },
+  {
+   "id": "changelog",
+   "title": "Changelog",
+   "html": "<h3 id=\"1-0\">1.0</h3>\r\n<ul>\r\n  <li>First release: server-side line-of-sight culling of replicated enemies on legacy replication, Iris and ReplicationGraph; lead for velocity, ping, jumps, packet loss and server hitches; teams; sound events for hidden enemies; ForceReveal, SetAlwaysVisible and IsHiddenFrom; debug view, stat AWC and setup messages; SteamSockets and EOS driver samples.</li>\r\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\r\n</ul>",
+   "headings": [
+    {
+     "id": "1-0",
+     "text": "1.0"
+    }
+   ],
+   "summary": ""
+  }
+ ],
+ "log": [
+  {
+   "v": "1.0",
+   "html": "<ul>\r\n  <li>First release: server-side line-of-sight culling of replicated enemies on legacy replication, Iris and ReplicationGraph; lead for velocity, ping, jumps, packet loss and server hitches; teams; sound events for hidden enemies; ForceReveal, SetAlwaysVisible and IsHiddenFrom; debug view, stat AWC and setup messages; SteamSockets and EOS driver samples.</li>\r\n  <li>Unreal Engine 5.4, 5.5, 5.6, 5.7 and 5.8.</li>\r\n</ul>",
+   "date": "2026-12-07"
+  }
+ ],
+ "source": "AntiWallhackCuller"
+}
