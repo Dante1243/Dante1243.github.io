@@ -81,12 +81,23 @@ const ann = SITE.announcement;
   {SITE.googleAnalytics && <script is:inline define:vars={{ gaId: SITE.googleAnalytics }}>
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
+    // Consent Mode: in the EEA, the UK and Switzerland no analytics cookies are set until the visitor accepts in the
+    // cookie banner. Elsewhere analytics runs as normal. Ad storage is never used.
+    window.gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    window.gtag('consent', 'default', { analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'] });
+    try { var c = localStorage.getItem('dd-consent'); if (c === 'granted' || c === 'denied') window.gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
     window.gtag('js', new Date());
     window.gtag('config', gaId);
   </script>}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  {SITE.googleAnalytics && (
+    <div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+      <p>This site uses Google Analytics cookies to count visits. <a href="/privacy/">Privacy</a></p>
+      <div class="consent-btns"><button type="button" class="btn" id="consentNo">Decline</button><button type="button" class="btn pri" id="consentYes">Accept</button></div>
+    </div>
+  )}
   {ann && (
     <div class="ann" id="ann" data-id={ann.id}>
       <div class="wrap">{ann.text} <a href={ann.link}>{ann.linkText} →</a></div>

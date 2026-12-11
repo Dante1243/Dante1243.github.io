@@ -51,6 +51,23 @@ menuBtn?.addEventListener('click', () => {
 const ann = $('#ann');
 $('#annX')?.addEventListener('click', () => { ann!.hidden = true; store.set('dd-ann', ann!.dataset.id!); });
 
+/* cookie choice for Google Analytics. Shown once to visitors whose time zone is in Europe (the static site can't look up a
+   country; Google applies the regional default itself). The privacy page's #consentReset shows it again for anyone. */
+const consent = $('#consent');
+if (consent) {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const european = /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Azores|Faroe|Reykjavik)$/.test(tz);
+  const choose = (v: 'granted' | 'denied') => {
+    store.set('dd-consent', v);
+    (window as any).gtag?.('consent', 'update', { analytics_storage: v });
+    consent.hidden = true;
+  };
+  if (european && !store.get('dd-consent')) consent.hidden = false;
+  $('#consentYes')?.addEventListener('click', () => choose('granted'));
+  $('#consentNo')?.addEventListener('click', () => choose('denied'));
+  $('#consentReset')?.addEventListener('click', () => { consent.hidden = false; $('#consentYes')?.focus(); });
+}
+
 /* back to top */
 const toTop = $('#toTop');
 const topBar = $('header.top');

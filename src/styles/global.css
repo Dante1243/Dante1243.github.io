@@ -25,6 +25,14 @@ code{font:.9em ui-monospace,Consolas,monospace;background:var(--code);border:1px
 .ann a{color:var(--acc);font-weight:600}
 .ann button{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;width:32px;height:32px;border-radius:6px}
 .ann button:hover{color:var(--ink);background:var(--panel)}
+.consent{position:fixed;left:max(16px,3vw);bottom:24px;z-index:20;max-width:380px;display:flex;flex-direction:column;gap:12px;padding:16px 18px;background:var(--panel);border:1px solid var(--edge);border-radius:12px;box-shadow:0 12px 32px -12px rgba(0,0,0,.5);font-size:14px}
+.consent[hidden]{display:none}
+.consent p{margin:0}
+.consent a{color:var(--acc);font-weight:600}
+.consent-btns{display:flex;gap:10px;justify-content:flex-end}
+.consent .btn{min-height:38px;padding:0 14px;font-size:14px}
+body.hasbar .consent{bottom:84px}
+@media(max-width:520px){.consent{left:12px;right:12px;max-width:none}}
 header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--edge);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .bar{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;position:relative}
 .logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk",sans-serif;white-space:nowrap}
