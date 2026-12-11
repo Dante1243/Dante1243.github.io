@@ -1,7 +1,7 @@
 {
- "order": 19,
+ "order": 14,
  "slug": "anti-wallhack-net-culler",
- "status": "pending",
+ "status": "live",
  "cats": [
   "Multiplayer"
  ],
@@ -12,7 +12,7 @@
  "problem": "Cheaters can see enemies through walls",
  "name": "Anti-Wallhack Net Culler",
  "version": "1.0.0",
- "fab": "",
+ "fab": "https://www.fab.com/listings/b4bcf2e0-d739-4960-92f3-5609ed98dfc4",
  "color": "#7C4DFF",
  "kind": "runtime",
  "engines": [

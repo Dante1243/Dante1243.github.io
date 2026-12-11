@@ -25,8 +25,8 @@ export const SITE = {
 
   // Thin banner above the header. Set to null to hide it. Change the id to show a new banner to people who dismissed the old one.
   announcement: {
-    id: 'montage-wp-inspector-live',
-    text: "New on Fab: Montage Debugger and World Partition Inspector. Find out why a montage doesn't play, or why an actor isn't loaded.",
+    id: 'pathfinding-antiwallhack-live',
+    text: "New on Fab: AI Pathfinding Doctor and Anti-Wallhack Net Culler. Find out why AI MoveTo fails, and stop wallhacks on the server.",
     link: '/products/',
     linkText: 'See all plugins',
   },

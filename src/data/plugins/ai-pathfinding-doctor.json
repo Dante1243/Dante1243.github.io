@@ -1,7 +1,7 @@
 {
- "order": 16,
+ "order": 13,
  "slug": "ai-pathfinding-doctor",
- "status": "pending",
+ "status": "live",
  "cats": [
   "AI",
   "Debugging"
@@ -13,7 +13,7 @@
  "problem": "My AI won't move and I can't tell why",
  "name": "AI Pathfinding Doctor",
  "version": "1.0.0",
- "fab": "",
+ "fab": "https://www.fab.com/listings/49761c6a-0e61-46ac-a257-2fa2ab06f274",
  "color": "#3BD16F",
  "kind": "both",
  "engines": [

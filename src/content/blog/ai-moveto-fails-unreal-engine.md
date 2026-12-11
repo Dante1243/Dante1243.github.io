@@ -1,10 +1,10 @@
 ---
 title: "Why AI MoveTo fails in Unreal Engine, and why a partial path reports Success"
 description: "What MoveTo's results mean, why a move that stops short ends in Success, where the failure reasons are logged, and the navmesh, agent and filter causes of a missing path."
-date: 2026-12-11T12:02:00Z
+date: 2026-12-12T12:00:00Z
 tags: ["AI", "Debugging"]
 plugin: ai-pathfinding-doctor
-draft: true
+draft: false
 ---
 
 When an AI does not move, MoveTo returns a result code and nothing else. The reason is written only to the Visual Logger, and only while it records. A move that stops short of its goal on a partial path ends in Success, so it does not look like a failure at all. The AI Pathfinding Doctor plugin explains why a path between two points fails, and records every failed AI move while you play.

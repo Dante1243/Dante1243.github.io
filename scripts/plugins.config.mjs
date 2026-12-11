@@ -31,23 +31,22 @@ export const PLUGINS = [
     rel: ['streaming-preloader', 'level-heatmap'], problem: "I can't tell why an actor is or isn't loaded" },
   { slug: 'montage-debugger', repo: 'MontageDebugger', fab: '2ddfb143-6a5f-4417-93fc-c98446c43783', cats: ['Animation', 'Debugging'], status: 'live',
     rel: ['ai-perception-debugger', 'blueprint-status-scanner'], problem: 'Play Montage does nothing' },
-  // In Fab review (Build Error Doctor, Editor Startup Doctor and Replay File Inspector since 2026-12-06, AI Pathfinding
-  // Doctor since 2026-12-08, AI Perception Debugger since 2026-12-09, Anti-Wallhack Net Culler and Rubber-Banding
-  // Debugger by 2026-12-11). When Fab approves one, add its listing id (fab:) and set status: 'live'.
+  { slug: 'ai-pathfinding-doctor', repo: 'PathfindingDoctor', fab: '49761c6a-0e61-46ac-a257-2fa2ab06f274', cats: ['AI', 'Debugging'], status: 'live',
+    rel: ['ai-perception-debugger', 'world-partition-inspector'], problem: "My AI won't move and I can't tell why" },
+  { slug: 'anti-wallhack-net-culler', repo: 'AntiWallhackCuller', fab: 'b4bcf2e0-d739-4960-92f3-5609ed98dfc4', cats: ['Multiplayer'], status: 'live',
+    rel: ['replication-debugger', 'online-session-doctor'], problem: 'Cheaters can see enemies through walls' },
+  // In Fab review (Build Error Doctor, Editor Startup Doctor and Replay File Inspector since 2026-12-06, AI Perception
+  // Debugger since 2026-12-09, Rubber-Banding Debugger by 2026-12-11). When Fab approves one, add its listing id (fab:) and set status: 'live'.
   { slug: 'build-error-doctor', repo: 'BuildErrorDoctor', cats: ['Debugging', 'Editor'], status: 'pending',
     rel: ['blueprint-status-scanner', 'crash-inspector'], problem: "My C++ build fails with errors I don't understand" },
   { slug: 'editor-startup-doctor', repo: 'EditorStartupDoctor', cats: ['Performance', 'Editor'], status: 'pending',
     rel: ['level-heatmap', 'blueprint-status-scanner'], problem: 'My editor takes too long to open' },
   { slug: 'replay-file-inspector', repo: 'ReplayInspector', cats: ['Debugging'], status: 'pending',
     rel: ['replication-debugger', 'save-game-inspector'], problem: "A replay file won't play" },
-  { slug: 'ai-pathfinding-doctor', repo: 'PathfindingDoctor', cats: ['AI', 'Debugging'], status: 'pending',
-    rel: ['ai-perception-debugger', 'world-partition-inspector'], problem: "My AI won't move and I can't tell why" },
   { slug: 'ai-perception-debugger', repo: 'PerceptionDebugger', cats: ['AI', 'Debugging'], status: 'pending',
     rel: ['ai-pathfinding-doctor', 'montage-debugger'], problem: "My AI can't see or hear the player" },
   { slug: 'rubber-banding-debugger', repo: 'RubberBandDebugger', cats: ['Multiplayer', 'Debugging'], status: 'pending',
     rel: ['replication-debugger', 'precise-net-clock'], problem: 'My multiplayer character snaps back' },
-  { slug: 'anti-wallhack-net-culler', repo: 'AntiWallhackCuller', cats: ['Multiplayer'], status: 'pending',
-    rel: ['replication-debugger', 'online-session-doctor'], problem: 'Cheaters can see enemies through walls' },
 ];
 
 // In development: shown only in the Coming soon strip, from their .uplugin name and description.
