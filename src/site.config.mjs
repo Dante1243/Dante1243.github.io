@@ -15,6 +15,10 @@ export const SITE = {
   buttondown: '',
   // Empty = no analytics. Set to a GoatCounter code (the part before .goatcounter.com) to turn it on.
   goatcounter: '',
+  // Search engine ownership checks. Paste the content="..." value from Google Search Console (HTML tag method)
+  // and Bing Webmaster Tools (meta tag method). Empty = no tag.
+  googleVerification: '',
+  bingVerification: '',
 
   // Thin banner above the header. Set to null to hide it. Change the id to show a new banner to people who dismissed the old one.
   announcement: {

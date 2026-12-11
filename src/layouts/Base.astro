@@ -57,6 +57,8 @@ const ann = SITE.announcement;
   <meta name="description" content={description}>
   {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
   <meta name="theme-color" content="#0e1012">
+  {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification}>}
+  {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification}>}
   <script is:inline define:vars={{ annId: ann?.id ?? '' }}>
     try{var d=document.documentElement;if(localStorage.getItem('dd-theme')==='light'){d.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#f6f7f9'}if(annId&&localStorage.getItem('dd-ann')===annId)d.dataset.annoff=''}catch(e){}
   </script>
